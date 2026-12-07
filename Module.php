@@ -698,6 +698,13 @@ class Module extends AbstractModule
             -10
         );
 
+        // Write the values of the resource in the metadata of the thumbnails.
+        foreach ([\Omeka\Api\Adapter\ItemAdapter::class, \Omeka\Api\Adapter\MediaAdapter::class] as $adapter) {
+            foreach (['api.create.post', 'api.update.post'] as $eventName) {
+                $sharedEventManager->attach($adapter, $eventName, [$this, 'handleThumbnailMetadata'], -20);
+            }
+        }
+
         // Add search by name for assets (issue Common #3).
         $sharedEventManager->attach(
             \Omeka\Api\Adapter\AssetAdapter::class,
@@ -1082,6 +1089,33 @@ class Module extends AbstractModule
         $info = $event->getParam('info');
         $info['Background jobs'] = $block;
         $event->setParam('info', $info);
+    }
+
+    /**
+     * Write the values of the saved resource in the metadata of the thumbnails.
+     */
+    public function handleThumbnailMetadata(Event $event): void
+    {
+        $services = $this->getServiceLocator();
+        /** @var \EasyAdmin\Stdlib\ThumbnailMetadata $thumbnailMetadata */
+        $thumbnailMetadata = $services->get('EasyAdmin\ThumbnailMetadata');
+        if (!$thumbnailMetadata->hasTerms()) {
+            return;
+        }
+
+        $entity = $event->getParam('response')->getContent();
+        $medias = $entity instanceof \Omeka\Entity\Media ? [$entity] : $entity->getMedia()->toArray();
+        $adapter = $services->get('Omeka\ApiAdapterManager')->get('media');
+        foreach ($medias as $media) {
+            try {
+                $thumbnailMetadata->write($adapter->getRepresentation($media));
+            } catch (\Throwable $e) {
+                $services->get('Omeka\Logger')->warn(
+                    'Media #{media_id}: the metadata of the thumbnails cannot be written: {message}', // @translate
+                    ['media_id' => $media->getId(), 'message' => $e->getMessage()]
+                );
+            }
+        }
     }
 
     /**

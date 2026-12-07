@@ -20,6 +20,7 @@ return [
             'Omeka\HttpClient' => Service\HttpClientFactory::class,
             'EasyAdmin\File\Thumbnailer\Configured' => Service\File\Thumbnailer\ConfiguredThumbnailerFactory::class,
             'EasyAdmin\JobLogCounter' => Service\Stdlib\JobLogCounterFactory::class,
+            'EasyAdmin\ThumbnailMetadata' => Service\Stdlib\ThumbnailMetadataFactory::class,
         ],
         'delegators' => [
             'Omeka\File\Store\Local' => [
@@ -363,6 +364,8 @@ return [
             // Easy admin.
             'easyadmin_local_path' => OMEKA_PATH . '/files/import',
             'easyadmin_local_paths' => [],
+            'easyadmin_thumbnail_keep_metadata' => true,
+            'easyadmin_thumbnail_metadata_properties' => [],
             'easyadmin_user_directories' => false,
             'easyadmin_disable_csrf' => false,
             'easyadmin_allow_empty_files' => false,

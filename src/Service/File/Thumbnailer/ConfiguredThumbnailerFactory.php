@@ -8,7 +8,8 @@ use Laminas\ServiceManager\Factory\FactoryInterface;
 /**
  * Disable the thumbnailer (NoThumbnail) when the setting is on, else keep the
  * thumbnailer set by the core, the local config or another module (Vips…),
- * captured at merge config time.
+ * captured at merge config time. The core ImageMagick is replaced by the one of
+ * the module, that manages the quality by type and the metadata.
  */
 class ConfiguredThumbnailerFactory implements FactoryInterface
 {
@@ -19,6 +20,13 @@ class ConfiguredThumbnailerFactory implements FactoryInterface
         }
         $config = $services->get('Config');
         $default = $config['easyadmin']['thumbnailer_default'] ?? \Omeka\File\Thumbnailer\ImageMagick::class;
+        if ($default === \Omeka\File\Thumbnailer\ImageMagick::class) {
+            return new \EasyAdmin\File\Thumbnailer\ImageMagick(
+                $services->get('Omeka\Cli'),
+                $services->get('Omeka\File\TempFileFactory'),
+                (bool) $services->get('Omeka\Settings')->get('easyadmin_thumbnail_keep_metadata', true)
+            );
+        }
         return $services->build($default);
     }
 }

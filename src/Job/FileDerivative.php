@@ -43,6 +43,9 @@ class FileDerivative extends AbstractCheck
          */
         $services = $this->getServiceLocator();
         $tempFileFactory = $services->get('Omeka\File\TempFileFactory');
+        /** @var \EasyAdmin\Stdlib\ThumbnailMetadata $thumbnailMetadata */
+        $thumbnailMetadata = $services->get('EasyAdmin\ThumbnailMetadata');
+        $mediaAdapter = $services->get('Omeka\ApiAdapterManager')->get('media');
 
         $basePath = $this->config['file_store']['local']['base_path'] ?: (OMEKA_PATH . '/files');
 
@@ -278,6 +281,17 @@ class FileDerivative extends AbstractCheck
                 $result = $tempFile->storeThumbnails();
                 $toFlush = $toFlush || $hasThumbnails !== $result;
                 $media->setHasThumbnails($result);
+
+                if ($result && $thumbnailMetadata->hasTerms()) {
+                    try {
+                        $thumbnailMetadata->write($mediaAdapter->getRepresentation($media));
+                    } catch (\Throwable $e) {
+                        $this->logger->warn(
+                            'Media #{media_id}: the metadata of the thumbnails cannot be written: {message}', // @translate
+                            ['media_id' => $media->getId(), 'message' => $e->getMessage()]
+                        );
+                    }
+                }
 
                 if ($toFlush) {
                     $this->entityManager->persist($media);

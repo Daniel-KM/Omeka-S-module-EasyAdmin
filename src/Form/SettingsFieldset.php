@@ -201,6 +201,35 @@ class SettingsFieldset extends Fieldset
                 ],
             ])
             ->add([
+                'name' => 'easyadmin_thumbnail_keep_metadata',
+                'type' => Element\Checkbox::class,
+                'options' => [
+                    'element_group' => 'easy_admin',
+                    'label' => 'Keep the metadata of the original file in the thumbnails', // @translate
+                    'info' => 'Keep the exif, iptc and xmp metadata of the original file in the thumbnails created with ImageMagick. The jpeg quality of a thumbnail type can be set in the config with the option "quality" (thumbnails/types/xxx/options/quality).', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'easyadmin_thumbnail_keep_metadata',
+                ],
+            ])
+            ->add([
+                'name' => 'easyadmin_thumbnail_metadata_properties',
+                'type' => CommonElement\OptionalPropertySelect::class,
+                'options' => [
+                    'element_group' => 'easy_admin',
+                    'label' => 'Properties to write in the metadata of the thumbnails', // @translate
+                    'info' => 'The values of the media, else of the item, are written in the iptc and xmp metadata of the jpeg thumbnails. The main dublin core terms (title, creator, subject, description, identifier, rights) are mapped to the standard fields.', // @translate
+                    'term_as_value' => true,
+                    'empty_option' => '',
+                ],
+                'attributes' => [
+                    'id' => 'easyadmin_thumbnail_metadata_properties',
+                    'class' => 'chosen-select',
+                    'multiple' => true,
+                    'data-placeholder' => 'Select properties…', // @translate
+                ],
+            ])
+            ->add([
                 'name' => 'easyadmin_local_path',
                 'type' => Element\Text::class,
                 'options' => [
