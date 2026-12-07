@@ -34,9 +34,10 @@ class ConfiguredThumbnailerFactory implements FactoryInterface
             default:
                 $thumbnailer = $services->build($default);
         }
+        $metadataTypes = $services->get('Omeka\Settings')->get('easyadmin_thumbnail_metadata_types') ?: [];
         return new \EasyAdmin\File\Thumbnailer\Configured(
             $thumbnailer,
-            (bool) $services->get('Omeka\Settings')->get('easyadmin_thumbnail_keep_metadata', true)
+            array_intersect_key($config['thumbnails']['types'] ?? [], array_flip((array) $metadataTypes))
         );
     }
 }

@@ -15,7 +15,10 @@ class ThumbnailMetadataFactory implements FactoryInterface
         return new ThumbnailMetadata(
             is_array($terms) ? $terms : [$terms],
             $config['file_store']['local']['base_path'] ?: (OMEKA_PATH . '/files'),
-            array_keys($config['thumbnails']['types'] ?? [])
+            array_values(array_intersect(
+                array_keys($config['thumbnails']['types'] ?? []),
+                (array) ($services->get('Omeka\Settings')->get('easyadmin_thumbnail_metadata_types') ?: [])
+            ))
         );
     }
 }

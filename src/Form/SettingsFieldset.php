@@ -16,6 +16,11 @@ class SettingsFieldset extends Fieldset
         'maintenance' => 'Maintenance and tests', // @translate
     ];
 
+    /**
+     * @var array
+     */
+    protected $thumbnailTypes = [];
+
     public function init(): void
     {
         $this
@@ -201,15 +206,17 @@ class SettingsFieldset extends Fieldset
                 ],
             ])
             ->add([
-                'name' => 'easyadmin_thumbnail_keep_metadata',
-                'type' => Element\Checkbox::class,
+                'name' => 'easyadmin_thumbnail_metadata_types',
+                'type' => CommonElement\OptionalMultiCheckbox::class,
                 'options' => [
                     'element_group' => 'easy_admin',
-                    'label' => 'Keep the metadata of the original file in the thumbnails', // @translate
-                    'info' => 'Keep the exif, iptc and xmp metadata of the original file in the thumbnails (thumbnailers ImageMagick, Imagick, GD and Vips). The jpeg quality of a thumbnail type can be set in the config with the option "quality" (thumbnails/types/xxx/options/quality).', // @translate
+                    'label' => 'Thumbnails with the metadata of the original file and the properties below', // @translate
+                    'info' => 'Keep the exif, iptc and xmp metadata of the original file and write the selected properties in these thumbnails (thumbnailers ImageMagick, Imagick, GD and Vips). The metadata enlarge the small thumbnails. The jpeg quality of a thumbnail type can be set in the config with the option "quality" (thumbnails/types/xxx/options/quality).', // @translate
+                    'value_options' => $this->getThumbnailTypeOptions(),
                 ],
                 'attributes' => [
-                    'id' => 'easyadmin_thumbnail_keep_metadata',
+                    'id' => 'easyadmin_thumbnail_metadata_types',
+                    'required' => false,
                 ],
             ])
             ->add([
@@ -218,7 +225,7 @@ class SettingsFieldset extends Fieldset
                 'options' => [
                     'element_group' => 'easy_admin',
                     'label' => 'Properties to write in the metadata of the thumbnails', // @translate
-                    'info' => 'The values of the media, else of the item, are written in the iptc and xmp metadata of the jpeg thumbnails. The main dublin core terms (title, creator, subject, description, identifier, rights) are mapped to the standard fields.', // @translate
+                    'info' => 'The values of the media, else of the item, are written in the iptc and xmp metadata of the jpeg thumbnails selected above. The main dublin core terms (title, creator, subject, description, identifier, rights) are mapped to the standard fields.', // @translate
                     'term_as_value' => true,
                     'empty_option' => '',
                 ],
@@ -473,5 +480,20 @@ class SettingsFieldset extends Fieldset
                 ],
             ])
         ;
+    }
+
+    protected function getThumbnailTypeOptions(): array
+    {
+        $options = [];
+        foreach ($this->thumbnailTypes as $type => $thumbnailType) {
+            $options[$type] = sprintf('%s (%spx)', $type, $thumbnailType['constraint'] ?? '?');
+        }
+        return $options;
+    }
+
+    public function setThumbnailTypes(array $thumbnailTypes): self
+    {
+        $this->thumbnailTypes = $thumbnailTypes;
+        return $this;
     }
 }

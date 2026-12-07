@@ -67,13 +67,13 @@ return [
     'form_elements' => [
         'invokables' => [
             Form\ConfigForm::class => Form\ConfigForm::class,
-            Form\SettingsFieldset::class => Form\SettingsFieldset::class,
             Form\AddonManageForm::class => Form\AddonManageForm::class,
             Form\ModuleStateForm::class => Form\ModuleStateForm::class,
         ],
         'factories' => [
             Form\CheckAndFixForm::class => Service\Form\CheckAndFixFormFactory::class,
             Form\CronForm::class => Service\Form\CronFormFactory::class,
+            Form\SettingsFieldset::class => Service\Form\SettingsFieldsetFactory::class,
             // Fix #2236 for Omeka < 4.2 (removed dynamically in Module::getConfig() for 4.2+).
             'Omeka\Form\AssetEditForm' => Service\Form\FormWithEventManagerFactory::class,
         ],
@@ -364,7 +364,7 @@ return [
             // Easy admin.
             'easyadmin_local_path' => OMEKA_PATH . '/files/import',
             'easyadmin_local_paths' => [],
-            'easyadmin_thumbnail_keep_metadata' => true,
+            'easyadmin_thumbnail_metadata_types' => [],
             'easyadmin_thumbnail_metadata_properties' => [],
             'easyadmin_user_directories' => false,
             'easyadmin_disable_csrf' => false,

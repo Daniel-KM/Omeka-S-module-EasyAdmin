@@ -68,7 +68,7 @@ class ThumbnailMetadata
 
     public function hasTerms(): bool
     {
-        return (bool) $this->terms;
+        return $this->terms && $this->types;
     }
 
     /**
