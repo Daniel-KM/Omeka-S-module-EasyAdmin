@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-18 09:21+0000\n"
+"POT-Creation-Date: 2026-12-14 07:08+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: data/scripts/upgrade.php:43 Module.php:282
+#: data/scripts/upgrade.php:43 Module.php:288
 #, php-format
 msgid "The module %1$s should be upgraded to version %2$s or later."
 msgstr ""
@@ -32,146 +32,191 @@ msgid ""
 "remove them first."
 msgstr ""
 
-#: Module.php:477
+#: Module.php:483
 msgid "WARNING:"
 msgstr ""
 
-#: Module.php:489
+#: Module.php:495
 msgid "Remove directory \"files/check\""
 msgstr ""
 
-#: Module.php:1096
+#: Module.php:1142 src/Job/FileDerivative.php:169
+msgid "Failed"
+msgstr ""
+
+#: Module.php:1143
+msgid "With errors"
+msgstr ""
+
+#: Module.php:1144
+msgid "With warnings"
+msgstr ""
+
+#: Module.php:1152
+msgid "Filter jobs"
+msgstr ""
+
+#: Module.php:1178
+#, php-format
+msgid "Errors: %d"
+msgstr ""
+
+#: Module.php:1179
+#, php-format
+msgid "Warnings: %d"
+msgstr ""
+
+#: Module.php:1237
+msgid "Background jobs"
+msgstr ""
+
+#: Module.php:1238
+#, php-format
+msgid ""
+"%d background jobs failed to start during the last seven days because of the "
+"PHP-CLI configuration."
+msgstr ""
+
+#: Module.php:1240
+msgid "Check the PHP-CLI with the task \"Check\" of the background jobs"
+msgstr ""
+
+#: Module.php:1292
 msgid "Reset to the configuration of the theme"
 msgstr ""
 
-#: Module.php:1097
+#: Module.php:1293
 msgid ""
 "The blocks of this site will be removed, so the blocks configured by the "
 "theme will be used again."
 msgstr ""
 
-#: Module.php:1098
+#: Module.php:1294
 msgid "Confirm reset"
 msgstr ""
 
-#: Module.php:1582
+#: Module.php:1778
 msgid "[not in site]"
 msgstr ""
 
-#: Module.php:1684
+#: Module.php:1883
 msgid "Enable filters"
 msgstr ""
 
-#: Module.php:1685
+#: Module.php:1884
 msgid "Add a live filter and a section navigation to this page."
 msgstr ""
 
-#: Module.php:1722
+#: Module.php:1921
 msgid "Filter settings…"
 msgstr ""
 
-#: Module.php:1723
+#: Module.php:1922
 #, php-format
 msgid "%s settings"
 msgstr ""
 
-#: Module.php:1724
+#: Module.php:1923
 msgid "Sections"
 msgstr ""
 
-#: Module.php:1725
+#: Module.php:1924
 msgid "Text fields"
 msgstr ""
 
-#: Module.php:1726
+#: Module.php:1925
 msgid "Non-text fields"
 msgstr ""
 
-#: Module.php:1727
-msgid "Include values"
-msgstr ""
-
-#: src/Controller/Admin/CheckAndFixController.php:572
+#: src/Controller/Admin/CheckAndFixController.php:1087
 msgid "unknown"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:653
+#: src/Controller/Admin/CheckAndFixController.php:1168
 msgid "no proxy"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:711
+#: src/Controller/Admin/CheckAndFixController.php:1226
 msgid "nothing is sent"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:712
+#: src/Controller/Admin/CheckAndFixController.php:1227
 msgid "capture"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:713
-#: src/Controller/Admin/CheckAndFixController.php:1299
+#: src/Controller/Admin/CheckAndFixController.php:1228
+#: src/Controller/Admin/CheckAndFixController.php:1814
 msgid "none"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:843
+#: src/Controller/Admin/CheckAndFixController.php:1358
 msgid "the options of curl in \"config/local.config.php\""
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:846
+#: src/Controller/Admin/CheckAndFixController.php:1361
 msgid "the environment of the server"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1304
+#: src/Controller/Admin/CheckAndFixController.php:1819
 msgid "missing"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2206
+#: src/Controller/Admin/CheckAndFixController.php:2740
 msgid "the path is invalid"
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:255
+#: src/Controller/Admin/FileManagerController.php:257
 #: src/Media/Ingester/BulkUpload.php:121
 msgid "Pause"
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:256
+#: src/Controller/Admin/FileManagerController.php:258
 #: src/Media/Ingester/BulkUpload.php:122
 msgid "Resume"
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:257
+#: src/Controller/Admin/FileManagerController.php:259
 #: src/Media/Ingester/BulkUpload.php:123
 msgid "No files currently selected for upload"
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:259
+#: src/Controller/Admin/FileManagerController.php:261
 #: src/Media/Ingester/BulkUpload.php:125
 msgid "Not a valid file type or extension. Update your selection."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:260
+#: src/Controller/Admin/FileManagerController.php:262
 #: src/Media/Ingester/BulkUpload.php:126
 msgid "Not a valid file type, extension or size. Update your selection."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:261
+#: src/Controller/Admin/FileManagerController.php:263
 #: src/Media/Ingester/BulkUpload.php:127
 msgid "An issue occurred."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:482
+#: src/Controller/Admin/FileManagerController.php:264
+#: src/Media/Ingester/BulkUpload.php:128
+msgid ""
+"The upload is stopped because the session expired. Log in again, reload the "
+"page and upload the remaining files again."
+msgstr ""
+
+#: src/Controller/Admin/FileManagerController.php:485
 #, php-format
 msgid "(deleted user #%d)"
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:484
+#: src/Controller/Admin/FileManagerController.php:487
 msgid "your directory"
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:505
+#: src/Controller/Admin/FileManagerController.php:508
 msgid "This directory is managed by Omeka and is read-only."
 msgstr ""
 
 #: src/Controller/UploadController.php:83
+#: src/Controller/UploadController.php:304
 msgid "User not authenticated."
 msgstr ""
 
@@ -203,122 +248,118 @@ msgstr ""
 msgid "An existing file was overridden."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:106 src/Job/AbstractCheckFile.php:396
+#: src/Job/AbstractCheckFile.php:103 src/Job/AbstractCheckFile.php:393
 msgid "[empty]"
 msgstr ""
 
-#: src/Job/FileDerivative.php:152
+#: src/Job/FileDerivative.php:166
 msgid "Skipped"
 msgstr ""
 
-#: src/Job/FileDerivative.php:153 src/Job/FileDimension.php:241
+#: src/Job/FileDerivative.php:167 src/Job/FileDimension.php:235
 msgid "Not readable"
 msgstr ""
 
-#: src/Job/FileDerivative.php:154
+#: src/Job/FileDerivative.php:168
 msgid "Not writeable"
 msgstr ""
 
-#: src/Job/FileDerivative.php:155
-msgid "Failed"
-msgstr ""
-
-#: src/Job/FileDimension.php:240
+#: src/Job/FileDimension.php:234
 msgid "Missing file"
 msgstr ""
 
-#: src/Job/FileDimension.php:242
+#: src/Job/FileDimension.php:236
 msgid "Empty file"
 msgstr ""
 
-#: src/Job/FileMissing.php:420 src/Job/FileMissing.php:679
+#: src/Job/FileMissing.php:404 src/Job/FileMissing.php:663
 msgid "No source"
 msgstr ""
 
-#: src/Job/FileMissing.php:421
+#: src/Job/FileMissing.php:405
 msgid "Copy issue"
 msgstr ""
 
-#: src/Job/FileMissing.php:422
+#: src/Job/FileMissing.php:406
 msgid "Already exists"
 msgstr ""
 
-#: src/Job/FileMissing.php:680
+#: src/Job/FileMissing.php:664
 msgid "Item removed"
 msgstr ""
 
-#: src/Job/FileMissing.php:681
+#: src/Job/FileMissing.php:665
 msgid "Media removed"
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:215
+#: src/Job/ThemeTemplate.php:206
 #, php-format
 msgid "Automatically appended via module EasyAdmin on %s"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:132
+#: src/Media/Ingester/BulkUpload.php:133
 msgid "Upload files"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:133
+#: src/Media/Ingester/BulkUpload.php:134
 msgid "Drag and drop"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:134
+#: src/Media/Ingester/BulkUpload.php:135
 #: view/easy-admin/admin/file-manager/browse.phtml:114
 msgid "Browse files"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:135
+#: src/Media/Ingester/BulkUpload.php:136
 msgid "Select directory"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:136
+#: src/Media/Ingester/BulkUpload.php:137
 msgid "Wait before submission…"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:139
+#: src/Media/Ingester/BulkUpload.php:140
 msgid "Sort…"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:140
+#: src/Media/Ingester/BulkUpload.php:141
 msgid "By file name"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:141
+#: src/Media/Ingester/BulkUpload.php:142
 msgid "By extension first"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:142
+#: src/Media/Ingester/BulkUpload.php:143
 msgid "By extension last"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:143
+#: src/Media/Ingester/BulkUpload.php:144
 msgid "By media type"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:145
+#: src/Media/Ingester/BulkUpload.php:146
 msgid "Simple"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:146
+#: src/Media/Ingester/BulkUpload.php:147
 msgid "Alphabetic"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:147
+#: src/Media/Ingester/BulkUpload.php:148
 msgid "Simple (with folder)"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:148
+#: src/Media/Ingester/BulkUpload.php:149
 msgid "Alphabetic (with folder)"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:149
+#: src/Media/Ingester/BulkUpload.php:150
 #: view/easy-admin/admin/file-manager/browse.phtml:125
 msgid "Hide uploaded files"
 msgstr ""
 
-#: src/Media/Ingester/BulkUpload.php:150
+#: src/Media/Ingester/BulkUpload.php:151
 msgid "Allow to submit before full upload"
 msgstr ""
 
@@ -581,7 +622,7 @@ msgid "Show only dangerous tasks and risky options"
 msgstr ""
 
 #: view/easy-admin/admin/cron/index.phtml:28
-msgid "Regular tasks"
+msgid "Scheduled tasks"
 msgstr ""
 
 #: view/easy-admin/admin/cron/index.phtml:39
@@ -765,7 +806,7 @@ msgid "Install new module"
 msgstr ""
 
 #: view/easy-admin/admin/module/browse.phtml:185
-#: view/easy-admin/admin/module/browse.phtml:613
+#: view/easy-admin/admin/module/browse.phtml:583
 msgid "Filter modules…"
 msgstr ""
 
@@ -851,39 +892,26 @@ msgstr ""
 msgid "Select %s"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:437
+#: view/easy-admin/admin/module/browse.phtml:424
+#: view/easy-admin/admin/theme/browse.phtml:251
+msgid "Managed by Composer"
+msgstr ""
+
+#: view/easy-admin/admin/module/browse.phtml:431
 #, php-format
 msgid ""
 "Set the version %1$s of the database to the version %2$s of the files. The "
 "database schema and the data are not modified."
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:438
-msgid "Set the version of the database to the version of the files"
-msgstr ""
-
-#: view/easy-admin/admin/module/browse.phtml:439
-msgid "Fix version"
-msgstr ""
-
-#: view/easy-admin/admin/module/browse.phtml:448
-#: view/easy-admin/admin/module/browse.phtml:449
-msgid "Download the new version"
-msgstr ""
-
-#: view/easy-admin/admin/module/browse.phtml:473
-#: view/easy-admin/admin/theme/browse.phtml:251
-msgid "Managed by Composer"
-msgstr ""
-
-#: view/easy-admin/admin/module/browse.phtml:488
+#: view/easy-admin/admin/module/browse.phtml:458
 #, php-format
 msgid ""
 "The database is on version %1$s and the files are on version %2$s: an "
 "upgrade is pending."
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:494
+#: view/easy-admin/admin/module/browse.phtml:464
 #, php-format
 msgid ""
 "The database is on version %1$s but the installed files are on version %2$s. "
@@ -892,72 +920,72 @@ msgid ""
 "files again."
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:497
+#: view/easy-admin/admin/module/browse.phtml:467
 #, php-format
 msgid "⚠ DB: %s"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:501
+#: view/easy-admin/admin/module/browse.phtml:471
 #, php-format
 msgid "Latest version compatible with Omeka S %s"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:504
+#: view/easy-admin/admin/module/browse.phtml:474
 msgid "Latest version, not compatible with this Omeka S"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:504
+#: view/easy-admin/admin/module/browse.phtml:474
 #, php-format
 msgid "latest: %s"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:507
+#: view/easy-admin/admin/module/browse.phtml:477
 #: view/easy-admin/admin/theme/browse.phtml:268
 msgid "No compatible version available"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:507
+#: view/easy-admin/admin/module/browse.phtml:477
 #: view/easy-admin/admin/theme/browse.phtml:268
 msgid "(incompatible)"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:510
+#: view/easy-admin/admin/module/browse.phtml:480
 msgid "Compatibility unknown (github/gitlab list)"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:516
+#: view/easy-admin/admin/module/browse.phtml:486
 msgid "Error: invalid Module.php"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:518
+#: view/easy-admin/admin/module/browse.phtml:488
 msgid "Error: invalid module.ini"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:520
-#: view/easy-admin/admin/module/browse.phtml:634
+#: view/easy-admin/admin/module/browse.phtml:490
+#: view/easy-admin/admin/module/browse.phtml:604
 #: view/easy-admin/admin/theme/browse.phtml:271
 #: view/easy-admin/admin/theme/browse.phtml:375
 #, php-format
 msgid "Requires Omeka S %s"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:522
+#: view/easy-admin/admin/module/browse.phtml:492
 msgid "Not in filesystem"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:543
+#: view/easy-admin/admin/module/browse.phtml:513
 msgid "No modules found."
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:575
+#: view/easy-admin/admin/module/browse.phtml:545
 msgid "Remove modules"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:576
+#: view/easy-admin/admin/module/browse.phtml:546
 msgid "Are you sure you would like to remove the selected modules?"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:578
+#: view/easy-admin/admin/module/browse.phtml:548
 #, php-format
 msgid ""
 "%1$s: this action will uninstall the modules from the database, so their "
@@ -965,35 +993,35 @@ msgid ""
 "created."
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:581
+#: view/easy-admin/admin/module/browse.phtml:551
 #: view/easy-admin/admin/theme/browse.phtml:335
 msgid "Confirm remove"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:593
+#: view/easy-admin/admin/module/browse.phtml:563
 msgid "Install new module from catalogue"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:595
+#: view/easy-admin/admin/module/browse.phtml:565
 msgid "Select the modules to install or use a curated selection."
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:596
+#: view/easy-admin/admin/module/browse.phtml:566
 #, php-format
 msgid ""
 "For more information, see pages of known %1$smodules%2$s or "
 "%3$sOmeka.org%2$s."
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:602
+#: view/easy-admin/admin/module/browse.phtml:572
 msgid "Curated selection"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:604
+#: view/easy-admin/admin/module/browse.phtml:574
 msgid "Select a selection…"
 msgstr ""
 
-#: view/easy-admin/admin/module/browse.phtml:647
+#: view/easy-admin/admin/module/browse.phtml:617
 #: view/easy-admin/admin/theme/browse.phtml:388
 msgid "Install selected"
 msgstr ""
@@ -1576,6 +1604,14 @@ msgid ""
 "number of heavy jobs running at the same time."
 msgstr ""
 
+#: data/scripts/upgrade.php:679
+msgid ""
+"The jpeg quality of each thumbnail type can be set in the config, the "
+"metadata of the original file can be kept in the selected thumbnail types "
+"and the values of some properties (rights, identifier…) can be written in "
+"them (main settings)."
+msgstr ""
+
 #: data/scripts/task.php:50
 msgid ""
 "Usage: php data/scripts/task.php [arguments]\n"
@@ -1721,144 +1757,170 @@ msgstr ""
 msgid "Fatal error: {message} in {file}:{line}"
 msgstr ""
 
-#: Module.php:370
+#: Module.php:376
 msgid ""
 "Upgrading module BulkCheck: Unable to rename directory \"files/bulk_check\" "
 "into \"files/check\". Trying to create it."
 msgstr ""
 
-#: Module.php:380
+#: Module.php:386
 msgid ""
 "Upgrading module BulkCheck: {count} files of directory \"files/bulk_check\" "
 "were not moved into \"files/check\", because they exist there already or "
 "cannot be moved. Check them, then remove the directory."
 msgstr ""
 
-#: Module.php:399
+#: Module.php:405
 msgid ""
 "These directories are not writeable: {dirs}. Related features (check, "
 "backup, bulk import) are disabled until permissions are fixed."
 msgstr ""
 
-#: Module.php:446
+#: Module.php:452
 msgid ""
 "The module \"{module}\" was merged into module \"{module_2}\" and "
 "uninstalled."
 msgstr ""
 
-#: Module.php:483
+#: Module.php:489
 msgid ""
 "All stored files from checks and fixes, if any, will be removed from folder "
 "\"{folder}\"."
 msgstr ""
 
-#: Module.php:1578
+#: Module.php:1115 src/Job/FileDerivative.php:312
+msgid ""
+"Media #{media_id}: the metadata of the thumbnails cannot be written: "
+"{message}"
+msgstr ""
+
+#: Module.php:1143
+msgid "errors"
+msgstr ""
+
+#: Module.php:1144
+msgid "warnings"
+msgstr ""
+
+#: Module.php:1152
+msgid "</nav>"
+msgstr ""
+
+#: Module.php:1774
 msgid "View this {resource_type} in \"{site}\""
 msgstr ""
 
-#: Module.php:1936
+#: Module.php:2134
 msgid "File successfuly uploaded."
 msgstr ""
 
-#: Module.php:1937
+#: Module.php:2135
 msgid "The total of file sizes exceeds the the server limit directive."
 msgstr ""
 
-#: Module.php:1938
+#: Module.php:2136
 msgid "The file size exceeds the specified limit."
 msgstr ""
 
-#: Module.php:1939
+#: Module.php:2137
 msgid "The file was only partially uploaded."
 msgstr ""
 
-#: Module.php:1940
+#: Module.php:2138
 msgid "No file was uploaded."
 msgstr ""
 
-#: Module.php:1941
+#: Module.php:2139
 msgid "The temporary folder to store the file is missing."
 msgstr ""
 
-#: Module.php:1942
+#: Module.php:2140
 msgid "Failed to write file to disk."
 msgstr ""
 
-#: Module.php:1943
+#: Module.php:2141
 msgid "A PHP extension stopped the file upload."
 msgstr ""
 
-#: Module.php:1968
+#: Module.php:2166
 msgid "There is no uploaded files."
 msgstr ""
 
-#: Module.php:1987
+#: Module.php:2185
 msgid "File #{index} \"{filename}\" has an error: {error}."
 msgstr ""
 
-#: Module.php:1994
+#: Module.php:2192
 msgid "File #{index} \"{filename}\" must not start with a \".\"."
 msgstr ""
 
-#: Module.php:2001
+#: Module.php:2199
 msgid "File #{index} \"{filename}\" must not contain a reserved character."
 msgstr ""
 
-#: Module.php:2008
+#: Module.php:2206
 msgid ""
 "File #{index} temp name \"{filename}\" must not contain a reserved character."
 msgstr ""
 
-#: Module.php:2016
+#: Module.php:2214
 msgid "File #{index} \"{filename}\" is an empty file."
 msgstr ""
 
-#: Module.php:2187
+#: Module.php:2385
 msgid ""
 "An error occurred when fetching asset \"{asset_filename}\" (#{asset_id}): "
 "{errors}"
 msgstr ""
 
-#: Module.php:2202
+#: Module.php:2400
 msgid ""
 "An error occurred when optimizing asset \"{asset_filename}\" (#{asset_id}): "
 "{error}"
 msgstr ""
 
-#: Module.php:2231
+#: Module.php:2429
 msgid ""
 "An error occurred when storing asset \"{asset_filename}\" (#{asset_id}): "
 "{error}"
 msgstr ""
 
-#: Module.php:2267
+#: Module.php:2465
 msgid ""
 "The asset \"{asset_filename}\" (#{asset_id}) has been successfully optimized "
 "by {percent}%, from {size_1} to {size_2} bytes."
 msgstr ""
 
-#: Module.php:2297
+#: Module.php:2495
 msgid "Asset #{asset_id}: cannot rename, asset has no name."
 msgstr ""
 
-#: Module.php:2309
+#: Module.php:2507
 msgid "Asset #{asset_id}: cannot rename, sanitized name is empty."
 msgstr ""
 
-#: Module.php:2321
+#: Module.php:2519
 msgid ""
 "Asset #{asset_id}: cannot rename, file \"{filename}\" not found in asset "
 "directory."
 msgstr ""
 
-#: Module.php:2367
+#: Module.php:2565
 msgid ""
 "Unable to rename asset file from \"{old}\" to \"{new}\": {error}. Check that "
 "the web server has write permission on the directory \"{dir}\"."
 msgstr ""
 
-#: Module.php:2424
+#: Module.php:2622
 msgid "Store with original name"
+msgstr ""
+
+#: view/easy-admin/admin/module/browse.phtml:430
+msgid "Fix version"
+msgstr ""
+
+#: view/easy-admin/admin/module/browse.phtml:446
+msgid "Download the new version"
 msgstr ""
 
 #: src/Mvc/Controller/Plugin/Addons.php:506
@@ -2358,28 +2420,33 @@ msgid ""
 "the following to config/local.config.php:<br><pre>{config}</pre>"
 msgstr ""
 
-#: src/Job/FakeImages.php:89
+#: src/Job/FakeImages.php:45 src/Job/Backup.php:108
+#: src/Job/FileDerivativeFileSystem.php:46 src/Job/DatabaseBackup.php:84
+msgid "The directory \"{path}\" is not writeable."
+msgstr ""
+
+#: src/Job/FakeImages.php:93
 msgid ""
 "No image of Wikimedia Commons could be downloaded for the keyword \"{keyword}"
 "\"."
 msgstr ""
 
-#: src/Job/FakeImages.php:97
+#: src/Job/FakeImages.php:100
 msgid ""
 "{count} images of Wikimedia Commons were downloaded for the keyword "
 "\"{keyword}\" into \"{dir}\"."
 msgstr ""
 
 #: src/Job/FileStorage.php:15 src/Job/FileSize.php:15
-#: src/Job/FileMissing.php:11 src/Job/FileDerivative.php:29
-#: src/Job/FileExcess.php:11 src/Job/FileHash.php:15
+#: src/Job/FileMissing.php:13 src/Job/FileDerivative.php:29
+#: src/Job/FileExcess.php:12 src/Job/FileHash.php:15
 #: src/Job/FileMediaType.php:15
 msgid "Extension"
 msgstr ""
 
 #: src/Job/FileStorage.php:16 src/Job/FileSize.php:16
-#: src/Job/FileDimension.php:13 src/Job/FileMissing.php:14
-#: src/Job/FileDerivative.php:30 src/Job/FileExcess.php:14
+#: src/Job/FileDimension.php:13 src/Job/FileMissing.php:16
+#: src/Job/FileDerivative.php:30 src/Job/FileExcess.php:15
 #: src/Job/FileHash.php:16 src/Job/FileMediaType.php:16
 msgid "Exists"
 msgstr ""
@@ -2395,47 +2462,47 @@ msgstr ""
 #: src/Job/FileStorage.php:19 src/Job/FileSize.php:19
 #: src/Job/DbResourceTitle.php:15 src/Job/DbUtf8Encode.php:16
 #: src/Job/FileMediaNoOriginal.php:12 src/Job/FileDimension.php:16
-#: src/Job/DbItemNoValue.php:13 src/Job/FileMissing.php:16
-#: src/Job/FileDerivative.php:32 src/Job/FileExcess.php:17
+#: src/Job/DbItemNoValue.php:14 src/Job/FileMissing.php:18
+#: src/Job/FileDerivative.php:32 src/Job/FileExcess.php:18
 #: src/Job/FileHash.php:19 src/Job/FileMediaType.php:19
-#: src/Job/ThemeTemplate.php:11
+#: src/Job/ThemeTemplate.php:13
 msgid "Fixed"
 msgstr ""
 
-#: src/Job/DbResourceIncomplete.php:20 src/Job/DbResourceInvalid.php:20
-#: src/Job/DbJob.php:24 src/Job/AbstractCheckFile.php:40
-#: src/Job/DbResourceTitle.php:60 src/Job/DbUtf8Encode.php:67
-#: src/Job/Backup.php:104 src/Job/DbSession.php:72 src/Job/DbLog.php:71
-#: src/Job/FileMediaNoOriginal.php:27 src/Job/FileDimension.php:49
-#: src/Job/DbItemPrimaryMedia.php:28 src/Job/DirExcess.php:16
-#: src/Job/DbItemNoValue.php:29 src/Job/DbValueAnnotationTemplate.php:38
-#: src/Job/FileMissing.php:147 src/Job/MediaPosition.php:16
-#: src/Job/DbValueClean.php:153 src/Job/FileExcess.php:52
-#: src/Job/DbResourceOrphans.php:27 src/Job/DbCustomVocabMissingItemSets.php:45
+#: src/Job/DbResourceIncomplete.php:17 src/Job/DbResourceInvalid.php:17
+#: src/Job/DbJob.php:24 src/Job/AbstractCheckFile.php:39
+#: src/Job/DbResourceTitle.php:57 src/Job/DbUtf8Encode.php:64
+#: src/Job/Backup.php:98 src/Job/DbSession.php:72 src/Job/DbLog.php:69
+#: src/Job/FileMediaNoOriginal.php:24 src/Job/FileDimension.php:43
+#: src/Job/DbItemPrimaryMedia.php:23 src/Job/DirExcess.php:16
+#: src/Job/DbItemNoValue.php:27 src/Job/DbValueAnnotationTemplate.php:33
+#: src/Job/FileMissing.php:137 src/Job/MediaPosition.php:16
+#: src/Job/DbValueClean.php:148 src/Job/FileExcess.php:49
+#: src/Job/DbResourceOrphans.php:24 src/Job/DbCustomVocabMissingItemSets.php:43
 msgid "Process \"{process}\" completed."
 msgstr ""
 
-#: src/Job/DbResourceIncomplete.php:68
+#: src/Job/DbResourceIncomplete.php:65
 msgid "There are {count}/{total} resources that are not specified."
 msgstr ""
 
-#: src/Job/DbResourceIncomplete.php:85
+#: src/Job/DbResourceIncomplete.php:82
 msgid "{count}/{total} resources that were not specified were removed."
 msgstr ""
 
-#: src/Job/DbResourceInvalid.php:59
+#: src/Job/DbResourceInvalid.php:56
 msgid "There are no resources with invalid resource type."
 msgstr ""
 
-#: src/Job/DbResourceInvalid.php:65
+#: src/Job/DbResourceInvalid.php:62
 msgid "There are {count} resources with invalid resource type: {json}."
 msgstr ""
 
-#: src/Job/DbResourceInvalid.php:91
+#: src/Job/DbResourceInvalid.php:88
 msgid "{count} resources with invalid resource type were fixed."
 msgstr ""
 
-#: src/Job/DbResourceInvalid.php:98
+#: src/Job/DbResourceInvalid.php:95
 msgid ""
 "There are {count} resources with invalid resource type that cannot be fixed "
 "automatically: {json}."
@@ -2459,205 +2526,205 @@ msgstr ""
 msgid "A total of {count} dead jobs have been cleaned."
 msgstr ""
 
-#: src/Job/ManageAddons.php:42
+#: src/Job/ManageAddons.php:43
 msgid "Starting the process \"{operation}\" for {count} addons: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:143
+#: src/Job/ManageAddons.php:144
 msgid "Unknown addon for update: {name}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:170
+#: src/Job/ManageAddons.php:168 src/Job/ManageAddons.php:173
 msgid "Failed to update: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:176
+#: src/Job/ManageAddons.php:179
 msgid "Updated: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:190
+#: src/Job/ManageAddons.php:193
 msgid ""
 "The upgrade of the database of the modules is processed in job #{job_id}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:228
+#: src/Job/ManageAddons.php:231
 msgid ""
 "No upgrade needed for: {addons}. Only the modules whose files were updated "
 "can be upgraded."
 msgstr ""
 
-#: src/Job/ManageAddons.php:237
+#: src/Job/ManageAddons.php:237 src/Job/ManageAddons.php:242
 msgid "Failed to upgrade: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:243
+#: src/Job/ManageAddons.php:248
 msgid "Upgraded: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:294
+#: src/Job/ManageAddons.php:296 src/Job/ManageAddons.php:301
 msgid "Failed to remove: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:300
+#: src/Job/ManageAddons.php:307
 msgid "Removed: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:324 src/Controller/Admin/ModuleController.php:509
+#: src/Job/ManageAddons.php:331 src/Controller/Admin/ModuleController.php:509
 #: src/Controller/Admin/ModuleController.php:664
 msgid "Upgrade of module \"{name}\" finalized."
 msgstr ""
 
-#: src/Job/ManageAddons.php:330
+#: src/Job/ManageAddons.php:337
 msgid "Upgrade of module \"{name}\" could not be finalized: {error}"
 msgstr ""
 
-#: src/Job/ManageAddons.php:386
+#: src/Job/ManageAddons.php:393
 msgid "The following addons are unknown: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:392
+#: src/Job/ManageAddons.php:399
 msgid "The following addons are already installed: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:401
+#: src/Job/ManageAddons.php:405 src/Job/ManageAddons.php:413
 msgid "The following addons failed to {operation}: {addons}."
 msgstr ""
 
-#: src/Job/ManageAddons.php:410
+#: src/Job/ManageAddons.php:422
 msgid "The following addons were successfully with {operation}: {addons}."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:54
+#: src/Job/AbstractCheckFile.php:53
 msgid "Column {type} does not exist or cannot be checked."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:71
+#: src/Job/AbstractCheckFile.php:68
 msgid ""
 "{total_size}/{total_no} media have no original file, but a {type}, and were "
 "fixed."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:76
+#: src/Job/AbstractCheckFile.php:73
 msgid "{total_size}/{total_no} media have no original file, but a {type}."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:82
+#: src/Job/AbstractCheckFile.php:79
 msgid "{total_no} media have no original file, so no {type}."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:92 src/Job/FileMissing.php:370
+#: src/Job/AbstractCheckFile.php:89 src/Job/FileMissing.php:354
 msgid "Checking {total} media with original files."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:98 src/Job/FileMissing.php:384
+#: src/Job/AbstractCheckFile.php:95 src/Job/FileMissing.php:368
 #: src/Job/MediaPosition.php:27
 msgid "No media to process."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:128 src/Job/FileMediaNoOriginal.php:104
-#: src/Job/FileDimension.php:284 src/Job/FileMissing.php:475
-#: src/Job/FileMissing.php:720
+#: src/Job/AbstractCheckFile.php:125 src/Job/FileMediaNoOriginal.php:101
+#: src/Job/FileDimension.php:278 src/Job/FileMissing.php:459
+#: src/Job/FileMissing.php:704
 msgid "{processed}/{total} media processed."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:134 src/Job/DbResourceTitle.php:208
-#: src/Job/DbResourceTitle.php:362 src/Job/DbResourceTitle.php:515
-#: src/Job/DbUtf8Encode.php:182 src/Job/FileMediaNoOriginal.php:97
-#: src/Job/FileDimension.php:119 src/Job/FileDimension.php:277
-#: src/Job/FileMissing.php:468 src/Job/FileMissing.php:713
-#: src/Job/FileMissing.php:846 src/Job/MediaPosition.php:61
-#: src/Job/FileExcess.php:261
+#: src/Job/AbstractCheckFile.php:131 src/Job/DbResourceTitle.php:205
+#: src/Job/DbResourceTitle.php:359 src/Job/DbResourceTitle.php:512
+#: src/Job/DbUtf8Encode.php:179 src/Job/FileMediaNoOriginal.php:94
+#: src/Job/FileDimension.php:113 src/Job/FileDimension.php:271
+#: src/Job/FileMissing.php:452 src/Job/FileMissing.php:697
+#: src/Job/FileMissing.php:830 src/Job/MediaPosition.php:61
+#: src/Job/FileExcess.php:256
 msgid "The job was stopped."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:183
+#: src/Job/AbstractCheckFile.php:180
 msgid ""
 "Media #{media_id} ({processed}/{total}): original file \"{filename}\" has no "
 "value and cannot be renamed."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:193
+#: src/Job/AbstractCheckFile.php:190
 msgid ""
 "Media #{media_id} ({processed}/{total}): original file \"{filename}\" is "
 "write protected and cannot be renamed."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:239
+#: src/Job/AbstractCheckFile.php:236
 msgid ""
 "Media #{media_id} ({processed}/{total}): original file \"{filename}\" was "
 "renamed \"{filename_2}\"."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:250
+#: src/Job/AbstractCheckFile.php:247
 msgid ""
 "Media #{media_id} ({processed}/{total}): original file \"{filename}\" cannot "
 "be renamed \"{filename_2}\"."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:267
+#: src/Job/AbstractCheckFile.php:264
 msgid ""
 "Media #{media_id} ({processed}/{total}): original file \"{filename}\" "
 "updated with {type} = {real_value} (was {old_value})."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:293
+#: src/Job/AbstractCheckFile.php:290
 msgid ""
 "Media #{media_id} ({processed}/{total}): original file \"{filename}\" has no "
 "{type}, but should be {real_value}."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:306
+#: src/Job/AbstractCheckFile.php:303
 msgid ""
 "Media #{media_id} ({processed}/{total}): original file \"{filename}\" has a "
 "different {type}: {db_value} ≠ {real_value}."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:324
+#: src/Job/AbstractCheckFile.php:321
 msgid ""
 "Media #{media_id} ({processed}/{total}): original file \"{filename}\" does "
 "not exist."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:351 src/Job/FileDimension.php:398
+#: src/Job/AbstractCheckFile.php:348 src/Job/FileDimension.php:392
 #: src/Job/MediaPosition.php:124
 msgid ""
 "End of process: {processed}/{total} processed, {total_succeed} succeed, "
 "{total_failed} failed."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:384
+#: src/Job/AbstractCheckFile.php:381
 msgid "No digital object to process."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:389 src/Job/FileMissing.php:815
+#: src/Job/AbstractCheckFile.php:386 src/Job/FileMissing.php:799
 msgid "Checking {total} digital objects with original files."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:412
+#: src/Job/AbstractCheckFile.php:409
 msgid "{processed}/{total} digital objects processed."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:440
+#: src/Job/AbstractCheckFile.php:437
 msgid ""
 "DigitalObject #{id} ({processed}/{total}): original file \"{filename}\" does "
 "not exist."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:511
+#: src/Job/AbstractCheckFile.php:508
 msgid "DigitalObject #{id}: {type} updated to {real_value} (was {old_value})."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:521
+#: src/Job/AbstractCheckFile.php:518
 msgid "DigitalObject #{id}: {type} differs: {db_value} ≠ {real_value}."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:541 src/Job/FileMissing.php:888
+#: src/Job/AbstractCheckFile.php:538 src/Job/FileMissing.php:872
 msgid ""
 "End of process (digital objects): {processed}/{total} processed, "
 "{total_succeed} succeed, {total_failed} failed."
 msgstr ""
 
-#: src/Job/AbstractCheckFile.php:636
+#: src/Job/AbstractCheckFile.php:633
 msgid "Directory or file not readable: {error}"
 msgstr ""
 
@@ -2695,41 +2762,41 @@ msgstr ""
 msgid "Different"
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:68 src/Job/DbUtf8Encode.php:75
+#: src/Job/DbResourceTitle.php:65 src/Job/DbUtf8Encode.php:72
 msgid "You should reindex the Omeka metadata."
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:82
+#: src/Job/DbResourceTitle.php:79
 msgid "No resource to process."
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:105
+#: src/Job/DbResourceTitle.php:102
 msgid "Using API mode: triggers all Omeka events and modules."
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:160
+#: src/Job/DbResourceTitle.php:157
 msgid "{count} templates have fallback title properties."
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:215 src/Job/DbResourceTitle.php:356
-#: src/Job/DbResourceTitle.php:522 src/Job/DbLoopResources.php:148
+#: src/Job/DbResourceTitle.php:212 src/Job/DbResourceTitle.php:353
+#: src/Job/DbResourceTitle.php:519 src/Job/DbLoopResources.php:148
 msgid "{processed}/{total} resources processed."
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:314
+#: src/Job/DbResourceTitle.php:311
 msgid ""
 "End of process: {processed}/{total} processed, {total_succeed} different."
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:472
+#: src/Job/DbResourceTitle.php:469
 msgid "End of process: {processed}/{total} processed, {total_succeed} updated."
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:584
+#: src/Job/DbResourceTitle.php:581
 msgid "Error updating resource #{resource_id}: {error}"
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:598
+#: src/Job/DbResourceTitle.php:595
 msgid ""
 "End of process: {processed}/{total} processed, {total_succeed} updated via "
 "API."
@@ -2743,19 +2810,19 @@ msgstr ""
 msgid "Proposed content"
 msgstr ""
 
-#: src/Job/DbUtf8Encode.php:54
+#: src/Job/DbUtf8Encode.php:51
 msgid "You should specify the types of records to check or fix."
 msgstr ""
 
-#: src/Job/DbUtf8Encode.php:154
+#: src/Job/DbUtf8Encode.php:151
 msgid "Checking {total} records \"{name}\" with a \"{value}\"."
 msgstr ""
 
-#: src/Job/DbUtf8Encode.php:176
+#: src/Job/DbUtf8Encode.php:173
 msgid "{processed}/{total} records processed."
 msgstr ""
 
-#: src/Job/DbUtf8Encode.php:281
+#: src/Job/DbUtf8Encode.php:278
 msgid ""
 "End of process: {processed}/{total} processed, {total_utf8} already utf-8, "
 "{total_succeed} converted ({type})."
@@ -2785,25 +2852,25 @@ msgstr ""
 msgid "All checked modules are clean or have no reference checksums."
 msgstr ""
 
-#: src/Job/Backup.php:52
+#: src/Job/Backup.php:49
 msgid ""
 "To do a backup, the php extension \"zip\" or the command \"zip\" should be "
 "installed on the server."
 msgstr ""
 
-#: src/Job/Backup.php:61
+#: src/Job/Backup.php:56
 msgid "Nothing selected for backup."
 msgstr ""
 
-#: src/Job/Backup.php:70
+#: src/Job/Backup.php:64
 msgid "Some files are not storable: {files}"
 msgstr ""
 
-#: src/Job/Backup.php:94
+#: src/Job/Backup.php:88
 msgid "The backup is available at {link} (size: {size} bytes)."
 msgstr ""
 
-#: src/Job/Backup.php:142
+#: src/Job/Backup.php:138
 msgid ""
 "Backup successfully created: {total_dirs} dirs, {total_files} files, size: "
 "{total_size} bytes, compressed: {size} bytes ({ratio}%)."
@@ -2813,55 +2880,55 @@ msgstr ""
 msgid "A minimum number of days is needed to clean sessions."
 msgstr ""
 
-#: src/Job/DbSession.php:94
+#: src/Job/DbSession.php:93
 msgid "Unable to delete last sessions: {msg}"
 msgstr ""
 
-#: src/Job/DbSession.php:132
+#: src/Job/DbSession.php:133
 msgid ""
 "The table \"{table}\" has a size of {size} MB. {old}/{all} records are older "
 "than {total} seconds."
 msgstr ""
 
-#: src/Job/DbSession.php:143
+#: src/Job/DbSession.php:144
 msgid ""
 "{count} records older than {seconds} seconds were removed. The table "
 "\"{table}\" has a size of {size} MB."
 msgstr ""
 
-#: src/Job/DbSession.php:175
+#: src/Job/DbSession.php:176
 msgid ""
 "The table \"{table}\" of {size} MB was recreated empty, except the session "
 "of the current user."
 msgstr ""
 
-#: src/Job/DbSession.php:196
+#: src/Job/DbSession.php:197
 msgid ""
 "Unable to add index \"{column}\" in table \"{table}\" to improve "
 "performance: {msg}"
 msgstr ""
 
-#: src/Job/DbLog.php:16 src/Form/CheckAndFixForm.php:1387
+#: src/Job/DbLog.php:18 src/Form/CheckAndFixForm.php:1453
 msgid "Emergency"
 msgstr ""
 
-#: src/Job/DbLog.php:17 src/Form/CheckAndFixForm.php:1388
+#: src/Job/DbLog.php:19 src/Form/CheckAndFixForm.php:1454
 msgid "Alert"
 msgstr ""
 
-#: src/Job/DbLog.php:18 src/Form/CheckAndFixForm.php:1389
+#: src/Job/DbLog.php:20 src/Form/CheckAndFixForm.php:1455
 msgid "Critical"
 msgstr ""
 
-#: src/Job/DbLog.php:21 src/Form/CheckAndFixForm.php:1392
+#: src/Job/DbLog.php:23 src/Form/CheckAndFixForm.php:1458
 msgid "Notice"
 msgstr ""
 
-#: src/Job/DbLog.php:23 src/Form/CheckAndFixForm.php:1394
+#: src/Job/DbLog.php:25 src/Form/CheckAndFixForm.php:1460
 msgid "Debug"
 msgstr ""
 
-#: src/Job/DbLog.php:33 src/Job/DbCustomVocabMissingItemSets.php:19
+#: src/Job/DbLog.php:34 src/Job/DbCustomVocabMissingItemSets.php:18
 msgid "There is no table \"{table}\" to check."
 msgstr ""
 
@@ -2870,41 +2937,41 @@ msgid ""
 "A minimum number of days and a maximal severity is needed to clean logs."
 msgstr ""
 
-#: src/Job/DbLog.php:57
+#: src/Job/DbLog.php:56
 msgid "The severity \"{severity}\" is not managed."
 msgstr ""
 
-#: src/Job/DbLog.php:143
+#: src/Job/DbLog.php:141
 msgid ""
 "The table \"{table}\" has a size of {size} MB. {old}/{all} records are older "
 "than {days} days and below or equal severity \"{severity}\"."
 msgstr ""
 
-#: src/Job/DbLog.php:177
+#: src/Job/DbLog.php:175
 msgid ""
 "{count} records older than {days} days with maximum severity \"{severity}\" "
 "were removed. The table \"{table}\" has a size of {size} MB."
 msgstr ""
 
-#: src/Job/FileDerivativeFileSystem.php:28
+#: src/Job/FileDerivativeFileSystem.php:26
 msgid ""
 "The command line tools \"vips\" (recommended) or \"convert\" (image magick) "
 "are required to run this job."
 msgstr ""
 
-#: src/Job/FileDerivativeFileSystem.php:38
+#: src/Job/FileDerivativeFileSystem.php:34
 msgid "The command line tool \"php\" is required to run this job."
 msgstr ""
 
-#: src/Job/FileDerivativeFileSystem.php:75
+#: src/Job/FileDerivativeFileSystem.php:71
 msgid "Thumbnailization script failed."
 msgstr ""
 
-#: src/Job/FileDerivativeFileSystem.php:81
+#: src/Job/FileDerivativeFileSystem.php:75
 msgid "Thumbnailization script output: {output}"
 msgstr ""
 
-#: src/Job/FileDerivativeFileSystem.php:88
+#: src/Job/FileDerivativeFileSystem.php:81
 msgid "Thumbnailization completed."
 msgstr ""
 
@@ -2912,26 +2979,26 @@ msgstr ""
 msgid "Has original"
 msgstr ""
 
-#: src/Job/FileMediaNoOriginal.php:47
+#: src/Job/FileMediaNoOriginal.php:44
 msgid ""
 "There are {count} media rendered as \"file\" without \"has original\" and "
 "\"has thumbnails\" set. Check if no creation or import is running before "
 "fixing it."
 msgstr ""
 
-#: src/Job/FileMediaNoOriginal.php:87
+#: src/Job/FileMediaNoOriginal.php:84
 msgid "Job stopped: {processed}/{total} processed, {total_fixed} fixed."
 msgstr ""
 
-#: src/Job/FileMediaNoOriginal.php:92
+#: src/Job/FileMediaNoOriginal.php:89
 msgid "Job stopped: {processed}/{total} processed."
 msgstr ""
 
-#: src/Job/FileMediaNoOriginal.php:138
+#: src/Job/FileMediaNoOriginal.php:135
 msgid "End of process: {processed}/{total} processed, {total_fixed} fixed."
 msgstr ""
 
-#: src/Job/FileMediaNoOriginal.php:143
+#: src/Job/FileMediaNoOriginal.php:140
 msgid "End of process: {processed}/{total} processed."
 msgstr ""
 
@@ -2943,60 +3010,60 @@ msgstr ""
 msgid "New dimensions (w × h × d)"
 msgstr ""
 
-#: src/Job/FileDimension.php:17 src/Job/FileMissing.php:17
+#: src/Job/FileDimension.php:17 src/Job/FileMissing.php:19
 msgid "Message"
 msgstr ""
 
-#: src/Job/FileDimension.php:30
+#: src/Job/FileDimension.php:27
 msgid "This process requires module \"{module}\"."
 msgstr ""
 
-#: src/Job/FileDimension.php:95
+#: src/Job/FileDimension.php:89
 msgid "No digital object image, audio or video to process."
 msgstr ""
 
-#: src/Job/FileDimension.php:101
+#: src/Job/FileDimension.php:95
 msgid ""
 "Checking dimensions of {total} digital objects with original or thumbnails."
 msgstr ""
 
-#: src/Job/FileDimension.php:182
+#: src/Job/FileDimension.php:176
 msgid ""
 "End of process (digital objects): {processed}/{total} processed, "
 "{total_fixed} fixed."
 msgstr ""
 
-#: src/Job/FileDimension.php:219
+#: src/Job/FileDimension.php:213
 msgid "No image, audio or video to process."
 msgstr ""
 
-#: src/Job/FileDimension.php:225
+#: src/Job/FileDimension.php:219
 msgid ""
 "Checking dimensions of a {total} of image/audio/video media with original or "
 "thumbnails."
 msgstr ""
 
-#: src/Job/FileDimension.php:267 src/Job/FileMissing.php:703
+#: src/Job/FileDimension.php:261 src/Job/FileMissing.php:687
 msgid ""
 "Job stopped: {processed}/{total} processed, {total_succeed} succeed, "
 "{total_failed} failed, {total_fixed} fixed."
 msgstr ""
 
-#: src/Job/FileDimension.php:387 src/Job/FileMissing.php:788
+#: src/Job/FileDimension.php:381 src/Job/FileMissing.php:772
 msgid ""
 "End of process: {processed}/{total} processed, {total_succeed} succeed, "
 "{total_failed} failed, {total_fixed} fixed."
 msgstr ""
 
-#: src/Job/DbItemPrimaryMedia.php:14
+#: src/Job/DbItemPrimaryMedia.php:13
 msgid "This task requires Omeka S v4."
 msgstr ""
 
-#: src/Job/DbItemPrimaryMedia.php:49
+#: src/Job/DbItemPrimaryMedia.php:44
 msgid "There are {total} items without primary media."
 msgstr ""
 
-#: src/Job/DbItemPrimaryMedia.php:70
+#: src/Job/DbItemPrimaryMedia.php:65
 msgid "{total} primary medias were set."
 msgstr ""
 
@@ -3013,15 +3080,15 @@ msgstr ""
 msgid "At least one of structure or data must be included."
 msgstr ""
 
-#: src/Job/DatabaseBackup.php:117
+#: src/Job/DatabaseBackup.php:116
 msgid "Starting database backup…"
 msgstr ""
 
-#: src/Job/DatabaseBackup.php:135
+#: src/Job/DatabaseBackup.php:134
 msgid "mysqldump not available, using PHP export."
 msgstr ""
 
-#: src/Job/DatabaseBackup.php:152
+#: src/Job/DatabaseBackup.php:153
 msgid "Database backup failed."
 msgstr ""
 
@@ -3033,7 +3100,7 @@ msgstr ""
 msgid "gzip not available, backup will not be compressed."
 msgstr ""
 
-#: src/Job/DatabaseBackup.php:440 src/Job/ZipTrait.php:254
+#: src/Job/DatabaseBackup.php:440 src/Job/ZipTrait.php:255
 msgid "Backup stopped by user."
 msgstr ""
 
@@ -3069,164 +3136,168 @@ msgstr ""
 msgid "Error executing task \"{task}\": {error}"
 msgstr ""
 
-#: src/Job/CronTasks.php:84
+#: src/Job/CronTasks.php:85
+msgid "Cron execution failed: all {errors} tasks failed."
+msgstr ""
+
+#: src/Job/CronTasks.php:91
 msgid "Cron execution completed: {executed} tasks executed, {errors} errors."
 msgstr ""
 
-#: src/Job/CronTasks.php:95
+#: src/Job/CronTasks.php:102
 msgid "Executing task \"{task}\"."
 msgstr ""
 
-#: src/Job/CronTasks.php:125
+#: src/Job/CronTasks.php:132
 msgid "Task \"{task}\" has no handler."
 msgstr ""
 
-#: src/Job/CronTasks.php:158
+#: src/Job/CronTasks.php:165
 msgid ""
 "Session cleanup: {count} old sessions removed (older than {seconds} seconds)."
 msgstr ""
 
-#: src/Job/CronTasks.php:169
+#: src/Job/CronTasks.php:176
 msgid ""
 "Session cleanup dispatched as job #{job_id} (older than {seconds} seconds)."
 msgstr ""
 
-#: src/Job/DbItemNoValue.php:12
+#: src/Job/DbItemNoValue.php:13
 msgid "Media count"
 msgstr ""
 
-#: src/Job/DbItemNoValue.php:58
+#: src/Job/DbItemNoValue.php:56
 msgid "There are {count} items without value."
 msgstr ""
 
-#: src/Job/DbItemNoValue.php:102
+#: src/Job/DbItemNoValue.php:100
 msgid "Media #{media_id}: Original file \"{filename}\" was missing."
 msgstr ""
 
-#: src/Job/DbItemNoValue.php:116 src/Job/FileExcess.php:43
-#: src/Job/FileExcess.php:65 src/Job/FileExcess.php:88
-#: src/Job/FileExcess.php:315
+#: src/Job/DbItemNoValue.php:114 src/Job/FileExcess.php:41
+#: src/Job/FileExcess.php:62 src/Job/FileExcess.php:84
+#: src/Job/FileExcess.php:310
 msgid "Unable to prepare directory \"{path}\". Check rights."
 msgstr ""
 
-#: src/Job/DbItemNoValue.php:126
+#: src/Job/DbItemNoValue.php:122
 msgid "Media #{media_id}: Original file \"{filename}\" was moved."
 msgstr ""
 
-#: src/Job/DbItemNoValue.php:133
+#: src/Job/DbItemNoValue.php:129
 msgid "Media #{media_id}: Original file \"{filename}\" cannot be moved."
 msgstr ""
 
-#: src/Job/DbValueAnnotationTemplate.php:24
+#: src/Job/DbValueAnnotationTemplate.php:23
 msgid ""
 "To update value annotation templates requires the module Advanced Resource "
 "Template."
 msgstr ""
 
-#: src/Job/DbValueAnnotationTemplate.php:141
+#: src/Job/DbValueAnnotationTemplate.php:136
 msgid ""
 "There are {total} value annotations that may be updated if a template is set."
 msgstr ""
 
-#: src/Job/DbValueAnnotationTemplate.php:163
+#: src/Job/DbValueAnnotationTemplate.php:158
 msgid "{total} value annotations were updated."
 msgstr ""
 
-#: src/Job/FileMissing.php:12
+#: src/Job/FileMissing.php:14
 msgid "Hash"
 msgstr ""
 
-#: src/Job/FileMissing.php:100
+#: src/Job/FileMissing.php:98
 msgid "Matching mode is required for process \"{process}\"."
 msgstr ""
 
-#: src/Job/FileMissing.php:110
+#: src/Job/FileMissing.php:105
 msgid "Matching mode \"{mode}\" is not supported."
 msgstr ""
 
-#: src/Job/FileMissing.php:155
+#: src/Job/FileMissing.php:145
 msgid ""
 "The source files are not hashed with sha256, so they must be updated with "
 "the right task."
 msgstr ""
 
-#: src/Job/FileMissing.php:161
+#: src/Job/FileMissing.php:151
 msgid ""
 "The derivative files are not rebuilt automatically. Check them and recreate "
 "them via the other processes."
 msgstr ""
 
-#: src/Job/FileMissing.php:172
+#: src/Job/FileMissing.php:161
 msgid "Source directory \"{path}\" is not set or not readable."
 msgstr ""
 
-#: src/Job/FileMissing.php:181
+#: src/Job/FileMissing.php:168
 msgid "Source directory \"{path}\" should be a real path ({realpath})."
 msgstr ""
 
-#: src/Job/FileMissing.php:193
+#: src/Job/FileMissing.php:179
 msgid "Preparing hashes of files (this may take a long time)."
 msgstr ""
 
-#: src/Job/FileMissing.php:197
+#: src/Job/FileMissing.php:183
 msgid "Preparing list of files."
 msgstr ""
 
-#: src/Job/FileMissing.php:219 src/Job/FileMissing.php:267
+#: src/Job/FileMissing.php:205 src/Job/FileMissing.php:253
 msgid "Source file \"{path}\" has no extension."
 msgstr ""
 
-#: src/Job/FileMissing.php:234 src/Job/FileMissing.php:286
+#: src/Job/FileMissing.php:220 src/Job/FileMissing.php:272
 msgid "Source file \"{path}\" is not readable."
 msgstr ""
 
-#: src/Job/FileMissing.php:242 src/Job/FileMissing.php:302
+#: src/Job/FileMissing.php:228 src/Job/FileMissing.php:288
 msgid "{count} elements prepared."
 msgstr ""
 
-#: src/Job/FileMissing.php:251
+#: src/Job/FileMissing.php:237
 msgid "This following flles have duplicate names: {json}"
 msgstr ""
 
-#: src/Job/FileMissing.php:297
+#: src/Job/FileMissing.php:283
 msgid "{count} hashes prepared."
 msgstr ""
 
-#: src/Job/FileMissing.php:315
+#: src/Job/FileMissing.php:300
 msgid "Source directory \"{path}\" is empty."
 msgstr ""
 
-#: src/Job/FileMissing.php:322
+#: src/Job/FileMissing.php:306
 msgid "The source directory contains {total} readable files."
 msgstr ""
 
-#: src/Job/FileMissing.php:327
+#: src/Job/FileMissing.php:311
 msgid "The source directory contains {total} duplicate files."
 msgstr ""
 
-#: src/Job/FileMissing.php:377
+#: src/Job/FileMissing.php:361
 msgid "Checking {total} media with thumbnails."
 msgstr ""
 
-#: src/Job/FileMissing.php:458
+#: src/Job/FileMissing.php:442
 msgid ""
 "Job stopped: {processed}/{total} processed, {total_succeed} succeed, "
 "{total_failed} failed ({mode})."
 msgstr ""
 
-#: src/Job/FileMissing.php:626
+#: src/Job/FileMissing.php:610
 msgid ""
 "End of process: {processed}/{total} processed, {total_succeed} succeed, "
 "{total_failed} failed, {total_skipped} skipped ({mode})."
 msgstr ""
 
-#: src/Job/FileMissing.php:627
+#: src/Job/FileMissing.php:611
 msgid ""
 "End of process: {processed}/{total} processed, {total_succeed} succeed, "
 "{total_failed} failed ({mode})."
 msgstr ""
 
-#: src/Job/FileMissing.php:862
+#: src/Job/FileMissing.php:846
 msgid "DigitalObject #{id}: original file \"{filename}\" is missing."
 msgstr ""
 
@@ -3234,194 +3305,198 @@ msgstr ""
 msgid "Has thumbnails"
 msgstr ""
 
-#: src/Job/FileDerivative.php:132
+#: src/Job/FileDerivative.php:146
 msgid ""
 "No media to process for creation of derivative files (on a total of {total} "
 "medias). You may check your query."
 msgstr ""
 
-#: src/Job/FileDerivative.php:143
+#: src/Job/FileDerivative.php:157
 msgid ""
 "Processing creation of derivative files of {total_process} medias (on a "
 "total of {total} medias)."
 msgstr ""
 
-#: src/Job/FileDerivative.php:178
+#: src/Job/FileDerivative.php:177
+msgid "Resuming after the media #{media_id}."
+msgstr ""
+
+#: src/Job/FileDerivative.php:200
 msgid ""
 "The job \"Derivative Images\" was stopped: {count]/{total} resources "
 "processed."
 msgstr ""
 
-#: src/Job/FileDerivative.php:200
+#: src/Job/FileDerivative.php:222
 msgid ""
 "Media #{media_id} ({index}/{total}): the original file \"{filename}\" does "
 "not exist."
 msgstr ""
 
-#: src/Job/FileDerivative.php:210
+#: src/Job/FileDerivative.php:232
 msgid ""
 "Media #{media_id} ({index}/{total}): the original file \"{filename}\" is not "
 "readable."
 msgstr ""
 
-#: src/Job/FileDerivative.php:228
+#: src/Job/FileDerivative.php:250
 msgid ""
 "Media #{media_id} ({index}/{total}): derivative file \"{filename}\" is not "
 "writeable (type \"{type}\")."
 msgstr ""
 
-#: src/Job/FileDerivative.php:248
+#: src/Job/FileDerivative.php:270
 msgid "Media #{media_id} ({index}/{total}): creating derivative files."
 msgstr ""
 
-#: src/Job/FileDerivative.php:292
+#: src/Job/FileDerivative.php:325
 msgid "Media #{media_id} ({index}/{total}): derivative files created."
 msgstr ""
 
-#: src/Job/FileDerivative.php:298
+#: src/Job/FileDerivative.php:331
 msgid "Media #{media_id} ({index}/{total}): derivative files not created."
 msgstr ""
 
-#: src/Job/FileDerivative.php:317
+#: src/Job/FileDerivative.php:350
 msgid ""
 "Progress: {processed}/{total} media processed, {existing} existing, "
 "{succeed} succeed, {failed} failed so far."
 msgstr ""
 
-#: src/Job/FileDerivative.php:322
+#: src/Job/FileDerivative.php:355
 msgid ""
 "Progress: {processed}/{total} media processed, {succeed} succeed, {failed} "
 "failed so far."
 msgstr ""
 
-#: src/Job/FileDerivative.php:339
+#: src/Job/FileDerivative.php:375
 msgid ""
 "End of the creation of derivative files: {count}/{total} processed, "
 "{skipped} skipped, {existing} existing,  {succeed} succeed, {failed} failed."
 msgstr ""
 
-#: src/Job/FileDerivative.php:344
+#: src/Job/FileDerivative.php:380
 msgid ""
 "End of the creation of derivative files: {count}/{total} processed, "
 "{skipped} skipped, {succeed} succeed, {failed} failed."
 msgstr ""
 
-#: src/Job/FileDerivative.php:403
+#: src/Job/FileDerivative.php:439
 msgid ""
 "No digital object to process for creation of derivative files (on a total of "
 "{total})."
 msgstr ""
 
-#: src/Job/FileDerivative.php:410
+#: src/Job/FileDerivative.php:446
 msgid ""
 "Processing creation of derivative files of {total_process} digital objects "
 "(on a total of {total})."
 msgstr ""
 
-#: src/Job/FileDerivative.php:447
+#: src/Job/FileDerivative.php:483
 msgid ""
 "DigitalObject #{id}: original file \"{filename}\" missing or not readable."
 msgstr ""
 
-#: src/Job/FileDerivative.php:480
+#: src/Job/FileDerivative.php:516
 msgid "DigitalObject #{id} ({index}/{total}): derivative files created."
 msgstr ""
 
-#: src/Job/FileDerivative.php:486
+#: src/Job/FileDerivative.php:522
 msgid "DigitalObject #{id} ({index}/{total}): derivative files not created."
 msgstr ""
 
-#: src/Job/FileDerivative.php:500
+#: src/Job/FileDerivative.php:536
 msgid ""
 "End of derivative files creation for digital objects: {succeed} succeed, "
 "{existing} skipped, {failed} failed."
 msgstr ""
 
-#: src/Job/FileDerivative.php:535
+#: src/Job/FileDerivative.php:571
 msgid "No digital object without original to process."
 msgstr ""
 
-#: src/Job/FileDerivative.php:541
+#: src/Job/FileDerivative.php:577
 msgid "Processing {total} digital objects without original (IIIF)."
 msgstr ""
 
-#: src/Job/FileDerivative.php:592
+#: src/Job/FileDerivative.php:628
 msgid "DigitalObject #{id}: no thumbnail URL derivable."
 msgstr ""
 
-#: src/Job/FileDerivative.php:602
+#: src/Job/FileDerivative.php:638
 msgid "DigitalObject #{id}: download failed for {url}."
 msgstr ""
 
-#: src/Job/FileDerivative.php:619
+#: src/Job/FileDerivative.php:655
 msgid "DigitalObject #{id}: thumbnails rebuilt."
 msgstr ""
 
-#: src/Job/FileDerivative.php:636
+#: src/Job/FileDerivative.php:672
 msgid ""
 "End rebuild for digital objects without original: {succeed} succeed, "
 "{existing} skipped, {failed} failed."
 msgstr ""
 
-#: src/Job/FileDerivative.php:730
+#: src/Job/FileDerivative.php:766
 msgid "No media without original to process for ingesters: {ingesters}."
 msgstr ""
 
-#: src/Job/FileDerivative.php:737
+#: src/Job/FileDerivative.php:773
 msgid "Processing {total} media without original for ingesters: {ingesters}."
 msgstr ""
 
-#: src/Job/FileDerivative.php:788
+#: src/Job/FileDerivative.php:824
 msgid "Media #{media_id} ({ingester}): no thumbnail URL derivable."
 msgstr ""
 
-#: src/Job/FileDerivative.php:798
+#: src/Job/FileDerivative.php:834
 msgid "Media #{media_id} ({ingester}): download failed for {url}."
 msgstr ""
 
-#: src/Job/FileDerivative.php:815
+#: src/Job/FileDerivative.php:851
 msgid "Media #{media_id} ({ingester}): thumbnails rebuilt."
 msgstr ""
 
-#: src/Job/FileDerivative.php:832
+#: src/Job/FileDerivative.php:868
 msgid ""
 "End rebuild for media without original: {succeed} succeed, {existing} "
 "skipped, {failed} failed."
 msgstr ""
 
-#: src/Job/ZipTrait.php:90
+#: src/Job/ZipTrait.php:91
 msgid "An error occurred during creation of the zip archive."
 msgstr ""
 
-#: src/Job/ZipTrait.php:125
+#: src/Job/ZipTrait.php:124
 msgid "The compression level is not supported. Using default config."
 msgstr ""
 
-#: src/Job/ZipTrait.php:177
+#: src/Job/ZipTrait.php:176
 msgid "Preparation of the listing of files."
 msgstr ""
 
-#: src/Job/ZipTrait.php:200
+#: src/Job/ZipTrait.php:199
 msgid ""
 "Backup stopped: {total_dirs} dirs, {total_files} files, size: {total_size} "
 "bytes prepared."
 msgstr ""
 
-#: src/Job/ZipTrait.php:217
+#: src/Job/ZipTrait.php:216
 msgid ""
 "Backup to process: {total_dirs} dirs, {total_files} files, size: "
 "{total_size} bytes."
 msgstr ""
 
-#: src/Job/ZipTrait.php:231
+#: src/Job/ZipTrait.php:230
 msgid "Backup in progress: {percent}"
 msgstr ""
 
-#: src/Job/ZipTrait.php:241
+#: src/Job/ZipTrait.php:244
 msgid "An error occurred during finalization of the zip archive."
 msgstr ""
 
-#: src/Job/ZipTrait.php:287
+#: src/Job/ZipTrait.php:288
 msgid "An error occurred during preparation of the zip archive."
 msgstr ""
 
@@ -3447,110 +3522,110 @@ msgid ""
 "wrong positions."
 msgstr ""
 
-#: src/Job/DbValueClean.php:33
+#: src/Job/DbValueClean.php:32
 msgid "No action defined."
 msgstr ""
 
-#: src/Job/DbValueClean.php:41
+#: src/Job/DbValueClean.php:40
 msgid "No valid action defined."
 msgstr ""
 
-#: src/Job/DbValueClean.php:65
+#: src/Job/DbValueClean.php:64
 msgid "No resource type defined."
 msgstr ""
 
-#: src/Job/DbValueClean.php:76
+#: src/Job/DbValueClean.php:74
 msgid "There are invalid resource types to process: {resource_types}."
 msgstr ""
 
-#: src/Job/DbValueClean.php:96
+#: src/Job/DbValueClean.php:92
 msgid "When a query is set, only one resource type can be processed."
 msgstr ""
 
-#: src/Job/DbValueClean.php:103
+#: src/Job/DbValueClean.php:98
 msgid "Resource types to process: all."
 msgstr ""
 
-#: src/Job/DbValueClean.php:107 src/Job/DbLoopResources.php:80
+#: src/Job/DbValueClean.php:102 src/Job/DbLoopResources.php:80
 msgid "Resource types to process: {resource_types}."
 msgstr ""
 
-#: src/Job/DbValueClean.php:122
+#: src/Job/DbValueClean.php:117
 msgid "Processing trimming of values."
 msgstr ""
 
-#: src/Job/DbValueClean.php:129
+#: src/Job/DbValueClean.php:124
 msgid "Processing cleaning empty values."
 msgstr ""
 
-#: src/Job/DbValueClean.php:136
+#: src/Job/DbValueClean.php:131
 msgid "Processing cleaning empty language."
 msgstr ""
 
-#: src/Job/DbValueClean.php:143
+#: src/Job/DbValueClean.php:138
 msgid "Processing deduplication of values."
 msgstr ""
 
-#: src/Job/DbValueClean.php:221
+#: src/Job/DbValueClean.php:216
 msgid "Trimmed {count} values."
 msgstr ""
 
-#: src/Job/DbValueClean.php:238
+#: src/Job/DbValueClean.php:233
 msgid "Removed {count} empty string values after trimming."
 msgstr ""
 
-#: src/Job/DbValueClean.php:282
+#: src/Job/DbValueClean.php:277
 msgid "Updated empty values and uris of {count} values."
 msgstr ""
 
-#: src/Job/DbValueClean.php:327
+#: src/Job/DbValueClean.php:322
 msgid "Updated empty language of {count} values."
 msgstr ""
 
-#: src/Job/DbValueClean.php:414
+#: src/Job/DbValueClean.php:409
 msgid "Error during deduplication: {error}"
 msgstr ""
 
-#: src/Job/DbValueClean.php:424
+#: src/Job/DbValueClean.php:419
 msgid "Deduplicated {count} values."
 msgstr ""
 
-#: src/Job/FileExcess.php:31
+#: src/Job/FileExcess.php:32
 msgid "SHA-256"
 msgstr ""
 
-#: src/Job/FileExcess.php:129
+#: src/Job/FileExcess.php:124
 msgid "Starting check of files for type {type}."
 msgstr ""
 
-#: src/Job/FileExcess.php:169
+#: src/Job/FileExcess.php:164
 msgid ""
 "End check of {total} files for type {type}: {total_excess} files in excess "
 "moved."
 msgstr ""
 
-#: src/Job/FileExcess.php:174
+#: src/Job/FileExcess.php:169
 msgid ""
 "End check of {total} files for type {type}: {total_excess} files in excess."
 msgstr ""
 
-#: src/Job/FileExcess.php:256
+#: src/Job/FileExcess.php:251
 msgid "{processed} files processed."
 msgstr ""
 
-#: src/Job/FileExcess.php:325
+#: src/Job/FileExcess.php:319
 msgid ""
 "File \"{filename}\" (\"{type}\", #{processed}) doesn't exist in database and "
 "was moved."
 msgstr ""
 
-#: src/Job/FileExcess.php:332
+#: src/Job/FileExcess.php:326
 msgid ""
 "File \"{filename}\" (type \"{type}\") doesn't exist in database, and cannot "
 "be moved."
 msgstr ""
 
-#: src/Job/FileExcess.php:339
+#: src/Job/FileExcess.php:332
 msgid ""
 "File \"{filename}\" (\"{type}\", #{processed}) doesn't exist in database."
 msgstr ""
@@ -3563,19 +3638,19 @@ msgstr ""
 msgid "Real hash"
 msgstr ""
 
-#: src/Job/DbResourceOrphans.php:55
+#: src/Job/DbResourceOrphans.php:52
 msgid "No orphan rows found in sub-tables of `resource` ({tables})."
 msgstr ""
 
-#: src/Job/DbResourceOrphans.php:64
+#: src/Job/DbResourceOrphans.php:61
 msgid "Table `{table}`: {count} orphan rows without matching `resource`."
 msgstr ""
 
-#: src/Job/DbResourceOrphans.php:89
+#: src/Job/DbResourceOrphans.php:86
 msgid "Table `{table}`: {count} orphan rows removed."
 msgstr ""
 
-#: src/Job/DbResourceOrphans.php:95
+#: src/Job/DbResourceOrphans.php:92
 msgid "{count} orphan rows removed across all sub-tables."
 msgstr ""
 
@@ -3607,159 +3682,163 @@ msgstr ""
 msgid "Real media type"
 msgstr ""
 
-#: src/Job/DbCustomVocabMissingItemSets.php:33
+#: src/Job/DbCustomVocabMissingItemSets.php:31
 msgid "The custom vocab with missing item sets will be removed."
 msgstr ""
 
-#: src/Job/DbCustomVocabMissingItemSets.php:37
+#: src/Job/DbCustomVocabMissingItemSets.php:35
 msgid ""
 "The custom vocab with missing item sets will be updated as simple empty list."
 msgstr ""
 
-#: src/Job/DbCustomVocabMissingItemSets.php:85
+#: src/Job/DbCustomVocabMissingItemSets.php:83
 msgid "There is no custom vocab with a missing item set."
 msgstr ""
 
-#: src/Job/DbCustomVocabMissingItemSets.php:91
+#: src/Job/DbCustomVocabMissingItemSets.php:89
 msgid ""
 "There are {count} custom vocabs that references a missing item set: "
 "{item_sets}."
 msgstr ""
 
-#: src/Job/DbCustomVocabMissingItemSets.php:108
+#: src/Job/DbCustomVocabMissingItemSets.php:106
 msgid "Missing item sets of custom vocabs were removed."
 msgstr ""
 
-#: src/Job/DbCustomVocabMissingItemSets.php:125
+#: src/Job/DbCustomVocabMissingItemSets.php:123
 msgid ""
 "Missing item sets of custom vocabs were replaced by standard empty custom "
 "vocabs."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:12
+#: src/Job/ThemeTemplate.php:14
 msgid "Message 1"
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:13
+#: src/Job/ThemeTemplate.php:15
 msgid "Message 2"
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:14
+#: src/Job/ThemeTemplate.php:16
 msgid "Message 3"
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:45 src/Job/ThemeTemplate.php:53
+#: src/Job/ThemeTemplate.php:44 src/Job/ThemeTemplate.php:52
 msgid "No modules defined for processing."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:62
+#: src/Job/ThemeTemplate.php:61
 msgid ""
 "The process is not run because there is no confirmation that an external "
 "backup of themes and files exist."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:86
+#: src/Job/ThemeTemplate.php:81
 msgid ""
 "End of process: {processed} processed, {total_succeed} succeed, "
 "{total_failed} failed, {total_fixed} fixed."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:104
+#: src/Job/ThemeTemplate.php:98
 msgid "The directory \"{path}\" is not set or not readable."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:113
+#: src/Job/ThemeTemplate.php:105
 msgid "The directory \"{path}\" should be a real path ({realpath})."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:140
+#: src/Job/ThemeTemplate.php:131
 msgid "The module {module} is not managed."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:179
+#: src/Job/ThemeTemplate.php:170
 msgid "The theme is invalid: no file config/theme.ini."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:181
+#: src/Job/ThemeTemplate.php:172
 msgid "The theme file config/theme.ini is not readable."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:183
+#: src/Job/ThemeTemplate.php:174
 msgid "The theme file config/theme.ini is not writeable."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:189
+#: src/Job/ThemeTemplate.php:180
 msgid "The destination directory is invalid."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:191
+#: src/Job/ThemeTemplate.php:182
 msgid "The destination directory is not writeable."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:193
+#: src/Job/ThemeTemplate.php:184
 msgid "The main destination directory is not writeable."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:197
+#: src/Job/ThemeTemplate.php:188
 msgid "The destination directory cannot be created."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:203
+#: src/Job/ThemeTemplate.php:194
 msgid "Invalid source file path."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:205
+#: src/Job/ThemeTemplate.php:196
 msgid "The destination file exists."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:207
+#: src/Job/ThemeTemplate.php:198
 msgid "The source is not readable."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:226
+#: src/Job/ThemeTemplate.php:217
 msgid "The file was moved, but the config/theme.ini cannot be updated."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:229
+#: src/Job/ThemeTemplate.php:220
 msgid "The source cannot be moved to destination."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:239
+#: src/Job/ThemeTemplate.php:230
 msgid "This process failed for template {template}: {message}"
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:246
+#: src/Job/ThemeTemplate.php:237
 msgid "This template can be moved into directory block-template: {template}."
 msgstr ""
 
-#: src/Job/ThemeTemplate.php:251
+#: src/Job/ThemeTemplate.php:242
 msgid "This template was moved into directory block-template: {template}."
 msgstr ""
 
-#: src/Job/AbstractCheck.php:153
+#: src/Job/AbstractCheck.php:173
 msgid "Starting \"{process}\"."
 msgstr ""
 
-#: src/Job/AbstractCheck.php:181
+#: src/Job/AbstractCheck.php:214
 msgid "Unable to open output: {error}."
 msgstr ""
 
-#: src/Job/AbstractCheck.php:221
+#: src/Job/AbstractCheck.php:253
 msgid ""
 "The spreadsheet has more than 1048576 messages, so it will be truncated when "
 "opened in LibreOffice or Excel."
 msgstr ""
 
-#: src/Job/AbstractCheck.php:281
+#: src/Job/AbstractCheck.php:298
+msgid "Results are available in this table ({count} rows): {url}."
+msgstr ""
+
+#: src/Job/AbstractCheck.php:342
 msgid "Results are available in this spreadsheet: {url}."
 msgstr ""
 
-#: src/Job/AbstractCheck.php:315
+#: src/Job/AbstractCheck.php:375
 msgid ""
 "Error when saving \"{filename}\" (temp file: \"{tempfile}\"): {exception}"
 msgstr ""
 
-#: src/Job/AbstractCheck.php:324
+#: src/Job/AbstractCheck.php:384
 msgid "Error when saving \"{filename}\" (temp file: \"{tempfile}\"): {error}"
 msgstr ""
 
@@ -3774,222 +3853,302 @@ msgid ""
 "Test copy: email \"{subject}\" to {emails} captured in \"{path}\", not sent."
 msgstr ""
 
+#: src/Form/SettingsFieldset.php:15
+msgid "Easy Admin: assets"
+msgstr ""
+
 #: src/Form/SettingsFieldset.php:16
+msgid "Easy Admin: thumbnails"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:17
+msgid "Easy Admin: watermark of the thumbnails"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:18
+msgid "Easy Admin: files and uploads"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:20
 msgid "Maintenance and tests"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:30
+#: src/Form/SettingsFieldset.php:39
 msgid "Administrator name"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:42
+#: src/Form/SettingsFieldset.php:51
 msgid "No reply email for automatic messages and notifications"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:54
+#: src/Form/SettingsFieldset.php:63
 msgid "No reply name"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:66
+#: src/Form/SettingsFieldset.php:75
 msgid "Elements to display in resources admin pages"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:67
+#: src/Form/SettingsFieldset.php:76
 msgid ""
 "For button \"Previous/Next\", an issue exists on some versions of mysql "
 "database. Mariadb is working fine."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:69
+#: src/Form/SettingsFieldset.php:78
 msgid "Button \"Public view\""
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:70
+#: src/Form/SettingsFieldset.php:79
 msgid "Buttons \"Previous/Next\""
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:84
+#: src/Form/SettingsFieldset.php:93
 msgid "Enhance settings pages with a filter and a section navigation"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:96
+#: src/Form/SettingsFieldset.php:105
 msgid "Color of the admin interface"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:97
+#: src/Form/SettingsFieldset.php:106
 msgid ""
 "The sidebar, the logo, the buttons, the block of the sites and the borders "
 "are derived from this color. Useful to distinguish instances, for example a "
 "test one from the production one."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:109
+#: src/Form/SettingsFieldset.php:118
 msgid "Load all thumbnails at once (skip lazy loading)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:110
+#: src/Form/SettingsFieldset.php:119
 msgid ""
 "By default, the thumbnails are loaded only when they are displayed, so a "
 "page with many media is loaded quickly."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:122
+#: src/Form/SettingsFieldset.php:131
 msgid "Allow the reviewer to delete any resource"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:134
+#: src/Form/SettingsFieldset.php:143
 msgid "Add a button to create resources directly from a template"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:141
+#: src/Form/SettingsFieldset.php:150
 msgid "Select resource templates…"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:150
+#: src/Form/SettingsFieldset.php:159
 msgid ""
 "Add a button to create resources directly from a template specified with a "
 "class"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:159
+#: src/Form/SettingsFieldset.php:168
 msgid "Select resource classes…"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:168
+#: src/Form/SettingsFieldset.php:177
 msgid "Asset: allowed media types"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:169
+#: src/Form/SettingsFieldset.php:178
 msgid ""
 "Additional media types allowed for assets. Common image types (jpeg, png, "
 "gif, webp) are included by default. One media type per line."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:181
+#: src/Form/SettingsFieldset.php:190
 msgid "Asset: allowed extensions"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:182
+#: src/Form/SettingsFieldset.php:191
 msgid ""
 "Additional extensions allowed for assets. Common image extensions (jpg, "
 "jpeg, png, gif, webp) are included by default. Separate with spaces."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:196
+#: src/Form/SettingsFieldset.php:205
 msgid "Disable creation of thumbnails"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:197
+#: src/Form/SettingsFieldset.php:206
 msgid ""
 "Skip creation of derivative images, for example to speed up imports. "
 "Recreate them later with the check and fix task."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:208
+#: src/Form/SettingsFieldset.php:217
+msgid ""
+"Thumbnails with the metadata of the original file and the properties below"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:218
+msgid ""
+"Keep the exif, iptc and xmp metadata of the original file and write the "
+"selected properties in these thumbnails (thumbnailers ImageMagick, Imagick, "
+"GD and Vips). The metadata enlarge the small thumbnails. The jpeg quality of "
+"a thumbnail type can be set in the config with the option \"quality\" "
+"(thumbnails/types/xxx/options/quality)."
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:231
+msgid "Properties to write in the metadata of the thumbnails"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:232
+msgid ""
+"The public values of the media, else of the item, are written in the iptc "
+"and xmp metadata of the jpeg thumbnails selected above. The main dublin core "
+"terms (title, creator, subject, description, identifier, rights) are mapped "
+"to the standard fields."
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:235
+msgid "All public properties"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:243 src/Form/SettingsFieldset.php:260
+msgid "Select properties…"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:251
+msgid "Properties to exclude from the metadata of the thumbnails"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:252
+msgid "Used when all public properties are written."
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:268 src/Form/CheckAndFixForm.php:950
+msgid "Watermark of the thumbnails (transparent png)"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:269
+msgid ""
+"The watermark is overlaid in the center of all the thumbnails when they are "
+"created, so they should be recreated after a change, with the task "
+"\"Thumbnails (derivatives)\" of the checks and fixes, where another "
+"watermark and other options can be specified. The original files are not "
+"modified."
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:280 src/Form/CheckAndFixForm.php:960
+msgid "Opacity of the watermark (%)"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:293 src/Form/CheckAndFixForm.php:972
+#, php-format
+msgid "Size of the watermark (% of the thumbnail)"
+msgstr ""
+
+#: src/Form/SettingsFieldset.php:306
 msgid "Default upload folder"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:209
+#: src/Form/SettingsFieldset.php:307
 msgid ""
 "Default folder for file uploads. Must be inside /files but not in protected "
 "directories (original, asset, large, medium, square)."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:213
+#: src/Form/SettingsFieldset.php:311
 msgid "/var/www/html/files/upload"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:221
+#: src/Form/SettingsFieldset.php:319
 msgid "Additional folders"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:222
+#: src/Form/SettingsFieldset.php:320
 msgid ""
 "Additional folders available in the file manager. One path per line. "
 "Protected Omeka directories (original, asset, derivatives) are always "
 "available for browsing but are read-only."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:234
+#: src/Form/SettingsFieldset.php:332
 msgid "Enable per-user directories"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:235
+#: src/Form/SettingsFieldset.php:333
 msgid ""
 "Each user who can create items gets a private directory for uploads and "
 "imports. Administrators can browse all user directories. Files are "
 "accessible for import via their filesystem path."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:246
+#: src/Form/SettingsFieldset.php:344
 msgid "Disable CSRF check for uploads"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:247
+#: src/Form/SettingsFieldset.php:345
 msgid "May be required with some VPN/proxy configurations."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:258
+#: src/Form/SettingsFieldset.php:356
 msgid "Allow empty files"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:259
+#: src/Form/SettingsFieldset.php:357
 msgid ""
 "Allow uploading empty files. Requires disabling file validation or adding "
 "media type \"application/x-empty\" in main settings."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:270
+#: src/Form/SettingsFieldset.php:368
 msgid "Add an \"Apply\" button on the config form of each module"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:271
+#: src/Form/SettingsFieldset.php:369
 msgid ""
 "Save the settings and stay on the config form instead of returning to the "
 "module list."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:283
+#: src/Form/SettingsFieldset.php:381
 msgid "Notify new versions for inactive modules"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:294
+#: src/Form/SettingsFieldset.php:392
 msgid "Notify development versions of modules"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:306
+#: src/Form/SettingsFieldset.php:404
 msgid "Base url of files (dev/test)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:307
+#: src/Form/SettingsFieldset.php:405
 msgid ""
 "Serve file from this base url (for example a production server). Useful to "
 "work on a copy of the database without the files."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:319
+#: src/Form/SettingsFieldset.php:417
 msgid "Fake images (dev/test)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:320
+#: src/Form/SettingsFieldset.php:418
 msgid ""
 "Replace the images by fake ones, for example when the server of the files is "
 "protected. The other files keep their url."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:323
+#: src/Form/SettingsFieldset.php:421
 msgid "Grey placeholders, without any request"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:324
+#: src/Form/SettingsFieldset.php:422
 msgid "Images of Wikipedia (Wikimedia Commons) matching the keyword below"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:337
+#: src/Form/SettingsFieldset.php:435
 msgid "Keyword for the images of Wikipedia"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:338
+#: src/Form/SettingsFieldset.php:436
 msgid ""
 "The search is limited to the \"Quality images\" of Wikimedia Commons, "
 "reviewed by the community. Prefer a neutral keyword, for example "
@@ -3998,11 +4157,11 @@ msgid ""
 "servers of Wikimedia."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:350
+#: src/Form/SettingsFieldset.php:448
 msgid "Emails of a test copy"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:351
+#: src/Form/SettingsFieldset.php:449
 msgid ""
 "A copy of the database contains the real accounts and the real recipients of "
 "the notifications, so they may receive the emails of the tests (password, "
@@ -4010,89 +4169,89 @@ msgid ""
 "managed."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:353
+#: src/Form/SettingsFieldset.php:451
 msgid "Send normally"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:354
+#: src/Form/SettingsFieldset.php:452
 msgid ""
 "Redirect all emails to the address below, with the original recipients in "
 "the subject"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:355
+#: src/Form/SettingsFieldset.php:453
 msgid ""
 "Send only to the domains of the team below and skip the other recipients"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:356
+#: src/Form/SettingsFieldset.php:454
 msgid "Send nothing and write the emails in \"files/mailcapture/\""
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:369
+#: src/Form/SettingsFieldset.php:467
 msgid "Email to redirect all emails to"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:370
+#: src/Form/SettingsFieldset.php:468
 msgid "Without address, the emails are captured."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:381
+#: src/Form/SettingsFieldset.php:479
 msgid "Email domains of the team"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:382
+#: src/Form/SettingsFieldset.php:480
 msgid ""
 "Domains separated by a space or a comma. Without domain, the one of the "
 "administrator email is used."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:395
+#: src/Form/SettingsFieldset.php:493
 msgid "Display error on screen"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:396
+#: src/Form/SettingsFieldset.php:494
 msgid ""
 "This option helps fix issues and should be unset in production. For "
 "development, use the key \"APPLICATION_ENV\" in file .htaccess."
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:399
+#: src/Form/SettingsFieldset.php:497
 msgid "Admin only"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:400
+#: src/Form/SettingsFieldset.php:498
 msgid "All (short use only)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:414
+#: src/Form/SettingsFieldset.php:512
 msgid "Set Omeka under maintenance"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:420
+#: src/Form/SettingsFieldset.php:518
 msgid "Public front-end blocked for anonymous visitors"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:421
+#: src/Form/SettingsFieldset.php:519
 msgid "Public front-end blocked for anybody except global admin"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:422
+#: src/Form/SettingsFieldset.php:520
 msgid "Public front-end blocked for anybody"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:423
+#: src/Form/SettingsFieldset.php:521
 msgid ""
 "Admin back-end blocked for anybody except global admin (public front-end "
 "remains open)"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:424
+#: src/Form/SettingsFieldset.php:522
 msgid ""
 "Admin back-end and public front-end blocked for anybody except global admin"
 msgstr ""
 
-#: src/Form/SettingsFieldset.php:438
+#: src/Form/SettingsFieldset.php:536
 msgid "Text to display for maintenance"
 msgstr ""
 
@@ -4454,8 +4613,9 @@ msgstr ""
 
 #: src/Form/CheckAndFixForm.php:329
 msgid ""
-"Check the consistency of the installation, the http client, the proxy and "
-"the access to the web."
+"Check the consistency of the installation, the http client, the proxy, the "
+"access to the web and the performance of php, of the database and of the web "
+"server."
 msgstr ""
 
 #: src/Form/CheckAndFixForm.php:335
@@ -4469,7 +4629,7 @@ msgid ""
 "test copy or for the production."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:343 src/Form/CheckAndFixForm.php:1754
+#: src/Form/CheckAndFixForm.php:343 src/Form/CheckAndFixForm.php:1820
 msgid "Security and privacy"
 msgstr ""
 
@@ -4505,215 +4665,215 @@ msgstr ""
 msgid "Test job"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:617
+#: src/Form/CheckAndFixForm.php:633
 msgid ""
 "List files that are present in \"/files/\", but not in database (originals "
 "only)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:618
+#: src/Form/CheckAndFixForm.php:634
 msgid ""
 "List files that are present in \"/files/\", but not in database (include "
 "derivatives)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:619
+#: src/Form/CheckAndFixForm.php:635
 msgid ""
 "Move files that are present in \"/files/\", but not in database, into \"/"
 "files/check/\""
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:620
+#: src/Form/CheckAndFixForm.php:636
 msgid ""
 "List files that are present in database, not in \"/files/\" (original only)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:621
+#: src/Form/CheckAndFixForm.php:637
 msgid ""
 "List files that are present in database, not in \"/files/\" (include "
 "derivatives)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:622
+#: src/Form/CheckAndFixForm.php:638
 msgid ""
 "Copy missing original files from the source directory below (recover a "
 "disaster)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:623
+#: src/Form/CheckAndFixForm.php:639
 msgid ""
 "Delete items with one file that is missing and missing medias (WARNING: "
 "export your items first)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:624
+#: src/Form/CheckAndFixForm.php:640
 msgid ""
 "Delete empty directories in \"/files/\" (mainly for module Archive Repertory)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:625
+#: src/Form/CheckAndFixForm.php:641
 msgid "Rebuild derivative images (thumbnails)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:626
+#: src/Form/CheckAndFixForm.php:642
 msgid "Quick rebuild all derivative images (from terminal, 10x times faster)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:651
+#: src/Form/CheckAndFixForm.php:667
 msgid "Resources to process"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:652
+#: src/Form/CheckAndFixForm.php:668
 msgid ""
 "Most file tasks apply to medias and, when the module is present, to digital "
 "objects."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:655 src/Form/CheckAndFixForm.php:1076
+#: src/Form/CheckAndFixForm.php:671 src/Form/CheckAndFixForm.php:1142
 msgid "Digital objects"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:672
+#: src/Form/CheckAndFixForm.php:688
 msgid "Options for excess files"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:683
+#: src/Form/CheckAndFixForm.php:699
 msgid "Compute the SHA-256 of each file (to find duplicates)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:695
+#: src/Form/CheckAndFixForm.php:711
 msgid "Options for fix missing files"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:706
+#: src/Form/CheckAndFixForm.php:722
 msgid "Source for restoration"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:710
+#: src/Form/CheckAndFixForm.php:726
 msgid "/server/path/to/my/source/directory"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:717
+#: src/Form/CheckAndFixForm.php:733
 msgid "Limit to extensions"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:722
+#: src/Form/CheckAndFixForm.php:738
 msgid "pdf, jpeg"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:729
+#: src/Form/CheckAndFixForm.php:745
 msgid "Exclude extensions"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:738
+#: src/Form/CheckAndFixForm.php:754
 msgid "DS_Store, db"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:745
+#: src/Form/CheckAndFixForm.php:761
 msgid "Exclude source files ending with strings"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:750
+#: src/Form/CheckAndFixForm.php:766
 msgid "_low, _medium"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:757
+#: src/Form/CheckAndFixForm.php:773
 msgid "Matching mode"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:759
+#: src/Form/CheckAndFixForm.php:775
 msgid "Hash sha256 (recommended)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:760
+#: src/Form/CheckAndFixForm.php:776
 msgid "Source file path"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:761
+#: src/Form/CheckAndFixForm.php:777
 msgid "Source file name (warning: they should be unique)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:762
+#: src/Form/CheckAndFixForm.php:778
 msgid ""
 "Hash md5 (when stored as sha256; the real sha256 must be set next with "
 "another task)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:773 src/Form/CheckAndFixForm.php:1254
+#: src/Form/CheckAndFixForm.php:789 src/Form/CheckAndFixForm.php:1320
 msgid "Report type"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:774
+#: src/Form/CheckAndFixForm.php:790
 msgid ""
 "Full report: all files are listed (slower). Partial report: only missing and "
 "restored files are listed (faster, recommended for large collections)."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:776
+#: src/Form/CheckAndFixForm.php:792
 msgid "Partial: only missing/restored files (faster)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:777
+#: src/Form/CheckAndFixForm.php:793
 msgid "Full: all files including existing ones (slower)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:792
+#: src/Form/CheckAndFixForm.php:808
 msgid "Options to rebuild derivative files (thumbnails)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:810
+#: src/Form/CheckAndFixForm.php:826
 msgid "Select one or more item sets…"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:817
+#: src/Form/CheckAndFixForm.php:833
 msgid "Ingesters to process"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:818
+#: src/Form/CheckAndFixForm.php:834
 msgid "All ingesters"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:832
+#: src/Form/CheckAndFixForm.php:848
 msgid "Renderers to process"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:833
+#: src/Form/CheckAndFixForm.php:849
 msgid "All renderers"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:847
+#: src/Form/CheckAndFixForm.php:863
 msgid "Media types to process"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:848
+#: src/Form/CheckAndFixForm.php:864
 msgid "All media types"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:862
+#: src/Form/CheckAndFixForm.php:878
 msgid "Media ids"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:873 src/Form/CheckAndFixForm.php:949
+#: src/Form/CheckAndFixForm.php:889 src/Form/CheckAndFixForm.php:1015
 msgid "Thumbnails to create"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:875 src/Form/CheckAndFixForm.php:951
+#: src/Form/CheckAndFixForm.php:891 src/Form/CheckAndFixForm.php:1017
 msgid "Only missing thumbnails"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:876 src/Form/CheckAndFixForm.php:952
+#: src/Form/CheckAndFixForm.php:892 src/Form/CheckAndFixForm.php:1018
 msgid "All thumbnails"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:888
+#: src/Form/CheckAndFixForm.php:904
 msgid "Only originals marked without thumbnails in database"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:898
+#: src/Form/CheckAndFixForm.php:914
 msgid "Types of media to rebuild"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:899
+#: src/Form/CheckAndFixForm.php:915
 msgid ""
 "Uncheck \"Local originals\" to rebuild only remote sources. Local originals "
 "covers any media with a stored original file (file, upload, url, bulkimport, "
@@ -4721,564 +4881,582 @@ msgid ""
 "ingester."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:901
+#: src/Form/CheckAndFixForm.php:917
 msgid "Local originals (any ingester)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:902
+#: src/Form/CheckAndFixForm.php:918
 msgid "IIIF Image"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:903
+#: src/Form/CheckAndFixForm.php:919
 msgid "IIIF Presentation"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:905
+#: src/Form/CheckAndFixForm.php:921
 msgid "URL (refetch from source)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:921
+#: src/Form/CheckAndFixForm.php:934
+msgid "Watermark"
+msgstr ""
+
+#: src/Form/CheckAndFixForm.php:936
+msgid "As set in the main settings"
+msgstr ""
+
+#: src/Form/CheckAndFixForm.php:937
+msgid "No watermark"
+msgstr ""
+
+#: src/Form/CheckAndFixForm.php:938
+msgid "Watermark and options below (empty options use the main settings)"
+msgstr ""
+
+#: src/Form/CheckAndFixForm.php:987
 msgid "Options to rebuild derivative files via file system"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:927
+#: src/Form/CheckAndFixForm.php:993
 msgid "files_derivative_file_system"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:972
+#: src/Form/CheckAndFixForm.php:1038
 msgid "Files and database"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:992
+#: src/Form/CheckAndFixForm.php:1058
 msgid "Check media rendered as \"file\", but without original"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:993
+#: src/Form/CheckAndFixForm.php:1059
 msgid ""
 "Delete media rendered as \"file\", but without original (WARNING: export "
 "your media first)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:994
+#: src/Form/CheckAndFixForm.php:1060
 msgid ""
 "Check missing file sizes in database (not managed during upgrade to Omeka "
 "1.2.0)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:995
+#: src/Form/CheckAndFixForm.php:1061
 msgid "Fix all file sizes in database (for example after hard import)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:996
+#: src/Form/CheckAndFixForm.php:1062
 msgid "Check sha256 hashes of files"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:997
+#: src/Form/CheckAndFixForm.php:1063
 msgid "Fix wrong sha256 of files"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:998
+#: src/Form/CheckAndFixForm.php:1064
 msgid "Check hashes of storage names of files"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:999
+#: src/Form/CheckAndFixForm.php:1065
 msgid "Re-hash storage names of files"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1000
+#: src/Form/CheckAndFixForm.php:1066
 msgid "Check use of precise media type of files, mainly for xml"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1001
+#: src/Form/CheckAndFixForm.php:1067
 msgid "Fill precise media type of files"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1002
+#: src/Form/CheckAndFixForm.php:1068
 msgid "Check files dimensions (modules IIIF Server / Image Server)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1003
+#: src/Form/CheckAndFixForm.php:1069
 msgid "Fix files dimensions (modules IIIF Server / Image Server)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1004
+#: src/Form/CheckAndFixForm.php:1070
 msgid "Check positions of media (start from 1, without missing number)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1005
+#: src/Form/CheckAndFixForm.php:1071
 msgid "Fix wrong positions of media"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1025
+#: src/Form/CheckAndFixForm.php:1091
 msgid "Resources and values"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1046
+#: src/Form/CheckAndFixForm.php:1112
 msgid "Save all resources, for example to apply new settings via triggers"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1047
+#: src/Form/CheckAndFixForm.php:1113
 msgid "Check if all resource have valid types. (Item, ItemSet, etc)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1048
+#: src/Form/CheckAndFixForm.php:1114
 msgid "Fix all resource with invalid types."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1049
+#: src/Form/CheckAndFixForm.php:1115
 msgid "Check if all resources are specified as items, medias, etc."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1050
+#: src/Form/CheckAndFixForm.php:1116
 msgid "Delete all resources that are not specified"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1051
+#: src/Form/CheckAndFixForm.php:1117
 msgid ""
 "Check rows in sub-tables (item, media, item_set, value_annotation, "
 "annotation, digital_object) without a matching resource"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1052
+#: src/Form/CheckAndFixForm.php:1118
 msgid "Delete orphan rows in sub-tables without a matching resource"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1053
+#: src/Form/CheckAndFixForm.php:1119
 msgid "Check items without value (media values are not checked)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1054
+#: src/Form/CheckAndFixForm.php:1120
 msgid "Delete items without value (files are moved into \"/files/check/\")"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1055
+#: src/Form/CheckAndFixForm.php:1121
 msgid ""
 "Check if all values are utf-8 encoded (Windows issues like \"Ã©\" for \"é\")"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1056
+#: src/Form/CheckAndFixForm.php:1122
 msgid "Fix utf-8 encoding issues"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1057
+#: src/Form/CheckAndFixForm.php:1123
 msgid "Clean and deduplicate values"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1058
+#: src/Form/CheckAndFixForm.php:1124
 msgid "Check resource titles, for example after hard import"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1059
+#: src/Form/CheckAndFixForm.php:1125
 msgid "Update resource titles"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1060
+#: src/Form/CheckAndFixForm.php:1126
 msgid "Check if the primary medias are set"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1061
+#: src/Form/CheckAndFixForm.php:1127
 msgid "Set the primary medias to all items"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1064
+#: src/Form/CheckAndFixForm.php:1130
 msgid ""
 "Check templates for value annotations (module Advanced Resource Template)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1065
+#: src/Form/CheckAndFixForm.php:1131
 msgid "Fix templates for value annotations (module Advanced Resource Template)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1072
+#: src/Form/CheckAndFixForm.php:1138
 msgid "Medias"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1075
+#: src/Form/CheckAndFixForm.php:1141
 msgid "Concepts"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1110
+#: src/Form/CheckAndFixForm.php:1176
 msgid "Options to loop resources"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1121 src/Form/CheckAndFixForm.php:1216
+#: src/Form/CheckAndFixForm.php:1187 src/Form/CheckAndFixForm.php:1282
 msgid "Type of resources to process"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1134 src/Form/CheckAndFixForm.php:1229
+#: src/Form/CheckAndFixForm.php:1200 src/Form/CheckAndFixForm.php:1295
 msgid "Query to limit resources to process"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1135 src/Form/CheckAndFixForm.php:1230
+#: src/Form/CheckAndFixForm.php:1201 src/Form/CheckAndFixForm.php:1296
 msgid ""
 "The query is scoped to the selected resource type. With \"All\", it is "
 "applied identically to every type and unsupported filters are ignored."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1148
+#: src/Form/CheckAndFixForm.php:1214
 msgid "Records to process (experimental: back up before fixing)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1159
+#: src/Form/CheckAndFixForm.php:1225
 msgid "Types of resources to process"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1162
+#: src/Form/CheckAndFixForm.php:1228
 msgid "Resources titles"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1163
+#: src/Form/CheckAndFixForm.php:1229
 msgid "Resources values"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1164
+#: src/Form/CheckAndFixForm.php:1230
 msgid "Site title"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1165
+#: src/Form/CheckAndFixForm.php:1231
 msgid "Site summary"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1166
+#: src/Form/CheckAndFixForm.php:1232
 msgid "Pages titles"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1167
+#: src/Form/CheckAndFixForm.php:1233
 msgid "Pages blocks"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1181
+#: src/Form/CheckAndFixForm.php:1247
 msgid "Options to clean and deduplicate"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1192
+#: src/Form/CheckAndFixForm.php:1258
 msgid "Actions to process"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1194
+#: src/Form/CheckAndFixForm.php:1260
 msgid "Trim property values"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1196
+#: src/Form/CheckAndFixForm.php:1262
 msgid "Set null for empty values or uris"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1197
+#: src/Form/CheckAndFixForm.php:1263
 msgid "Set null when language is empty"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1198
+#: src/Form/CheckAndFixForm.php:1264
 msgid "Deduplicate property values case insensitively"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1243
+#: src/Form/CheckAndFixForm.php:1309
 msgid "Options for resource titles"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1255
+#: src/Form/CheckAndFixForm.php:1321
 msgid ""
 "Full report: all resources are listed (slower). Partial report: only "
 "resources with different titles are listed (faster, recommended for large "
 "collections)."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1257
+#: src/Form/CheckAndFixForm.php:1323
 msgid "Partial: only different titles (faster)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1258
+#: src/Form/CheckAndFixForm.php:1324
 msgid "Full: all resources (slower)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1270
+#: src/Form/CheckAndFixForm.php:1336
 msgid "Update mode (fix only)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1271
+#: src/Form/CheckAndFixForm.php:1337
 msgid ""
 "Direct mode: fast update via database, but does not trigger Omeka events "
 "(modules like AdvancedResourceTemplate will not update titles). API mode: "
 "slower but triggers all events and modules, ensuring full consistency."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1273
+#: src/Form/CheckAndFixForm.php:1339
 msgid "Direct (fast, no events)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1274
+#: src/Form/CheckAndFixForm.php:1340
 msgid "API (slower, triggers all events and modules)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1314
+#: src/Form/CheckAndFixForm.php:1380
 msgid "Check dead jobs (living in database, but non-existent in system)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1315
+#: src/Form/CheckAndFixForm.php:1381
 msgid ""
 "Set status \"stopped\" for jobs that never started, and \"error\" for the "
 "jobs that never ended"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1316
+#: src/Form/CheckAndFixForm.php:1382
 msgid ""
 "Fix status as above for all jobs (when check cannot be done after a reboot)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1317
+#: src/Form/CheckAndFixForm.php:1383
 msgid "Check the size of the table of sessions in database"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1318
+#: src/Form/CheckAndFixForm.php:1384
 msgid "Delete old sessions"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1319
+#: src/Form/CheckAndFixForm.php:1385
 msgid "Delete all sessions (when table is too big)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1320
+#: src/Form/CheckAndFixForm.php:1386
 msgid "Check the size of the table of logs in database (module Log)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1321
+#: src/Form/CheckAndFixForm.php:1387
 msgid "Delete old logs"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1322
+#: src/Form/CheckAndFixForm.php:1388
 msgid "Check if all custom vocabs with item sets have an existing item set"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1323
+#: src/Form/CheckAndFixForm.php:1389
 msgid "Fix missing item sets of custom vocabs"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1324
+#: src/Form/CheckAndFixForm.php:1390
 msgid ""
 "List useless tables (left by uninstalled modules or replaced features: "
 "reference_metadata, triplestore, term…)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1325
+#: src/Form/CheckAndFixForm.php:1391
 msgid "Check the database indexes added by the module Common"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1326
+#: src/Form/CheckAndFixForm.php:1392
 msgid ""
 "Add the missing database indexes in background (may be long on a big table)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1341
+#: src/Form/CheckAndFixForm.php:1407
 msgid "Options to delete sessions"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1352 src/Form/CheckAndFixForm.php:1375
+#: src/Form/CheckAndFixForm.php:1418 src/Form/CheckAndFixForm.php:1441
 msgid "Older than this number of days"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1364
+#: src/Form/CheckAndFixForm.php:1430
 msgid "Options to delete logs (module Log)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1385
+#: src/Form/CheckAndFixForm.php:1451
 msgid "Maximum severity"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1405
+#: src/Form/CheckAndFixForm.php:1471
 msgid "Maximum length of message"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1417
+#: src/Form/CheckAndFixForm.php:1483
 msgid "Options for custom vocabs"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1428
+#: src/Form/CheckAndFixForm.php:1494
 msgid "Fix mode"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1432
+#: src/Form/CheckAndFixForm.php:1498
 msgid "Replace by a standard empty custom vocab"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1433
+#: src/Form/CheckAndFixForm.php:1499
 msgid "Delete the custom vocab"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1473
+#: src/Form/CheckAndFixForm.php:1539
 msgid "Check templates to migrate in themes for Omeka S v4.1"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1474
+#: src/Form/CheckAndFixForm.php:1540
 msgid ""
 "Migrate templates in themes for Omeka S v4.1 (WARNING: backup themes first)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1489
+#: src/Form/CheckAndFixForm.php:1555
 msgid "Options to migrate templates in themes"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1517
+#: src/Form/CheckAndFixForm.php:1583
 msgid "Check backup"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1528
+#: src/Form/CheckAndFixForm.php:1594
 msgid "I confirm to have an external backup of my themes and files"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1546
+#: src/Form/CheckAndFixForm.php:1612
 msgid "System"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1566
+#: src/Form/CheckAndFixForm.php:1632
 msgid ""
 "Run installation checks (after a copy of the database on a new server), with "
-"the http client, the proxy and the access to the web"
+"the permissions of the files, the PHP-CLI (without a test job), the http "
+"client, the proxy, the access to the web and the performance of php, of the "
+"database and of the web server"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1567
+#: src/Form/CheckAndFixForm.php:1633
 msgid ""
 "List environment-specific settings to review after a copy of the database "
 "(title, urls, paths, hosts, emails, api keys…), optionally adapted for a "
 "test copy or for the production"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1568
+#: src/Form/CheckAndFixForm.php:1634
 msgid "Check caches"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1569
+#: src/Form/CheckAndFixForm.php:1635
 msgid "Clear caches (after update or modifications of code)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1570
+#: src/Form/CheckAndFixForm.php:1636
 msgid "Check email configuration and send test email"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1571
+#: src/Form/CheckAndFixForm.php:1637
 msgid ""
 "Check the PHP-CLI used by background jobs (path, version alignment with the "
 "web server, extensions) and suggest the correct path"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1572
+#: src/Form/CheckAndFixForm.php:1638
 msgid "Run a test job in the background to check the whole pipeline end to end"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1587
+#: src/Form/CheckAndFixForm.php:1653
 msgid "Options to clear cache"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1598
+#: src/Form/CheckAndFixForm.php:1664
 msgid "Types of cache"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1600
+#: src/Form/CheckAndFixForm.php:1666
 msgid "Application (Symfony Doctrine ORM)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1601
+#: src/Form/CheckAndFixForm.php:1667
 msgid "Code (opcache)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1602
+#: src/Form/CheckAndFixForm.php:1668
 msgid "Data (apcu)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1603
+#: src/Form/CheckAndFixForm.php:1669
 msgid "Real paths"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1623
+#: src/Form/CheckAndFixForm.php:1689
 msgid "Options for email check"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1634
+#: src/Form/CheckAndFixForm.php:1700
 msgid "Recipient email for test"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1638
+#: src/Form/CheckAndFixForm.php:1704
 msgid "test@example.org"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1645
+#: src/Form/CheckAndFixForm.php:1711
 msgid "Check DNS records (SPF, DKIM, DMARC)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1646
+#: src/Form/CheckAndFixForm.php:1712
 msgid ""
 "Check the DNS records of the mail domain to help configure your registrar "
 "and mail server."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1656
+#: src/Form/CheckAndFixForm.php:1722
 msgid "Domain (optional)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1657
+#: src/Form/CheckAndFixForm.php:1723
 msgid ""
 "The domain to check DNS records for. If not provided, it will be extracted "
 "from the sender email."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1668
+#: src/Form/CheckAndFixForm.php:1734
 msgid "Mail server IP address (optional, auto-detected)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1669
+#: src/Form/CheckAndFixForm.php:1735
 msgid ""
 "The IP address of your mail server. If empty, it will be auto-detected from "
 "SMTP config, server IP, or domain A record."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1680
+#: src/Form/CheckAndFixForm.php:1746
 msgid "DKIM selector (optional)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1681
+#: src/Form/CheckAndFixForm.php:1747
 msgid ""
 "The DKIM selector used in your DNS records (e.g., \"mail\", \"default\", "
 "\"selector1\"). Default is \"mail\"."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1692
+#: src/Form/CheckAndFixForm.php:1758
 msgid "Generate DKIM key if missing"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1693
+#: src/Form/CheckAndFixForm.php:1759
 msgid ""
 "Generate a new DKIM key pair using OpenSSL. The public key will be shown for "
 "DNS configuration."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1706
+#: src/Form/CheckAndFixForm.php:1772
 msgid "Options for environment settings"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1717
+#: src/Form/CheckAndFixForm.php:1783
 msgid "Adapt the settings"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1718
+#: src/Form/CheckAndFixForm.php:1784
 msgid ""
 "The settings of the production are saved before a test or a preproduction "
 "adaptation, so the mode \"production\" restores them, the statistics "
 "trackers included."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1721
+#: src/Form/CheckAndFixForm.php:1787
 msgid ""
 "For a test copy: prefix the title with « TEST », color the admin interface, "
 "display the errors on screen, remove the statistics trackers and replace the "
 "images by grey placeholders when the files are not served from another server"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1722
+#: src/Form/CheckAndFixForm.php:1788
 msgid ""
 "For a preproduction: prefix the title with « PREPROD », color the admin "
 "interface, display the errors to the admins only, redirect the emails, "
 "remove the statistics trackers and serve the files from the production"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1723
+#: src/Form/CheckAndFixForm.php:1789
 msgid ""
 "For the production: restore the settings saved before the adaptation, or, "
 "without them, remove the prefix of the title, the color of the admin "
@@ -5286,48 +5464,48 @@ msgid ""
 "base url of the files"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1735
+#: src/Form/CheckAndFixForm.php:1801
 msgid "Include empty settings"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1736
+#: src/Form/CheckAndFixForm.php:1802
 msgid ""
 "List settings whose value is currently empty (they may need a server-"
 "specific value)."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1773
+#: src/Form/CheckAndFixForm.php:1839
 msgid ""
 "Audit the security and privacy of the system (file protection, user data "
 "leaks, private data leaks, dangerous settings)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1774
+#: src/Form/CheckAndFixForm.php:1840
 msgid ""
 "Protect the sensitive directories of \"files/\" with a \".htaccess\" "
 "(backups, imports, exports, logs, contributions, user data…)"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1787
+#: src/Form/CheckAndFixForm.php:1853
 msgid "Options for the audit"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1798
+#: src/Form/CheckAndFixForm.php:1864
 msgid "Probe the api anonymously"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1799
+#: src/Form/CheckAndFixForm.php:1865
 msgid ""
 "Send two http requests to this install to check that the api does not expose "
 "user emails or private resources to anonymous visitors. Uncheck it when the "
 "server does not answer to itself: each request waits up to five seconds."
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1818
+#: src/Form/CheckAndFixForm.php:1884
 msgid "Module tasks and indexations"
 msgstr ""
 
-#: src/Form/CheckAndFixForm.php:1838
+#: src/Form/CheckAndFixForm.php:1904
 msgid "Omeka: Index full-text search"
 msgstr ""
 
@@ -5347,10 +5525,6 @@ msgstr ""
 msgid "Run database migrations automatically after update"
 msgstr ""
 
-#: src/Form/CronForm.php:54
-msgid "Scheduled tasks"
-msgstr ""
-
 #: src/Form/CronForm.php:66
 msgid "How often tasks should run. For precise control, use server cron."
 msgstr ""
@@ -5367,43 +5541,43 @@ msgstr ""
 msgid "Weekly"
 msgstr ""
 
-#: src/Form/CronForm.php:116 config/module.config.php:443
+#: src/Form/CronForm.php:116 config/module.config.php:474
 msgid "Clear old sessions"
 msgstr ""
 
-#: src/Form/CronForm.php:123 config/module.config.php:450
+#: src/Form/CronForm.php:123 config/module.config.php:481
 msgid "Session age"
 msgstr ""
 
-#: src/Form/CronForm.php:125 config/module.config.php:452
+#: src/Form/CronForm.php:125 config/module.config.php:483
 msgid "older than 1 hour"
 msgstr ""
 
-#: src/Form/CronForm.php:126 config/module.config.php:453
+#: src/Form/CronForm.php:126 config/module.config.php:484
 msgid "older than 2 hours"
 msgstr ""
 
-#: src/Form/CronForm.php:127 config/module.config.php:454
+#: src/Form/CronForm.php:127 config/module.config.php:485
 msgid "older than 4 hours"
 msgstr ""
 
-#: src/Form/CronForm.php:128 config/module.config.php:455
+#: src/Form/CronForm.php:128 config/module.config.php:486
 msgid "older than 12 hours"
 msgstr ""
 
-#: src/Form/CronForm.php:129 config/module.config.php:456
+#: src/Form/CronForm.php:129 config/module.config.php:487
 msgid "older than 1 day"
 msgstr ""
 
-#: src/Form/CronForm.php:130 config/module.config.php:457
+#: src/Form/CronForm.php:130 config/module.config.php:488
 msgid "older than 2 days"
 msgstr ""
 
-#: src/Form/CronForm.php:131 config/module.config.php:458
+#: src/Form/CronForm.php:131 config/module.config.php:489
 msgid "older than 8 days"
 msgstr ""
 
-#: src/Form/CronForm.php:132 config/module.config.php:459
+#: src/Form/CronForm.php:132 config/module.config.php:490
 msgid "older than 30 days"
 msgstr ""
 
@@ -5442,47 +5616,47 @@ msgstr ""
 msgid "Invalid file path."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:533
+#: src/Controller/Admin/FileManagerController.php:536
 msgid "file"
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:577
+#: src/Controller/Admin/FileManagerController.php:580
 msgid "You must set a writeable directory to delete files."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:589
+#: src/Controller/Admin/FileManagerController.php:592
 msgid "You must select at least one file to delete."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:604
+#: src/Controller/Admin/FileManagerController.php:607
 msgid "{count} file(s) deleted."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:608
+#: src/Controller/Admin/FileManagerController.php:611
 msgid "No file deleted."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:649
+#: src/Controller/Admin/FileManagerController.php:652
 msgid "You can only delete files in your own directory."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:658
+#: src/Controller/Admin/FileManagerController.php:661
 msgid "Only administrators can delete files in shared directories."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:681
+#: src/Controller/Admin/FileManagerController.php:684
 msgid "Cannot delete a folder."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:688
+#: src/Controller/Admin/FileManagerController.php:691
 msgid "The file cannot be deleted."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:695
+#: src/Controller/Admin/FileManagerController.php:698
 msgid "File deleted."
 msgstr ""
 
-#: src/Controller/Admin/FileManagerController.php:701
+#: src/Controller/Admin/FileManagerController.php:704
 msgid "An error occurred during deletion."
 msgstr ""
 
@@ -5541,123 +5715,367 @@ msgstr ""
 msgid "Invalid or expired CSRF token."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:133
+#: src/Controller/Admin/CheckAndFixController.php:159
 msgid "No process submitted."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:329
+#: src/Controller/Admin/CheckAndFixController.php:355
 msgid "Unknown process \"{process}\""
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:342
+#: src/Controller/Admin/CheckAndFixController.php:368
 msgid ""
 "Process done (job {link_job}#{job_id}{link_end}, {link_log}logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:343
+#: src/Controller/Admin/CheckAndFixController.php:369
 msgid ""
 "Processing checks in background (job {link_job}#{job_id}{link_end}, "
 "{link_log}logs{link_end})."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:369
+#: src/Controller/Admin/CheckAndFixController.php:395
 msgid "No type of cache selected."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:381
+#: src/Controller/Admin/CheckAndFixController.php:407
 msgid "The application cache of Symfony Doctrine is available."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:390
+#: src/Controller/Admin/CheckAndFixController.php:416
 msgid "The application cache of Symfony Doctrine was reset."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:392
+#: src/Controller/Admin/CheckAndFixController.php:418
 msgid "The application cache of Symfony Doctrine cannot be reset."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:396
+#: src/Controller/Admin/CheckAndFixController.php:422
 msgid "The application cache of Symfony Doctrine is disabled."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:405
+#: src/Controller/Admin/CheckAndFixController.php:431
 msgid ""
 "An issue occurred when checking status of \"opcache\" or the status is not "
 "enabled."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:422
+#: src/Controller/Admin/CheckAndFixController.php:448
 msgid "The cache \"opcache\" was reset."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:424
+#: src/Controller/Admin/CheckAndFixController.php:450
 msgid "The cache \"opcache\" is disabled."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:428
+#: src/Controller/Admin/CheckAndFixController.php:454
 msgid "The php extension \"opcache\" is not available."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:437
+#: src/Controller/Admin/CheckAndFixController.php:463
 msgid ""
 "An issue occurred when checking status of \"apcu\" or the status is disabled."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:446
+#: src/Controller/Admin/CheckAndFixController.php:472
 msgid "The cache \"apcu\" was reset."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:449
+#: src/Controller/Admin/CheckAndFixController.php:475
 msgid "The php extension \"apcu\" is not available."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:457
+#: src/Controller/Admin/CheckAndFixController.php:483
 msgid "The cache of real paths was reset."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:472
+#: src/Controller/Admin/CheckAndFixController.php:498
 msgid "Install tasks were run without errors."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:479
+#: src/Controller/Admin/CheckAndFixController.php:505
 msgid ""
 "The php extension \"intl\" is not available. It is recommended to install it "
 "to translate dates."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:502
+#: src/Controller/Admin/CheckAndFixController.php:511
+msgid ""
+"The PHP-CLI was checked without running a job, so the check of the "
+"background jobs is not complete: run the task \"Test job\" of the background "
+"jobs to check them fully."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:543
+msgid ""
+"The path of the PHP-CLI is set in the config, so it is not searched before "
+"each job: {path}."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:554
+msgid ""
+"The path of the PHP-CLI is not set in the config, so it is searched with a "
+"shell command before each job ({duration} ms here). Set it in the file "
+"config/local.config.php: {code}"
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:571
+msgid ""
+"The php extension \"opcache\" is not enabled for the web server, so each "
+"page compiles all the php files again. Enable it in the config of php "
+"(opcache.enable = 1)."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:582
+msgid ""
+"The cache of opcache is full or was restarted {count} times for lack of "
+"memory ({free} MB free): increase opcache.memory_consumption and "
+"opcache.max_accelerated_files."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:587
+#, php-format
+msgid ""
+"The php extension \"opcache\" is enabled: {rate}% of hits, {free} MB free."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:604
+msgid ""
+"The php extension \"apcu\" is not enabled, so the metadata of the database "
+"(doctrine) are read again on each request. Install and enable it (package "
+"php-apcu) to speed up all the pages."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:609
+msgid ""
+"The php extension \"apcu\" is enabled, but it is not used by Omeka, because "
+"the key [\"entity_manager\"][\"is_dev_mode\"] is set in the config. Remove "
+"it in production."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:616
+msgid ""
+"The php extension \"apcu\" is enabled and used to cache the metadata of the "
+"database ({free} MB free)."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:637
+msgid "The config of the database cannot be checked: {message}"
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:648
+msgid ""
+"The memory of the database (innodb_buffer_pool_size: {buffer} MB) is smaller "
+"than the database ({size} MB), so the data are read from the disk: increase "
+"it."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:653
+msgid ""
+"The memory of the database (innodb_buffer_pool_size: {buffer} MB) contains "
+"the whole database ({size} MB)."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:662
+#, php-format
+msgid ""
+"{percent}% of the reads of the database are done on the disk instead of the "
+"memory: increase innodb_buffer_pool_size."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:681
+msgid ""
+"The table \"{table}\" has about {count} rows, that slow down the requests: "
+"clean it with the tasks of the checks and fixes or of the module Log."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:688
+msgid ""
+"The log of the slow queries of the database is enabled: it may be disabled "
+"once the slow queries are fixed."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:703
+msgid ""
+"Each commit of the database is written on the disk "
+"(innodb_flush_log_at_trx_commit = 1), so each session, hit or save waits for "
+"the disk. The value 2 speeds up the writes, but up to one second of "
+"transactions may be lost on a crash of the server (not of the database only)."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:709
+msgid ""
+"The rate of the writes of the database (innodb_io_capacity: {capacity}, "
+"innodb_io_capacity_max: {max}) is set for ssd disks. On mechanical disks, "
+"the database saturates them itself: set 200 and 400."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:720
+msgid ""
+"The log of the writes of the database (innodb_log_file_size: {size} MB) is "
+"small for its memory ({buffer} MB), so the data are flushed on the disk too "
+"often during imports and saves: set it to {recommended} MB."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:726
+msgid ""
+"The cache of the queries of the database is enabled (query_cache_type), but "
+"it is cleared on each write of a table and it is a lock for concurrent "
+"requests: disable it (query_cache_type = 0, query_cache_size = 0)."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:733
+msgid ""
+"The database server was started {hours} hours ago, so its counters are not "
+"meaningful yet."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:743
+#, php-format
+msgid ""
+"{percent}% of the temporary tables of the database are written on the disk: "
+"increase tmp_table_size ({tmp} MB) and max_heap_table_size ({heap} MB), the "
+"smallest one being used."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:756
+msgid ""
+"The database reached {used} connections for a maximum of {max} "
+"(max_connections): new requests may be refused. Check the number of "
+"processes of the web server and of the background jobs, or increase it."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:771
+msgid ""
+"Php runs as a module of Apache (mod_php), so Apache uses the process model "
+"\"prefork\": each process keeps the memory of php, even to serve images and "
+"static files. Php-fpm with the model \"event\" serves more requests with "
+"less memory."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:779
+msgid ""
+"The memory of php (memory_limit: {limit}) may be too low for the pages and "
+"the saves of the resources with many media or values: set at least 256M."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:786
+msgid ""
+"The duration of a request (max_execution_time: {seconds} s) may be too short "
+"to save a resource with many media: set at least 60 s."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:805
+msgid ""
+"The delivery of the static files could not be checked with a request to "
+"{url}: {error}"
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:817
+msgid ""
+"The static files are not compressed by the web server ({url}): enable the "
+"module \"deflate\" (or \"brotli\") of Apache for css, js, json, svg and xml."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:823
+msgid ""
+"The static files have no cache header ({url}), so the browsers check them "
+"again on each page: enable the module \"expires\" or \"headers\" of Apache "
+"for the assets."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:838
+msgid ""
+"The web server does not use http/2, that loads in parallel the many images "
+"and files of a page: enable the module \"http2\" of Apache (with php-fpm and "
+"the model \"event\")."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:884
+msgid ""
+"The Solr core \"{core}\" of the search engine \"{engine}\" does not respond."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:890
+msgid "The Solr core \"{core}\" responds in {duration} ms ({count} documents)."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:907
+#, php-format
+msgid ""
+"The Solr server {server} uses {percent}% of its memory ({used} / {max} MB)."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:917
+msgid ""
+"A Solr server without enough memory may stop: increase its memory "
+"(SOLR_HEAP) and restart it automatically when it fails (systemd)."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:956
+msgid ""
+"There is no file \"robots.txt\" at the root of Omeka, so the robots may "
+"request all the pages, including the exports and the searches generated on "
+"demand, that may overload the server."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:962
+msgid ""
+"The file \"robots.txt\" exists, with {count} disallowed paths. Check that it "
+"disallows the searches and the exports, that are generated on demand."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:981
+msgid ""
+"{count} files or directories of \"{directory}\" are not readable by the "
+"server, so some pages may fail: {list}. Check their permissions."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:993
+msgid ""
+"Some directories are not writeable by the server, so the uploads, the "
+"derivatives or the logs may fail: {list}."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:999
+msgid ""
+"The files of Omeka, of the modules and of the themes are readable, and the "
+"directories of the files are writeable by the server."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:1017
 msgid "The module Common should be upgraded to check the database indexes."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:509
+#: src/Controller/Admin/CheckAndFixController.php:1024
 msgid "All the database indexes added by the module Common exist."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:516
+#: src/Controller/Admin/CheckAndFixController.php:1031
 msgid ""
 "Some database indexes that should have been added by the module Common are "
 "missing: {list}. Run the task to add them."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:526
+#: src/Controller/Admin/CheckAndFixController.php:1041
 msgid ""
 "Some database indexes that should have been added by the module Common are "
 "missing: {list}. They are being added in background (job #{job_id})."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:571
+#: src/Controller/Admin/CheckAndFixController.php:1086
 msgid ""
 "Web server ({server}): the file \".htaccess\" is compatible with the active "
 "modules."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:618
+#: src/Controller/Admin/CheckAndFixController.php:1133
 msgid ""
 "The protection of the directories could not be checked with a request to "
 "{url}: {error}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:626
+#: src/Controller/Admin/CheckAndFixController.php:1141
 msgid ""
 "The protected file {url} is public: the files \".htaccess\" are not applied "
 "by the web server (option \"AllowOverride\" of Apache, or another server), "
@@ -5665,21 +6083,21 @@ msgid ""
 "config of the server."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:631
+#: src/Controller/Admin/CheckAndFixController.php:1146
 msgid ""
 "The files \".htaccess\" are applied: the protected file {url} is not public "
 "(http status {status})."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:648
+#: src/Controller/Admin/CheckAndFixController.php:1163
 msgid "The http client uses the adapter \"{adapter}\" and {proxy}."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:652
+#: src/Controller/Admin/CheckAndFixController.php:1167
 msgid "source"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:659
+#: src/Controller/Admin/CheckAndFixController.php:1174
 msgid ""
 "The environment defines a proxy ({vars}), but the adapter \"{adapter}\" "
 "ignores it: set the keys \"proxy_host\" and \"proxy_port\" of "
@@ -5687,52 +6105,52 @@ msgid ""
 "\"curl\"."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:666
+#: src/Controller/Admin/CheckAndFixController.php:1181
 msgid ""
 "The path set in the key \"{key}\" of \"http_client\" does not exist on this "
 "server: {path}. The secure requests will fail."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:678
+#: src/Controller/Admin/CheckAndFixController.php:1193
 msgid "The server can access the web ({url}: http status {status})."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:683
+#: src/Controller/Admin/CheckAndFixController.php:1198
 msgid ""
 "The server cannot access the web ({url}): {error}. Check the proxy and the "
 "firewall: the catalogue of modules, the updates, the imports and the value "
 "suggestions will fail."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:703
+#: src/Controller/Admin/CheckAndFixController.php:1218
 msgid "redirection to {email}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:704
+#: src/Controller/Admin/CheckAndFixController.php:1219
 msgid "only to the domains of the team"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:705
+#: src/Controller/Admin/CheckAndFixController.php:1220
 msgid "capture in files, nothing sent"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:708
+#: src/Controller/Admin/CheckAndFixController.php:1223
 msgid ""
 "Emails: transport \"{transport}\"{sent}, protection of a test copy: "
 "{protection}. Domains of the team: {domains}."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:718
+#: src/Controller/Admin/CheckAndFixController.php:1233
 msgid ""
 "Accounts: {total} ({active} active, {admins} administrators), including "
 "{outside} active accounts outside the domains of the team."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:724
+#: src/Controller/Admin/CheckAndFixController.php:1239
 msgid "Recipients set in the settings outside the domains of the team: {list}."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:734
+#: src/Controller/Admin/CheckAndFixController.php:1249
 msgid ""
 "This install can send emails to {users} real users and {recipients} "
 "recipients set in the settings. On a test copy, set the option \"Emails of a "
@@ -5740,240 +6158,240 @@ msgid ""
 "mode test."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:917
+#: src/Controller/Admin/CheckAndFixController.php:1432
 msgid ""
 "The mapping of the entities could not be read ({message}); the list of "
 "useless tables cannot be built."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1004
+#: src/Controller/Admin/CheckAndFixController.php:1519
 msgid ""
 "No useless table found: every table is declared by the core or an installed "
 "module."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1011
+#: src/Controller/Admin/CheckAndFixController.php:1526
 msgid ""
 "Tables of installed but inactive modules (kept, they are used again once the "
 "module is reactivated):\n"
 "{list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1020
+#: src/Controller/Admin/CheckAndFixController.php:1535
 msgid ""
 "Tables likely useless (module uninstalled or removed feature):\n"
 "{list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1029
+#: src/Controller/Admin/CheckAndFixController.php:1544
 msgid ""
 "Tables declared by no installed module (review before dropping; they may "
 "hold data):\n"
 "{list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1035
+#: src/Controller/Admin/CheckAndFixController.php:1550
 msgid "This task never drops any table: verify each one before removing it."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1170
+#: src/Controller/Admin/CheckAndFixController.php:1685
 msgid "Installation title and color of the admin interface"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1171
+#: src/Controller/Admin/CheckAndFixController.php:1686
 msgid "Statistics trackers (scripts sending the visits to an analytics server)"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1172
+#: src/Controller/Admin/CheckAndFixController.php:1687
 msgid "Urls, hosts and endpoints"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1173
+#: src/Controller/Admin/CheckAndFixController.php:1688
 msgid "Host names used as identifiers"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1174
+#: src/Controller/Admin/CheckAndFixController.php:1689
 msgid "Paths and directories"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1175
+#: src/Controller/Admin/CheckAndFixController.php:1690
 msgid "Emails"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1176
+#: src/Controller/Admin/CheckAndFixController.php:1691
 msgid "Api keys, tokens and secrets (redacted)"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1271
+#: src/Controller/Admin/CheckAndFixController.php:1786
 msgid "No environment-specific setting found."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1274
+#: src/Controller/Admin/CheckAndFixController.php:1789
 msgid ""
 "Settings to review after a copy of the database:\n"
 "{list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1283
+#: src/Controller/Admin/CheckAndFixController.php:1798
 msgid ""
 "Settings with an url of another server than this one ({host}), to check "
 "first:\n"
 "{list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1307
+#: src/Controller/Admin/CheckAndFixController.php:1822
 msgid ""
 "Http client and proxy (file config/local.config.php and environment), to "
 "check after a copy on another server:\n"
 "{list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1321
+#: src/Controller/Admin/CheckAndFixController.php:1836
 msgid ""
 "Also review configurations stored outside the settings: search engines "
 "(SearchSolr cores/nodes, url and host), file paths and mailer in \"config/"
 "local.config.php\", and any external service of the modules."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1358
+#: src/Controller/Admin/CheckAndFixController.php:1873
 msgid ""
 "The settings of the server \"{host}\", saved on {date}, are kept, so this "
 "production can still be restored. Use the mode \"production\" to restore and "
 "remove them when they are not the ones of the production any more."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1387
+#: src/Controller/Admin/CheckAndFixController.php:1902
 msgid ""
 "The settings of the server \"{host}\" were saved ({count} settings): they "
 "will be restored with the mode \"production\"."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1421
+#: src/Controller/Admin/CheckAndFixController.php:1936
 msgid ""
 "The settings of the server \"{host}\", saved on {date}, were restored, the "
 "statistics trackers and the external services included."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1467
+#: src/Controller/Admin/CheckAndFixController.php:1982
 msgid "The installation title already starts with « PREPROD »: {title}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1474
-#: src/Controller/Admin/CheckAndFixController.php:1557
-#: src/Controller/Admin/CheckAndFixController.php:1746
+#: src/Controller/Admin/CheckAndFixController.php:1989
+#: src/Controller/Admin/CheckAndFixController.php:2072
+#: src/Controller/Admin/CheckAndFixController.php:2261
 msgid "The installation title is now: {title}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1483
-#: src/Controller/Admin/CheckAndFixController.php:1566
+#: src/Controller/Admin/CheckAndFixController.php:1998
+#: src/Controller/Admin/CheckAndFixController.php:2081
 msgid "The admin interface is now colored ({color})."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1492
+#: src/Controller/Admin/CheckAndFixController.php:2007
 msgid "The errors are now displayed on screen for the admins only."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1503
-#: src/Controller/Admin/CheckAndFixController.php:1586
+#: src/Controller/Admin/CheckAndFixController.php:2018
+#: src/Controller/Admin/CheckAndFixController.php:2101
 msgid "email"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1504
-#: src/Controller/Admin/CheckAndFixController.php:1587
+#: src/Controller/Admin/CheckAndFixController.php:2019
+#: src/Controller/Admin/CheckAndFixController.php:2102
 msgid "All the emails are now captured in files, without being sent."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1509
+#: src/Controller/Admin/CheckAndFixController.php:2024
 msgid "The original files are present, so they are served locally."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1513
+#: src/Controller/Admin/CheckAndFixController.php:2028
 msgid "The files are already served by another server: {url}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1521
+#: src/Controller/Admin/CheckAndFixController.php:2036
 msgid ""
 "The files are now served by the production ({url}): check the url and the "
 "access rights."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1526
+#: src/Controller/Admin/CheckAndFixController.php:2041
 msgid ""
 "The original files are missing and the host of the production is unknown: "
 "set the base url of the files in the main settings."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1550
+#: src/Controller/Admin/CheckAndFixController.php:2065
 msgid "The installation title already starts with « TEST »: {title}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1574
+#: src/Controller/Admin/CheckAndFixController.php:2089
 msgid "The errors are now displayed on screen for anybody."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1595
+#: src/Controller/Admin/CheckAndFixController.php:2110
 msgid "The original files are present, so the images are kept."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1602
+#: src/Controller/Admin/CheckAndFixController.php:2117
 msgid ""
 "The images are now replaced by grey placeholders. Set the base url of the "
 "files or the images of Wikipedia in the settings if needed."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1632
+#: src/Controller/Admin/CheckAndFixController.php:2147
 msgid ""
 "The statistics trackers were removed ({count} settings), so the visits of "
 "this copy are not sent to the analytics server of the original site."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1649
+#: src/Controller/Admin/CheckAndFixController.php:2164
 msgid ""
 "The setting \"{setting}\" was emptied, so this copy does not write in the "
 "external service of the original site."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1678
+#: src/Controller/Admin/CheckAndFixController.php:2193
 msgid ""
 "The setting \"{setting}\" uses the host of another server ({host}): set it "
 "manually for this copy."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1688
+#: src/Controller/Admin/CheckAndFixController.php:2203
 msgid "The setting \"{setting}\" now uses the host of this server: {value}."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1738
+#: src/Controller/Admin/CheckAndFixController.php:2253
 msgid ""
 "The settings of the production were not saved, so only the values set for "
 "the test are reverted."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1755
+#: src/Controller/Admin/CheckAndFixController.php:2270
 msgid "The admin interface has now its default colors."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1762
+#: src/Controller/Admin/CheckAndFixController.php:2277
 msgid "The errors are no longer displayed on screen."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1769
+#: src/Controller/Admin/CheckAndFixController.php:2284
 msgid "The emails are now sent normally to their recipients."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1779
+#: src/Controller/Admin/CheckAndFixController.php:2294
 msgid ""
 "The files are now served locally, without fake images nor base url of "
 "another server."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1790
+#: src/Controller/Admin/CheckAndFixController.php:2305
 msgid ""
 "The statistics trackers are empty ({count} settings): set them again if "
 "needed."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1824
+#: src/Controller/Admin/CheckAndFixController.php:2339
 msgid ""
 "An external image server answers to the iiif urls ({server}), but the module "
 "Image Server creates local tiles for each new media (option \"Tile "
@@ -5981,187 +6399,210 @@ msgid ""
 "serves all the images."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1894
-#: src/Controller/Admin/CheckAndFixController.php:1930
+#: src/Controller/Admin/CheckAndFixController.php:2409
+#: src/Controller/Admin/CheckAndFixController.php:2445
 msgid "The files directory was not found: {path}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1904
+#: src/Controller/Admin/CheckAndFixController.php:2419
 msgid "A \".htaccess\" was added to {count} directory(ies): {list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1910
+#: src/Controller/Admin/CheckAndFixController.php:2425
 msgid ""
 "{count} directory(ies) already have a \".htaccess\" (not modified): {list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1916
+#: src/Controller/Admin/CheckAndFixController.php:2431
 msgid ""
 "A \".htaccess\" could not be written in {count} directory(ies) (check "
 "permissions): {list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1921
+#: src/Controller/Admin/CheckAndFixController.php:2436
 msgid "No sensitive directory to protect was found."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1941
+#: src/Controller/Admin/CheckAndFixController.php:2456
 msgid ""
 "The files directory contains executable php file(s), which is a code "
 "execution risk: {list}. Remove them and forbid php execution under \"files/"
 "\"."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1947
+#: src/Controller/Admin/CheckAndFixController.php:2462
 msgid ""
 "Sensitive directories without a \".htaccess\" are publicly accessible "
 "(backups, imports, exports, logs…): {list}. Use the fix to protect them."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1954
+#: src/Controller/Admin/CheckAndFixController.php:2469
 msgid ""
 "Other directories of \"files/\" have no \".htaccess\"; review whether they "
 "should be public (no \".htaccess\" is added automatically, as they may serve "
 "public files): {list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1959
+#: src/Controller/Admin/CheckAndFixController.php:2474
 msgid "File protection: no sensitive directory left publicly accessible."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:1998
+#: src/Controller/Admin/CheckAndFixController.php:2513
 msgid ""
 "Private data: {items} private items, {media} private media, {values} private "
 "values."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2012
+#: src/Controller/Admin/CheckAndFixController.php:2527
 msgid ""
 "{count} public media belong to a private item: their file and metadata leak. "
 "Set them private or make the item public."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2028
+#: src/Controller/Admin/CheckAndFixController.php:2543
 msgid ""
 "{count} private media have an original file. The module Access is active, so "
 "their direct download should be controlled; check its configuration."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2033
+#: src/Controller/Admin/CheckAndFixController.php:2548
 msgid ""
 "{count} private media have an original file directly downloadable from "
 "\"files/original/\": no module protects private files. Install and configure "
 "the module Access."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2045
+#: src/Controller/Admin/CheckAndFixController.php:2560
 msgid ""
 "{count} user(s) have a placeholder email (@example.*): remove test accounts "
 "or set real emails."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2052
+#: src/Controller/Admin/CheckAndFixController.php:2567
 msgid ""
 "User accounts: {admins} active administrators. Apply the least privilege "
 "principle and review them."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2059
+#: src/Controller/Admin/CheckAndFixController.php:2574
 msgid ""
 "{count} api key(s) are registered: they are long lived credentials, revoke "
 "the unused ones."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2093
+#: src/Controller/Admin/CheckAndFixController.php:2608
 msgid ""
 "Dangerous settings are enabled and should be disabled in production: {list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2097
+#: src/Controller/Admin/CheckAndFixController.php:2612
 msgid "Settings: no dangerous option enabled."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2110
+#: src/Controller/Admin/CheckAndFixController.php:2625
 msgid ""
 "Session cookie hardening is not enforced in the configuration ({list}); make "
 "sure it is set at the server level (https only, http only)."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2139
+#: src/Controller/Admin/CheckAndFixController.php:2654
 msgid ""
 "Privacy leak: the api exposes user emails to anonymous requests (/api/users)."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2141
+#: src/Controller/Admin/CheckAndFixController.php:2656
 msgid "Api probe: anonymous access to users does not expose emails."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2144
+#: src/Controller/Admin/CheckAndFixController.php:2659
 msgid "Api probe: anonymous access to users is forbidden."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2153
+#: src/Controller/Admin/CheckAndFixController.php:2668
 msgid ""
 "Privacy leak: the private item #{id} is readable by anonymous requests "
 "through the api."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2157
+#: src/Controller/Admin/CheckAndFixController.php:2672
 msgid "Api probe: anonymous access to a private item is forbidden."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2162
+#: src/Controller/Admin/CheckAndFixController.php:2677
 msgid ""
 "The anonymous api probe could not be run ({message}); check the api access "
 "manually."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2194
+#: src/Controller/Admin/CheckAndFixController.php:2713
 msgid ""
 "Jobs use the \"Synchronous\" strategy: they run in the web process and do "
 "not use the PHP-CLI, so this check is only informational."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2199
+#: src/Controller/Admin/CheckAndFixController.php:2718
 msgid ""
 "The web PHP cannot spawn a process (\"proc_open\" and \"exec\" are both "
 "disabled); no background job can start, whatever the PHP-CLI path. Remove "
 "one of them from \"disable_functions\"."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2205
+#: src/Controller/Admin/CheckAndFixController.php:2725
+msgid ""
+"The server loses the exit code of the commands run with \"{strategy}\" "
+"(status -1 although the command succeeded), so Omeka considers that every "
+"command failed and no job can start. Set the key [\"cli\"]"
+"[\"execute_strategy\"] to \"{recommended}\" in config/local.config.php."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:2730
+msgid ""
+"The server loses the exit code of the commands run with \"{strategy}\" "
+"(status -1 although the command succeeded), so Omeka considers that every "
+"command failed and no job can start. No other strategy returns it, so the "
+"configuration of the server must be fixed."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:2739
 msgid ""
 "The configured PHP-CLI path is invalid ({reason}): {path}. This is the cause "
 "of the error \"PHP-CLI error: invalid PHP path\"; jobs cannot run."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2206
+#: src/Controller/Admin/CheckAndFixController.php:2740
 msgid "configured"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2210
+#: src/Controller/Admin/CheckAndFixController.php:2745
+msgid ""
+"No PHP-CLI path is configured and its auto-detection failed because of the "
+"lost exit code, although PHP exists: {path}. Set the key [\"cli\"]"
+"[\"phpcli_path\"] to it in config/local.config.php."
+msgstr ""
+
+#: src/Controller/Admin/CheckAndFixController.php:2749
 msgid ""
 "No PHP-CLI path is configured and none could be auto-detected (\"command -v "
 "php\" failed); jobs cannot run."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2213
+#: src/Controller/Admin/CheckAndFixController.php:2752
 msgid ""
 "No PHP-CLI path is configured; Omeka auto-detects \"{path}\". It is safer to "
 "set it explicitly to the binary matching the web version."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2220
+#: src/Controller/Admin/CheckAndFixController.php:2759
 msgid "Web PHP version (this page): {version} (SAPI {sapi})."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2228
+#: src/Controller/Admin/CheckAndFixController.php:2768
 msgid ""
 "The PHP binary could not be executed from the web context ({path}); check "
 "open_basedir, disabled functions and permissions."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2234
+#: src/Controller/Admin/CheckAndFixController.php:2774
 msgid ""
 "The configured PHP binary uses the \"{sapi}\" SAPI, not CLI ({path}); php-"
 "cgi and php-fpm binaries emit headers and mishandle arguments (perform-"
@@ -6169,73 +6610,73 @@ msgid ""
 "\"starting\"). Prefer a php-cli binary."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2240
+#: src/Controller/Admin/CheckAndFixController.php:2780
 msgid "The PHP-CLI version ({cli}) matches the web version ({web}): {path}."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2245
+#: src/Controller/Admin/CheckAndFixController.php:2785
 msgid ""
 "The PHP-CLI version ({cli}) differs from the web version ({web}); jobs may "
 "fail or behave differently (deprecations, missing extensions, "
 "serialization). Configure a PHP {major} binary. Current path: {path}."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2251
+#: src/Controller/Admin/CheckAndFixController.php:2791
 msgid ""
 "The PHP binary {path} is missing the extension \"pdo_mysql\", required by "
 "jobs to access the database."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2257
+#: src/Controller/Admin/CheckAndFixController.php:2797
 msgid ""
 "The PHP-CLI is missing {count} extension(s) loaded on the web (jobs run the "
 "full application, so it should have the same): {list}."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2268
+#: src/Controller/Admin/CheckAndFixController.php:2808
 msgid ""
 "open_basedir is active on the web ({dirs}); a PHP binary outside this "
 "perimeter is neither testable nor usable by jobs. If the correct binary is "
 "outside, add its directory to open_basedir."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2293
+#: src/Controller/Admin/CheckAndFixController.php:2833
 msgid ""
 "Available PHP binaries:\n"
 "{list}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2302
+#: src/Controller/Admin/CheckAndFixController.php:2842
 msgid ""
 "Recommended PHP-CLI path (matches the web version {web} and has pdo_mysql): "
 "{path}. Set the key [\"cli\"][\"phpcli_path\"] to it in config/"
 "local.config.php, then reload php-fpm."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2307
+#: src/Controller/Admin/CheckAndFixController.php:2847
 msgid ""
 "No php-cli binary was found, only a php-cgi one ({path}); a php-cli binary "
 "is strongly preferred for jobs. If you must use it, set [\"cli\"]"
 "[\"phpcli_path\"] to it and verify that jobs actually complete."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2312
+#: src/Controller/Admin/CheckAndFixController.php:2852
 msgid ""
 "No PHP {major} binary with pdo_mysql was found in the usual locations; "
 "install one or set the path manually."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2330
+#: src/Controller/Admin/CheckAndFixController.php:2870
 msgid ""
 "The test job could not be dispatched ({message}). Fix the PHP-CLI "
 "configuration (check the audit above)."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2336
+#: src/Controller/Admin/CheckAndFixController.php:2876
 msgid "The test job could not be dispatched."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2341
+#: src/Controller/Admin/CheckAndFixController.php:2881
 msgid ""
 "Test job dispatched ({link_job}#{job_id}{link_end}). If it reaches the "
 "status \"completed\", the background pipeline works; if it stays "
@@ -6243,25 +6684,25 @@ msgid ""
 "database, or getopt under a cgi SAPI)."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2368
+#: src/Controller/Admin/CheckAndFixController.php:2908
 msgid ""
 "Current email configuration:\n"
 "{config}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2385
+#: src/Controller/Admin/CheckAndFixController.php:2925
 msgid "No recipient email provided. Test email was not sent."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2391
+#: src/Controller/Admin/CheckAndFixController.php:2931
 msgid "Invalid recipient email address: {email}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2404
+#: src/Controller/Admin/CheckAndFixController.php:2944
 msgid "[{title}] Test email"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2408
+#: src/Controller/Admin/CheckAndFixController.php:2948
 msgid ""
 "This is a test email from {title}.\n"
 "\n"
@@ -6271,15 +6712,15 @@ msgid ""
 "Sent at: {datetime}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2420
+#: src/Controller/Admin/CheckAndFixController.php:2960
 msgid "Test email successfully sent to {email}."
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2425
+#: src/Controller/Admin/CheckAndFixController.php:2965
 msgid "Failed to send test email: {error}"
 msgstr ""
 
-#: src/Controller/Admin/CheckAndFixController.php:2444
+#: src/Controller/Admin/CheckAndFixController.php:2984
 msgid ""
 "Hint: Your current security setting is \"ssl\" => \"{current}\" (port "
 "{port}). A common fix is to try \"ssl\" => \"{alternative}\" with port "
@@ -6510,15 +6951,15 @@ msgstr ""
 msgid "Local path is not writeable."
 msgstr ""
 
-#: src/Stdlib/JobCliChecker.php:292
+#: src/Stdlib/JobCliChecker.php:396
 msgid "the path does not exist"
 msgstr ""
 
-#: src/Stdlib/JobCliChecker.php:295
+#: src/Stdlib/JobCliChecker.php:399
 msgid "the path is not a file"
 msgstr ""
 
-#: src/Stdlib/JobCliChecker.php:298
+#: src/Stdlib/JobCliChecker.php:402
 msgid "the file is not executable"
 msgstr ""
 
@@ -6592,30 +7033,30 @@ msgid ""
 "the rule of the module {module_2} (line {line_2}) is not used for them."
 msgstr ""
 
-#: config/module.config.php:466
+#: config/module.config.php:497
 msgid "Backup database"
 msgstr ""
 
-#: config/module.config.php:475
+#: config/module.config.php:506
 msgid "Compressed (gzip)"
 msgstr ""
 
-#: config/module.config.php:476
+#: config/module.config.php:507
 msgid "Plain SQL"
 msgstr ""
 
-#: config/module.config.php:483
+#: config/module.config.php:514
 msgid "Backup files (modules, themes, config)"
 msgstr ""
 
-#: config/module.config.php:490
+#: config/module.config.php:521
 msgid "Scope"
 msgstr ""
 
-#: config/module.config.php:492
+#: config/module.config.php:523
 msgid "Full backup (core, modules, themes, config)"
 msgstr ""
 
-#: config/module.config.php:493
+#: config/module.config.php:524
 msgid "Configuration only"
 msgstr ""
