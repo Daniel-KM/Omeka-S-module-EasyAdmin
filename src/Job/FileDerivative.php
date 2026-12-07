@@ -121,7 +121,9 @@ class FileDerivative extends AbstractCheck
             }
         }
 
-        $skipExisting = $this->getArg('thumbnails_to_create') === 'missing';
+        // A specific watermark requires to recreate the existing thumbnails.
+        $skipExisting = $this->getArg('thumbnails_to_create') === 'missing'
+            && !in_array($watermark, ['none', 'custom'], true);
 
         $withoutThumbnails = $this->getArg('original_without_thumbnails');
         if ($withoutThumbnails) {

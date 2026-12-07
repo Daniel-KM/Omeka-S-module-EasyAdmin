@@ -67,5 +67,12 @@
         FIELDSETS.forEach(function (prefix) {
             setup(prefix, warningText);
         });
+
+        // A specific watermark requires to recreate the existing thumbnails.
+        $('input[name="files_checkfix[files_derivative][watermark]"]').on('change', function () {
+            if (this.value === 'none' || this.value === 'custom') {
+                $('input[name="files_checkfix[files_derivative][thumbnails_to_create]"][value="all"]').prop('checked', true);
+            }
+        });
     });
 })(jQuery);
