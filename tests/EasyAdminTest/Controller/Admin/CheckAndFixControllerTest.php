@@ -528,4 +528,73 @@ class CheckAndFixControllerTest extends AbstractHttpControllerTestCase
         }
     }
 
+    /**
+     * The directory "files/check" is protected, so its results are downloaded
+     * via the controller.
+     */
+    public function testDownloadOfAResultFile(): void
+    {
+        $config = $this->getApplication()->getServiceManager()->get('Config');
+        $dir = ($config['file_store']['local']['base_path'] ?: (OMEKA_PATH . '/files')) . '/check';
+        @mkdir($dir, 0775, true);
+        $file = $dir . '/test_download-' . bin2hex(random_bytes(4)) . '.tsv';
+        file_put_contents($file, "a\tb\n");
+        // The file is streamed after cleaning the output buffers.
+        $level = ob_get_level();
+        try {
+            $this->dispatch('/admin/easy-admin/check-and-fix/download', 'GET', ['file' => basename($file)]);
+            while (ob_get_level() < $level) {
+                ob_start();
+            }
+            $this->assertResponseStatusCode(200);
+            $this->assertStringContainsString('text/tab-separated-values', $this->getResponse()->getHeaders()->get('Content-Type')->getFieldValue());
+        } finally {
+            @unlink($file);
+        }
+    }
+
+    public function testDownloadRejectsOtherFiles(): void
+    {
+        foreach (['../../config/database.ini', 'addon-checksums', 'missing.tsv'] as $filename) {
+            $this->dispatch('/admin/easy-admin/check-and-fix/download', 'GET', ['file' => $filename]);
+            $this->assertResponseStatusCode(404, $filename);
+            $this->reset();
+            $this->loginAdmin();
+        }
+    }
+
+    public function testDownloadRequiresAuth(): void
+    {
+        $this->logout();
+        $this->dispatch('/admin/easy-admin/check-and-fix/download', 'GET', ['file' => 'missing.tsv']);
+        $this->assertResponseStatusCode(302);
+    }
+
+    /**
+     * Without a configured path, the php-cli is searched before each job.
+     */
+    public function testPerformanceCheckOfThePathOfThePhpCli(): void
+    {
+        $app = $this->getApplication();
+        $services = $app->getServiceManager();
+        $controller = $services->get('ControllerManager')->get(CheckAndFixController::class);
+        $event = new \Laminas\Mvc\MvcEvent();
+        $event->setApplication($app);
+        $controller->setEvent($event);
+        $controller->setPluginManager($services->get('ControllerPluginManager'));
+        $messenger = $services->get('ControllerPluginManager')->get('messenger');
+        $messenger->clear();
+
+        $method = new \ReflectionMethod($controller, 'checkPerformance');
+        $method->setAccessible(true);
+        $method->invoke($controller);
+
+        $messages = $messenger->get();
+        $messenger->clear();
+        $configured = $services->get('Config')['cli']['phpcli_path'] ?? null;
+        $type = $configured ? \Omeka\Mvc\Controller\Plugin\Messenger::SUCCESS : \Omeka\Mvc\Controller\Plugin\Messenger::WARNING;
+        $this->assertNotEmpty($messages[$type] ?? []);
+        $text = (string) reset($messages[$type]);
+        $this->assertStringContainsString($configured ? 'is set in the config' : 'phpcli_path', $text);
+    }
 }
