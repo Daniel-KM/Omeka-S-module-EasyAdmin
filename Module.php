@@ -245,6 +245,7 @@ class Module extends AbstractModule
                 ['EasyAdmin\Controller\Upload'],
                 [
                     'index',
+                    'csrf',
                 ]
             )
             ->allow(

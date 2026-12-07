@@ -289,6 +289,28 @@ class UploadController extends AbstractActionController
         return new JsonModel($output);
     }
 
+    /**
+     * Get a new csrf token, so an upload can go on after a new login in another
+     * tab, that replaces the session and its tokens.
+     *
+     * The response cannot be read by another site, and the token is given only
+     * to the current user.
+     */
+    public function csrfAction()
+    {
+        $request = $this->getRequest();
+        if (!$this->identity() || !$request->isXmlHttpRequest()) {
+            return $this->jsonError(
+                $this->translate('User not authenticated.'), // @translate
+                Response::STATUS_CODE_403
+            );
+        }
+        return new JsonModel([
+            'status' => 'success',
+            'csrf' => (new \Laminas\Form\Element\Csrf('csrf'))->getValue(),
+        ]);
+    }
+
     protected function jsonError(string $message, int $statusCode = 400)
     {
         $response = $this->getResponse();

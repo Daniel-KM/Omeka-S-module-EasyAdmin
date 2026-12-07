@@ -49,9 +49,12 @@
             const divDrop = mediaField.getElementsByClassName('bulk-drop')[0];
             const bulkUploadActions = mediaField.parentNode.getElementsByClassName('bulk-upload-actions')[0];
             const selectSort = bulkUploadActions.getElementsByClassName('select-sort')[0];
-            const csrf = bulkUpload.data('csrf')
+            // The token may be renewed when the session is replaced.
+            let csrf = bulkUpload.data('csrf')
                 ? bulkUpload.data('csrf')
                 : $('body.items form.resource-form input[type=hidden][name=csrf]').val();
+            let csrfRenewed = null;
+            let csrfRenewing = false;
 
             const flow = new Flow({
                 target: uploadUrl,
@@ -207,31 +210,63 @@
                 }
             })
             flow.on('fileError', (file, responseJson, chunk) => {
-                addError(wrapper, file, responseJson);
                 // A refused request (expired session or csrf token) fails for
                 // all the next files too, and a burst of refused requests may
-                // be taken for an attack by the firewall of the server, so the
-                // upload is stopped at the first one.
+                // be taken for an attack by the firewall of the server. So the
+                // upload is paused, the token is renewed once, for example
+                // after a login in another tab, and the upload is resumed, else
+                // it is stopped.
                 if (!chunk || !chunk.xhr || chunk.xhr.status !== 403) {
+                    addError(wrapper, file, responseJson);
                     return;
                 }
                 flow.pause();
+                if (csrfRenewing) {
+                    return;
+                }
+                if (csrfRenewed === csrf) {
+                    stopUpload(file, responseJson);
+                    return;
+                }
+                csrfRenewing = true;
+                fetch(uploadUrl + '/csrf', {
+                    credentials: 'same-origin',
+                    headers: {'X-Requested-With': 'XMLHttpRequest'},
+                })
+                    .then((response) => response.ok ? response.json() : null)
+                    .catch(() => null)
+                    .then((json) => {
+                        csrfRenewing = false;
+                        if (!json || !json.csrf) {
+                            stopUpload(file, responseJson);
+                            return;
+                        }
+                        csrf = json.csrf;
+                        csrfRenewed = csrf;
+                        flow.files.filter((f) => f.error).forEach((f) => f.retry());
+                        flow.resume();
+                    });
+            });
+
+            const stopUpload = (file, responseJson) => {
+                addError(wrapper, file, responseJson);
                 // Resuming would be refused too, so the page should be
                 // reloaded.
                 buttonPause.disabled = true;
-                if (!wrapper.dataset.uploadStopped) {
-                    wrapper.dataset.uploadStopped = '1';
-                    const div = document.createElement('div');
-                    div.classList.add('messages', 'error');
-                    const p = document.createElement('p');
-                    p.classList.add('error');
-                    p.textContent = wrapper.getElementsByClassName('media-bulk-upload')[0].getAttribute('data-translate-stopped')
-                        || 'The upload is stopped. Reload the page.';
-                    div.appendChild(p);
-                    mediaPreview.insertBefore(div, mediaPreview.firstChild);
-                    updateProgressMessage(wrapper);
+                if (wrapper.dataset.uploadStopped) {
+                    return;
                 }
-            });
+                wrapper.dataset.uploadStopped = '1';
+                const div = document.createElement('div');
+                div.classList.add('messages', 'error');
+                const p = document.createElement('p');
+                p.classList.add('error');
+                p.textContent = wrapper.getElementsByClassName('media-bulk-upload')[0].getAttribute('data-translate-stopped')
+                    || 'The upload is stopped. Reload the page.';
+                div.appendChild(p);
+                mediaPreview.insertBefore(div, mediaPreview.firstChild);
+                updateProgressMessage(wrapper);
+            };
 
             buttonPause.onclick = () => {
                 if (flow.isUploading()) {

@@ -125,7 +125,7 @@ class BulkUpload implements IngesterInterface
                 ? $translate('Not a valid file type or extension. Update your selection.') // @translate
                 : $translate('Not a valid file type, extension or size. Update your selection.'), // @translate
             'data-translate-unknown-error' => $translate('An issue occurred.'), // @translate
-            'data-translate-stopped' => $translate('The upload is stopped because the session expired or the security token is no longer valid, for example after a login in another tab. Reload the page and upload the remaining files again.'), // @translate
+            'data-translate-stopped' => $translate('The upload is stopped because the session expired. Log in again, reload the page and upload the remaining files again.'), // @translate
         ];
 
         $dataAttributes = $this->arrayToAttributes($view, $data);

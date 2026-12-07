@@ -191,7 +191,7 @@ return [
                                 'options' => [
                                     'route' => '/upload[/:action]',
                                     'constraints' => [
-                                        'action' => 'index|upload',
+                                        'action' => 'index|upload|csrf',
                                     ],
                                     'defaults' => [
                                         '__NAMESPACE__' => 'EasyAdmin\Controller',
