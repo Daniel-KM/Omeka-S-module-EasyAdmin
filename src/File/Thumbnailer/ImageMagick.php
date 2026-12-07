@@ -3,27 +3,17 @@
 namespace EasyAdmin\File\Thumbnailer;
 
 use Omeka\File\Exception;
-use Omeka\File\TempFileFactory;
 use Omeka\File\Thumbnailer\ImageMagick as OmekaImageMagick;
-use Omeka\Stdlib\Cli;
 
 /**
  * ImageMagick thumbnailer with a quality by type and kept metadata.
  *
  * The option "quality" of a thumbnail type ("thumbnails/types/xxx/options")
- * sets the jpeg quality. When the metadata are kept, the image is resized
+ * sets the jpeg quality. With the option "keep_metadata", the image is resized
  * instead of being thumbnailed, that strips all profiles (exif, iptc, xmp).
  */
 class ImageMagick extends OmekaImageMagick
 {
-    protected bool $keepMetadata;
-
-    public function __construct(Cli $cli, TempFileFactory $tempFileFactory, bool $keepMetadata = true)
-    {
-        parent::__construct($cli, $tempFileFactory);
-        $this->keepMetadata = $keepMetadata;
-    }
-
     public function create($strategy, $constraint, array $options = [])
     {
         $mediaType = $this->sourceFile->getMediaType();
@@ -32,7 +22,7 @@ class ImageMagick extends OmekaImageMagick
             $origPath = 'mp4:' . $origPath;
         }
 
-        $resize = $this->keepMetadata ? '-resize ' : '-thumbnail ';
+        $resize = empty($options['keep_metadata']) ? '-thumbnail ' : '-resize ';
 
         switch ($strategy) {
             case 'square':

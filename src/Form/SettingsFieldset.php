@@ -206,7 +206,7 @@ class SettingsFieldset extends Fieldset
                 'options' => [
                     'element_group' => 'easy_admin',
                     'label' => 'Keep the metadata of the original file in the thumbnails', // @translate
-                    'info' => 'Keep the exif, iptc and xmp metadata of the original file in the thumbnails created with ImageMagick. The jpeg quality of a thumbnail type can be set in the config with the option "quality" (thumbnails/types/xxx/options/quality).', // @translate
+                    'info' => 'Keep the exif, iptc and xmp metadata of the original file in the thumbnails (thumbnailers ImageMagick, Imagick, GD and Vips). The jpeg quality of a thumbnail type can be set in the config with the option "quality" (thumbnails/types/xxx/options/quality).', // @translate
                 ],
                 'attributes' => [
                     'id' => 'easyadmin_thumbnail_keep_metadata',
