@@ -540,6 +540,10 @@ return [
             ],
             'EasyAdmin\Job\FakeImages' => [
             ],
+            'EasyAdmin\Job\FileDerivative' => [
+                'group' => 'heavy',
+                'resume' => 20,
+            ],
             'EasyAdmin\Job\FileDerivativeBulkUpload' => [
                 'group' => 'heavy',
             ],

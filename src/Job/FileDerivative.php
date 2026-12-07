@@ -154,8 +154,16 @@ class FileDerivative extends AbstractCheck
         $notWriteable = $translator->translate('Not writeable'); // @translate
         $failed = $translator->translate('Failed'); // @translate
 
+        // A job killed by the server is resumed by the module Job Queue.
+        $jobQueue = $services->has('JobQueue\JobQueue') ? $services->get('JobQueue\JobQueue') : null;
         $offset = 0;
-        $lastId = 0;
+        $lastId = (int) ($this->getArg('jobqueue_resume')['last_id'] ?? 0);
+        if ($lastId) {
+            $this->logger->notice(
+                'Resuming after the media #{media_id}.', // @translate
+                ['media_id' => $lastId]
+            );
+        }
         $totalProcessed = 0;
         $totalSucceed = 0;
         $totalExisting = 0;
@@ -341,6 +349,9 @@ class FileDerivative extends AbstractCheck
             unset($medias);
             $this->entityManager->flush();
             $this->entityManager->clear();
+            if ($jobQueue) {
+                $jobQueue->checkpoint($this->job->getId(), ['last_id' => $lastId]);
+            }
 
             $offset += self::SQL_LIMIT;
         }
