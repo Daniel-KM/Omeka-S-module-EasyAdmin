@@ -71,6 +71,12 @@ trait PreviousNextResourceTrait
      */
     protected $site;
 
+    /**
+     * Duration of the lists of ids in cache, in seconds: a new resource is
+     * linked after this delay.
+     */
+    protected $idsCacheTtl = 600;
+
     public function __construct(
         Acl $acl,
         ApiAdapterManager $apiAdapterManager,
@@ -182,7 +188,7 @@ trait PreviousNextResourceTrait
         // remains quick and light even for hundred of thousands of resources,
         // and the position of the resource is found whatever the sort.
         $qb->select('omeka_root.id');
-        $ids = $qb->getQuery()->getSingleColumnResult();
+        $ids = $this->cacheIds([$resourceName, $query], fn () => $qb->getQuery()->getSingleColumnResult());
 
         $index = array_search($resourceId, $ids);
         if ($index === false) {
@@ -199,6 +205,34 @@ trait PreviousNextResourceTrait
             $previousResourceId,
             $nextResourceId,
         ];
+    }
+
+    /**
+     * Cache the list of ids of a query, the same for all the resources.
+     *
+     * The list is computed for each previous and next link of each page, so
+     * it is kept a while in the shared memory (apcu) when it is available.
+     */
+    protected function cacheIds(array $args, callable $compute): array
+    {
+        if (!function_exists('apcu_enabled') || !apcu_enabled()) {
+            return $compute();
+        }
+
+        $identity = $this->authenticationService->getIdentity();
+        $key = 'easyadmin_prevnext_' . md5(json_encode([
+            $args,
+            $this->site ? $this->site->id() : null,
+            $identity ? $identity->getId() : null,
+        ]));
+
+        $ids = apcu_fetch($key, $success);
+        if ($success && is_array($ids)) {
+            return $ids;
+        }
+        $ids = $compute();
+        apcu_store($key, $ids, $this->idsCacheTtl);
+        return $ids;
     }
 
     /**
