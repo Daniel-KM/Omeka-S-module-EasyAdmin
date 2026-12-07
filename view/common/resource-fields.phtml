@@ -33,11 +33,11 @@ if (isset($resource)) {
 $valuesJson = null;
 if (!empty($postedValues)) {
     $valuesJson = $postedValues;
-} elseif (isset($resource)
-    // Else the edit page of the core already outputs the values in a script.
-    && method_exists(\Omeka\Controller\Admin\ItemController::class, 'postedValuesToJson')
-) {
-    $valuesJson = $resource->values();
+} elseif (isset($resource)) {
+    // Skip the values when the edit page of the core outputs them in a script.
+    static $coreOutputsValues;
+    $coreOutputsValues ??= strpos((string) @file_get_contents(OMEKA_PATH . '/application/view/omeka/admin/item/edit.phtml'), 'var valuesJson') !== false;
+    $valuesJson = $coreOutputsValues ? null : $resource->values();
 }
 ?>
 
