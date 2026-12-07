@@ -4,12 +4,13 @@ namespace EasyAdmin\Stdlib;
 
 use DOMDocument;
 use DOMXPath;
+use Omeka\Api\Representation\AbstractResourceEntityRepresentation;
 use Omeka\Api\Representation\MediaRepresentation;
 use Omeka\Api\Representation\ValueRepresentation;
 
 /**
- * Write the values of selected properties into the iptc and xmp metadata of the
- * jpeg thumbnails of a media.
+ * Write the public values of selected properties into the iptc and xmp metadata
+ * of the jpeg thumbnails of a media.
  *
  * The existing metadata are kept: iptc datasets are merged and the xmp packet
  * is updated. Each property is written in xmp with its own namespace, and the
@@ -52,6 +53,11 @@ class ThumbnailMetadata
      */
     protected array $terms;
 
+    /**
+     * @var string[] Terms excluded when all properties are written.
+     */
+    protected array $excludedTerms;
+
     protected string $basePath;
 
     /**
@@ -59,9 +65,10 @@ class ThumbnailMetadata
      */
     protected array $types;
 
-    public function __construct(array $terms, string $basePath, array $types)
+    public function __construct(array $terms, array $excludedTerms, string $basePath, array $types)
     {
         $this->terms = array_values(array_filter($terms));
+        $this->excludedTerms = array_values(array_filter($excludedTerms));
         $this->basePath = rtrim($basePath, '/');
         $this->types = $types;
     }
@@ -104,8 +111,15 @@ class ThumbnailMetadata
     protected function values(MediaRepresentation $media): array
     {
         $result = [];
-        foreach ($this->terms as $term) {
-            $values = $media->value($term, ['all' => true]) ?: $media->item()->value($term, ['all' => true]);
+        $terms = $this->terms;
+        if (in_array('all', $terms, true)) {
+            $terms = array_diff(array_merge(
+                array_keys($media->values()),
+                array_keys($media->item()->values())
+            ), $this->excludedTerms);
+        }
+        foreach (array_unique($terms) as $term) {
+            $values = $this->publicValues($media, $term) ?: $this->publicValues($media->item(), $term);
             $strings = [];
             $vocabulary = null;
             /** @var ValueRepresentation $value */
@@ -129,6 +143,23 @@ class ThumbnailMetadata
             }
         }
         return $result;
+    }
+
+    /**
+     * Public values of a property, without the private linked resources.
+     *
+     * The job runs with the rights of its owner, so the private values are
+     * available.
+     *
+     * @return ValueRepresentation[]
+     */
+    protected function publicValues(AbstractResourceEntityRepresentation $resource, string $term): array
+    {
+        return array_values(array_filter(
+            $resource->value($term, ['all' => true]),
+            fn (ValueRepresentation $value) => $value->isPublic()
+                && (!$value->valueResource() || $value->valueResource()->isPublic())
+        ));
     }
 
     protected function writeFile(string $path, array $values): bool

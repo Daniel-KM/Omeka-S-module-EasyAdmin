@@ -366,6 +366,7 @@ return [
             'easyadmin_local_paths' => [],
             'easyadmin_thumbnail_metadata_types' => [],
             'easyadmin_thumbnail_metadata_properties' => [],
+            'easyadmin_thumbnail_metadata_properties_exclude' => [],
             'easyadmin_user_directories' => false,
             'easyadmin_disable_csrf' => false,
             'easyadmin_allow_empty_files' => false,

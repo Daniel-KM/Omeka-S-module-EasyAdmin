@@ -225,12 +225,32 @@ class SettingsFieldset extends Fieldset
                 'options' => [
                     'element_group' => 'easy_admin',
                     'label' => 'Properties to write in the metadata of the thumbnails', // @translate
-                    'info' => 'The values of the media, else of the item, are written in the iptc and xmp metadata of the jpeg thumbnails selected above. The main dublin core terms (title, creator, subject, description, identifier, rights) are mapped to the standard fields.', // @translate
+                    'info' => 'The public values of the media, else of the item, are written in the iptc and xmp metadata of the jpeg thumbnails selected above. The main dublin core terms (title, creator, subject, description, identifier, rights) are mapped to the standard fields.', // @translate
                     'term_as_value' => true,
+                    'prepend_value_options' => [
+                        'all' => 'All public properties', // @translate
+                    ],
                     'empty_option' => '',
                 ],
                 'attributes' => [
                     'id' => 'easyadmin_thumbnail_metadata_properties',
+                    'class' => 'chosen-select',
+                    'multiple' => true,
+                    'data-placeholder' => 'Select properties…', // @translate
+                ],
+            ])
+            ->add([
+                'name' => 'easyadmin_thumbnail_metadata_properties_exclude',
+                'type' => CommonElement\OptionalPropertySelect::class,
+                'options' => [
+                    'element_group' => 'easy_admin',
+                    'label' => 'Properties to exclude from the metadata of the thumbnails', // @translate
+                    'info' => 'Used when all public properties are written.', // @translate
+                    'term_as_value' => true,
+                    'empty_option' => '',
+                ],
+                'attributes' => [
+                    'id' => 'easyadmin_thumbnail_metadata_properties_exclude',
                     'class' => 'chosen-select',
                     'multiple' => true,
                     'data-placeholder' => 'Select properties…', // @translate
