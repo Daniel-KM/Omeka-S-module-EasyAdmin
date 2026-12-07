@@ -673,3 +673,10 @@ if (version_compare($oldVersion, '3.4.52', '<')) {
         $messenger->addNotice($message);
     }
 }
+
+if (version_compare($oldVersion, '3.4.54', '<')) {
+    $message = new PsrMessage(
+        'The jpeg quality of each thumbnail type can be set in the config, the metadata of the original file can be kept in the selected thumbnail types and the values of some properties (rights, identifier…) can be written in them (main settings).' // @translate
+    );
+    $messenger->addSuccess($message);
+}
