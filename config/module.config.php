@@ -235,7 +235,7 @@ return [
                         'class' => 'o-icon- fa-wrench',
                     ],
                     [
-                        'label' => 'Regular tasks', // @translate
+                        'label' => 'Scheduled tasks', // @translate
                         'route' => 'admin/easy-admin/cron',
                         'resource' => 'EasyAdmin\Controller\Admin\Cron',
                         'class' => 'o-icon- fa-recycle',
@@ -285,7 +285,7 @@ return [
                 ],
             ],
             [
-                'label' => 'Regular tasks', // @translate
+                'label' => 'Scheduled tasks', // @translate
                 'route' => 'admin/easy-admin/cron',
                 'resource' => 'EasyAdmin\Controller\Admin\Cron',
             ],
