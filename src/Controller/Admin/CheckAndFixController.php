@@ -95,6 +95,32 @@ class CheckAndFixController extends AbstractActionController
             : $this->url()->fromRoute('admin'));
     }
 
+    /**
+     * Download a result file of a check, stored in the protected "files/check".
+     */
+    public function downloadAction()
+    {
+        $filename = basename((string) $this->params()->fromQuery('file'));
+        if (!preg_match('~^[\w.-]+\.(tsv|csv|ods)$~', $filename)) {
+            throw new \Omeka\Mvc\Exception\NotFoundException();
+        }
+
+        $config = $this->getEvent()->getApplication()->getServiceManager()->get('Config');
+        $baseDir = ($config['file_store']['local']['base_path'] ?: (OMEKA_PATH . '/files')) . '/check';
+        $contentTypes = [
+            'tsv' => 'text/tab-separated-values',
+            'csv' => 'text/csv',
+            'ods' => 'application/vnd.oasis.opendocument.spreadsheet',
+        ];
+        $response = $this->sendFilePrivate($baseDir . '/' . $filename, $baseDir, [
+            'content_type' => $contentTypes[pathinfo($filename, PATHINFO_EXTENSION)],
+        ]);
+        if (!$response) {
+            throw new \Omeka\Mvc\Exception\NotFoundException();
+        }
+        return $response;
+    }
+
     public function indexAction()
     {
         /** @var \EasyAdmin\Form\CheckAndFixForm $form */

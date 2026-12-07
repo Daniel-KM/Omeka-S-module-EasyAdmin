@@ -274,10 +274,16 @@ abstract class AbstractCheck extends AbstractJob
      */
     protected function messageResultFile()
     {
-        $baseUrl = $this->config['file_store']['local']['base_uri'] ?: $this->getServiceLocator()->get('Router')->getBaseUrl() . '/files';
+        // The directory "files/check" is protected, so the file is downloaded
+        // via the controller.
+        $url = $this->getServiceLocator()->get('ViewHelperManager')->get('url')(
+            'admin/easy-admin/default',
+            ['controller' => 'check-and-fix', 'action' => 'download'],
+            ['query' => ['file' => basename($this->filepath)]]
+        );
         $this->logger->notice(
             'Results are available in this spreadsheet: {url}.', // @translate
-            ['url' => $baseUrl . '/check/' . mb_substr($this->filepath, mb_strlen($this->basePath . '/check/'))]
+            ['url' => $url]
         );
         return $this;
     }
