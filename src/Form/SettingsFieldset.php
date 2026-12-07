@@ -261,6 +261,44 @@ class SettingsFieldset extends Fieldset
                 ],
             ])
             ->add([
+                'name' => 'easyadmin_thumbnail_watermark_asset',
+                'type' => OmekaElement\Asset::class,
+                'options' => [
+                    'element_group' => 'easy_admin_watermark',
+                    'label' => 'Watermark of the thumbnails (transparent png)', // @translate
+                    'info' => 'The watermark is overlaid in the center of all the thumbnails when they are created, so they should be recreated after a change. The original files are not modified.', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'easyadmin_thumbnail_watermark_asset',
+                ],
+            ])
+            ->add([
+                'name' => 'easyadmin_thumbnail_watermark_opacity',
+                'type' => Element\Number::class,
+                'options' => [
+                    'element_group' => 'easy_admin_watermark',
+                    'label' => 'Opacity of the watermark (%)', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'easyadmin_thumbnail_watermark_opacity',
+                    'min' => 1,
+                    'max' => 100,
+                ],
+            ])
+            ->add([
+                'name' => 'easyadmin_thumbnail_watermark_size',
+                'type' => Element\Number::class,
+                'options' => [
+                    'element_group' => 'easy_admin_watermark',
+                    'label' => 'Size of the watermark (% of the thumbnail)', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'easyadmin_thumbnail_watermark_size',
+                    'min' => 1,
+                    'max' => 100,
+                ],
+            ])
+            ->add([
                 'name' => 'easyadmin_local_path',
                 'type' => Element\Text::class,
                 'options' => [

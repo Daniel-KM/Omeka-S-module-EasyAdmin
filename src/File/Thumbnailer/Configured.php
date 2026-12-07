@@ -2,11 +2,13 @@
 
 namespace EasyAdmin\File\Thumbnailer;
 
+use EasyAdmin\Stdlib\ThumbnailWatermark;
 use Omeka\File\TempFile;
 use Omeka\File\Thumbnailer\ThumbnailerInterface;
 
 /**
- * Pass the option "keep_metadata" of the selected types to the thumbnailer.
+ * Pass the option "keep_metadata" of the selected types to the thumbnailer and
+ * overlay the watermark on the selected types.
  *
  * The thumbnailer manages it with the option "quality" of the thumbnail type.
  */
@@ -19,10 +21,23 @@ class Configured implements ThumbnailerInterface
      */
     protected array $metadataTypes;
 
-    public function __construct(ThumbnailerInterface $thumbnailer, array $metadataTypes)
-    {
+    protected ?ThumbnailWatermark $watermark;
+
+    /**
+     * @var array Config of the thumbnail types with the watermark.
+     */
+    protected array $watermarkTypes;
+
+    public function __construct(
+        ThumbnailerInterface $thumbnailer,
+        array $metadataTypes,
+        ?ThumbnailWatermark $watermark = null,
+        array $watermarkTypes = []
+    ) {
         $this->thumbnailer = $thumbnailer;
         $this->metadataTypes = $metadataTypes;
+        $this->watermark = $watermark;
+        $this->watermarkTypes = $watermarkTypes;
     }
 
     public function setSource(TempFile $source)
@@ -37,17 +52,22 @@ class Configured implements ThumbnailerInterface
 
     public function create($strategy, $constraint, array $options = [])
     {
-        return $this->thumbnailer->create($strategy, $constraint, $options + ['keep_metadata' => $this->isMetadataType($strategy, $constraint, $options)]);
+        $keepMetadata = $this->isType($this->metadataTypes, $strategy, $constraint, $options);
+        $path = $this->thumbnailer->create($strategy, $constraint, $options + ['keep_metadata' => $keepMetadata]);
+        if ($this->watermark && $this->isType($this->watermarkTypes, $strategy, $constraint, $options)) {
+            $this->watermark->apply($path);
+        }
+        return $path;
     }
 
     /**
-     * Check if the type matching the arguments keeps the metadata.
+     * Check if the type matching the arguments is one of the listed types.
      *
      * The core passes the config of the type, not its name.
      */
-    protected function isMetadataType($strategy, $constraint, array $options): bool
+    protected function isType(array $types, $strategy, $constraint, array $options): bool
     {
-        foreach ($this->metadataTypes as $type) {
+        foreach ($types as $type) {
             if (($type['strategy'] ?? 'default') === $strategy
                 && (int) $type['constraint'] === (int) $constraint
                 && ($type['options'] ?? []) == $options

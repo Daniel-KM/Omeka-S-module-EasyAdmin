@@ -34,10 +34,41 @@ class ConfiguredThumbnailerFactory implements FactoryInterface
             default:
                 $thumbnailer = $services->build($default);
         }
-        $metadataTypes = $services->get('Omeka\Settings')->get('easyadmin_thumbnail_metadata_types') ?: [];
+        $settings = $services->get('Omeka\Settings');
+        $types = $config['thumbnails']['types'] ?? [];
+        $metadataTypes = (array) ($settings->get('easyadmin_thumbnail_metadata_types') ?: []);
+        // The watermark is applied to all the thumbnails.
         return new \EasyAdmin\File\Thumbnailer\Configured(
             $thumbnailer,
-            array_intersect_key($config['thumbnails']['types'] ?? [], array_flip((array) $metadataTypes))
+            array_intersect_key($types, array_flip($metadataTypes)),
+            $this->watermark($services),
+            $types
+        );
+    }
+
+    protected function watermark(ContainerInterface $services): ?\EasyAdmin\Stdlib\ThumbnailWatermark
+    {
+        $settings = $services->get('Omeka\Settings');
+        $assetId = (int) $settings->get('easyadmin_thumbnail_watermark_asset');
+        /** @var \Omeka\Entity\Asset $asset */
+        $asset = $assetId ? $services->get('Omeka\EntityManager')->find(\Omeka\Entity\Asset::class, $assetId) : null;
+        if (!$asset) {
+            return null;
+        }
+        $config = $services->get('Config');
+        $basePath = $config['file_store']['local']['base_path'] ?: (OMEKA_PATH . '/files');
+        $cli = $services->get('Omeka\Cli');
+        $convertPath = '';
+        if (!extension_loaded('imagick')) {
+            $imagemagickDir = $config['thumbnails']['thumbnailer_options']['imagemagick_dir'] ?? null;
+            $convertPath = $imagemagickDir ? $cli->validateCommand($imagemagickDir, 'convert') : $cli->getCommandPath('convert');
+        }
+        return new \EasyAdmin\Stdlib\ThumbnailWatermark(
+            $basePath . '/asset/' . $asset->getFilename(),
+            (int) ($settings->get('easyadmin_thumbnail_watermark_opacity') ?: 25),
+            (int) ($settings->get('easyadmin_thumbnail_watermark_size') ?: 80),
+            $cli,
+            (string) $convertPath
         );
     }
 }
