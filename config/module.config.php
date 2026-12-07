@@ -15,6 +15,7 @@ return [
     'service_manager' => [
         'invokables' => [
             Mvc\MvcListeners::class => Mvc\MvcListeners::class,
+            'EasyAdmin\ThumbnailOverrides' => Stdlib\ThumbnailOverrides::class,
         ],
         'factories' => [
             'Omeka\HttpClient' => Service\HttpClientFactory::class,

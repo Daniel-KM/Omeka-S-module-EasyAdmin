@@ -51,6 +51,18 @@ class FileDerivative extends AbstractCheck
 
         $types = array_keys($this->config['thumbnails']['types']);
 
+        // Watermark specific to this task.
+        $watermark = $this->getArg('watermark');
+        if ($watermark === 'none') {
+            $services->get('EasyAdmin\ThumbnailOverrides')->setWatermark(false);
+        } elseif ($watermark === 'custom') {
+            $services->get('EasyAdmin\ThumbnailOverrides')->setWatermark([
+                'asset' => (int) $this->getArg('watermark_asset') ?: null,
+                'opacity' => (int) $this->getArg('watermark_opacity') ?: null,
+                'size' => (int) $this->getArg('watermark_size') ?: null,
+            ]);
+        }
+
         $ingestersRebuild = $this->getArg('ingesters_rebuild');
         if (!is_array($ingestersRebuild) || !$ingestersRebuild) {
             $ingestersRebuild = ['has_original', 'iiif', 'iiif_presentation', 'oembed', 'url', 'youtube'];

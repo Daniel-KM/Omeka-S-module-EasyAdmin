@@ -266,7 +266,7 @@ class SettingsFieldset extends Fieldset
                 'options' => [
                     'element_group' => 'easy_admin_watermark',
                     'label' => 'Watermark of the thumbnails (transparent png)', // @translate
-                    'info' => 'The watermark is overlaid in the center of all the thumbnails when they are created, so they should be recreated after a change. The original files are not modified.', // @translate
+                    'info' => 'The watermark is overlaid in the center of all the thumbnails when they are created, so they should be recreated after a change, with the task "Thumbnails (derivatives)" of the checks and fixes, where another watermark and other options can be specified. The original files are not modified.', // @translate
                 ],
                 'attributes' => [
                     'id' => 'easyadmin_thumbnail_watermark_asset',

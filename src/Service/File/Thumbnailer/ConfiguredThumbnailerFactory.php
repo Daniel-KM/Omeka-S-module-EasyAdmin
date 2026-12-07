@@ -49,7 +49,13 @@ class ConfiguredThumbnailerFactory implements FactoryInterface
     protected function watermark(ContainerInterface $services): ?\EasyAdmin\Stdlib\ThumbnailWatermark
     {
         $settings = $services->get('Omeka\Settings');
-        $assetId = (int) $settings->get('easyadmin_thumbnail_watermark_asset');
+        // The task to rebuild the thumbnails may override the main settings.
+        $override = $services->get('EasyAdmin\ThumbnailOverrides')->getWatermark();
+        if ($override === false) {
+            return null;
+        }
+        $override = $override ?: [];
+        $assetId = (int) ($override['asset'] ?? $settings->get('easyadmin_thumbnail_watermark_asset'));
         /** @var \Omeka\Entity\Asset $asset */
         $asset = $assetId ? $services->get('Omeka\EntityManager')->find(\Omeka\Entity\Asset::class, $assetId) : null;
         if (!$asset) {
@@ -65,8 +71,8 @@ class ConfiguredThumbnailerFactory implements FactoryInterface
         }
         return new \EasyAdmin\Stdlib\ThumbnailWatermark(
             $basePath . '/asset/' . $asset->getFilename(),
-            (int) ($settings->get('easyadmin_thumbnail_watermark_opacity') ?: 25),
-            (int) ($settings->get('easyadmin_thumbnail_watermark_size') ?: 80),
+            (int) (($override['opacity'] ?? null) ?: $settings->get('easyadmin_thumbnail_watermark_opacity') ?: 25),
+            (int) (($override['size'] ?? null) ?: $settings->get('easyadmin_thumbnail_watermark_size') ?: 80),
             $cli,
             (string) $convertPath
         );

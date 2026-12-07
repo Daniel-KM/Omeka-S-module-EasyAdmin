@@ -446,6 +446,22 @@ class CheckAndFixForm extends Form
             ->add([
                 'name' => 'ingesters_rebuild',
                 'required' => false,
+            ])
+            ->add([
+                'name' => 'watermark',
+                'required' => false,
+            ])
+            ->add([
+                'name' => 'watermark_asset',
+                'required' => false,
+            ])
+            ->add([
+                'name' => 'watermark_opacity',
+                'required' => false,
+            ])
+            ->add([
+                'name' => 'watermark_size',
+                'required' => false,
             ]);
 
         $inputFilter->get('files_database')
@@ -909,6 +925,56 @@ class CheckAndFixForm extends Form
                 'attributes' => [
                     'id' => 'files_derivative-ingesters_rebuild',
                     'value' => ['has_original', 'iiif', 'iiif_presentation', 'oembed', 'url', 'youtube'],
+                ],
+            ])
+            ->add([
+                'name' => 'watermark',
+                'type' => Element\Radio::class,
+                'options' => [
+                    'label' => 'Watermark', // @translate
+                    'value_options' => [
+                        '' => 'As set in the main settings', // @translate
+                        'none' => 'No watermark', // @translate
+                        'custom' => 'Watermark and options below (empty options use the main settings)', // @translate
+                    ],
+                ],
+                'attributes' => [
+                    'id' => 'files_derivative-watermark',
+                    'value' => '',
+                ],
+            ])
+            ->add([
+                'name' => 'watermark_asset',
+                'type' => OmekaElement\Asset::class,
+                'options' => [
+                    'label' => 'Watermark of the thumbnails (transparent png)', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'files_derivative-watermark_asset',
+                ],
+            ])
+            ->add([
+                'name' => 'watermark_opacity',
+                'type' => Element\Number::class,
+                'options' => [
+                    'label' => 'Opacity of the watermark (%)', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'files_derivative-watermark_opacity',
+                    'min' => 1,
+                    'max' => 100,
+                ],
+            ])
+            ->add([
+                'name' => 'watermark_size',
+                'type' => Element\Number::class,
+                'options' => [
+                    'label' => 'Size of the watermark (% of the thumbnail)', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'files_derivative-watermark_size',
+                    'min' => 1,
+                    'max' => 100,
                 ],
             ])
         ;
