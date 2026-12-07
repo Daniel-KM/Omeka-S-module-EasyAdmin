@@ -96,6 +96,28 @@ abstract class AbstractCheck extends AbstractJob
     protected $handle;
 
     /**
+     * Writer of the module Spreadsheet, used when it is available.
+     *
+     * @var \Spreadsheet\Stdlib\Writer|null
+     */
+    protected $outputWriter;
+
+    /**
+     * Types of the columns for the module Spreadsheet, by column key.
+     *
+     * @var array
+     */
+    protected $columnTypes = [
+        'item' => 'item',
+        'media' => 'media',
+        'resource' => 'resource',
+        'value_annotation' => 'resource',
+        'media_count' => 'number',
+        'size' => 'number',
+        'real_size' => 'number',
+    ];
+
+    /**
      * Default options for output (tsv).
      *
      * @var array
@@ -167,6 +189,23 @@ abstract class AbstractCheck extends AbstractJob
             return $this;
         }
 
+        $services = $this->getServiceLocator();
+        if ($services->has('Spreadsheet\Registry')) {
+            $columns = [];
+            foreach ($this->columns as $key => $label) {
+                $columns[] = [
+                    'key' => $key,
+                    'label' => $label,
+                    'type' => $this->columnTypes[$key] ?? 'text',
+                    'header' => $this->translator->translate($label),
+                ];
+            }
+            $process = (string) $this->getArg('process', '');
+            $this->outputWriter = $services->get('Spreadsheet\Registry')
+                ->createWriter('EasyAdmin', $process ?: 'check', $columns, $this->job, 'report', $process ?: null);
+            return $this;
+        }
+
         $this->prepareFilename();
 
         $this->handle = fopen($this->filepath, 'w+');
@@ -204,7 +243,7 @@ abstract class AbstractCheck extends AbstractJob
         static $columnKeys;
         static $total = 0;
 
-        if (!$this->handle) {
+        if (!$this->handle && !$this->outputWriter) {
             return $this;
         }
 
@@ -230,7 +269,11 @@ abstract class AbstractCheck extends AbstractJob
             }
         }
 
-        fputcsv($this->handle, $row, $this->options['delimiter'], $this->options['enclosure'], $this->options['escape']);
+        if ($this->outputWriter) {
+            $this->outputWriter->writeRow($row);
+        } else {
+            fputcsv($this->handle, $row, $this->options['delimiter'], $this->options['enclosure'], $this->options['escape']);
+        }
         return $this;
     }
 
@@ -242,6 +285,20 @@ abstract class AbstractCheck extends AbstractJob
     protected function finalizeOutput()
     {
         if (empty($this->columns)) {
+            return $this;
+        }
+
+        if ($this->outputWriter) {
+            $meta = $this->outputWriter->close();
+            $url = $this->getServiceLocator()->get('ViewHelperManager')->get('url')(
+                'admin/spreadsheet/output',
+                ['module' => 'EasyAdmin', 'file' => $meta['file']]
+            );
+            $this->logger->notice(
+                'Results are available in this table ({count} rows): {url}.', // @translate
+                ['count' => $meta['rows'], 'url' => $url]
+            );
+            $this->outputWriter = null;
             return $this;
         }
 
