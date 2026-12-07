@@ -206,8 +206,31 @@
                     addError(wrapper, file, responseJson, true);
                 }
             })
-            flow.on('fileError', (file, responseJson) => {
+            flow.on('fileError', (file, responseJson, chunk) => {
                 addError(wrapper, file, responseJson);
+                // A refused request (expired session or csrf token) fails for
+                // all the next files too, and a burst of refused requests may
+                // be taken for an attack by the firewall of the server, so the
+                // upload is stopped at the first one.
+                if (!chunk || !chunk.xhr || chunk.xhr.status !== 403) {
+                    return;
+                }
+                flow.pause();
+                // Resuming would be refused too, so the page should be
+                // reloaded.
+                buttonPause.disabled = true;
+                if (!wrapper.dataset.uploadStopped) {
+                    wrapper.dataset.uploadStopped = '1';
+                    const div = document.createElement('div');
+                    div.classList.add('messages', 'error');
+                    const p = document.createElement('p');
+                    p.classList.add('error');
+                    p.textContent = wrapper.getElementsByClassName('media-bulk-upload')[0].getAttribute('data-translate-stopped')
+                        || 'The upload is stopped. Reload the page.';
+                    div.appendChild(p);
+                    mediaPreview.insertBefore(div, mediaPreview.firstChild);
+                    updateProgressMessage(wrapper);
+                }
             });
 
             buttonPause.onclick = () => {
