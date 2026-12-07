@@ -442,7 +442,8 @@ echo $this->form()->openTag($manageForm);
                         <?= $buttonAction('uninstall', 'o-icon-uninstall', 'Uninstall') // @translate ?>
                         <?php endif ?>
                         <?php if ($hasCompatibleUpdate): ?>
-                        <?= $sidebarAction('update-confirm', 'o-icon-upgrade', 'Download the new version') // @translate ?>
+                        <?php // Not the arrow of the upgrade of the database nor of the uninstall. ?>
+                        <?= $sidebarAction('update-confirm', 'o-icon- fa-cloud-download-alt', 'Download the new version') // @translate ?>
                         <?php endif ?>
                         <?php if ($isRemovable): ?>
                         <?= $sidebarAction('remove-confirm', 'o-icon-delete', 'Remove') // @translate ?>
