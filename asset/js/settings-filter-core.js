@@ -36,10 +36,6 @@
     var lib = (window.EasyAdmin && window.EasyAdmin.settingsFields) || {};
     var i18n = (window.EasyAdmin && window.EasyAdmin.settingsFilter) || {};
 
-    var valuesCtl = lib.makeToggle(
-        'setting-filter-values',
-        i18n.includeValues || 'Include values'
-    );
     var defaultCtl = lib.makeToggle('setting-filter-default', i18n['default'] || 'Default');
     var modifiedCtl = lib.makeToggle('setting-filter-modified', i18n.modified || 'Modified');
     var unknownCtl = lib.makeToggle('setting-filter-unknown', i18n.unknown || 'Unknown');
@@ -64,7 +60,6 @@
         i18n.groupType || 'Type',
         [textCtl, nonTextCtl]
     ));
-    toggles.appendChild(valuesCtl.label);
 
     var controls = document.createElement('div');
     controls.className = 'setting-filter-controls';
@@ -87,7 +82,6 @@
         };
         var wantText = textCtl.box.checked;
         var wantNonText = nonTextCtl.box.checked;
-        var includeValues = valuesCtl.box.checked;
         var valueChecked = (wantStatus.modified ? 1 : 0)
             + (wantStatus['default'] ? 1 : 0)
             + (wantStatus.unknown ? 1 : 0);
@@ -101,9 +95,8 @@
             var typePass = lib.isTextField(field) ? wantText : wantNonText;
             var valuePass = !!wantStatus[lib.fieldStatus(field)];
             // The search of the core does not look inside the current values,
-            // so the fields excluded by it are filtered again here when the
-            // option is set.
-            var valueMatch = !words.length || !includeValues
+            // so the fields excluded by it are filtered again here.
+            var valueMatch = !words.length
                 ? false
                 : words.every(function (word) {
                     return lib.fieldValueText(field).indexOf(word) !== -1;
@@ -139,7 +132,7 @@
         }
     });
     [
-        valuesCtl.box, defaultCtl.box, modifiedCtl.box, unknownCtl.box,
+        defaultCtl.box, modifiedCtl.box, unknownCtl.box,
         textCtl.box, nonTextCtl.box,
     ].forEach(function (box) {
         box.addEventListener('change', apply);

@@ -1922,7 +1922,6 @@ class Module extends AbstractModule
             'nav' => $translate('Sections'), // @translate
             'textFields' => $translate('Text fields'), // @translate
             'nonTextFields' => $translate('Non-text fields'), // @translate
-            'includeValues' => $translate('Include values'), // @translate
             'modified' => $translate('Modified'), // @translate
             'default' => $translate('Default'), // @translate
             'unknown' => $translate('Unknown'), // @translate

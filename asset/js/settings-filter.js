@@ -56,7 +56,6 @@
             'default': defaultToggle.checked,
             unknown: unknownToggle.checked,
         };
-        var includeValues = valuesToggle.checked;
         // Each box includes its category; a field must match a checked box in
         // both groups. So unchecking every box of a group hides everything.
         var valueChecked = (wantStatus.modified ? 1 : 0)
@@ -77,10 +76,8 @@
             }
             var typePass = isTextField(field) ? wantText : wantNonText;
             var valuePass = !!wantStatus[fieldStatus(field)];
-            var hay = meta.textContent.toLowerCase();
-            if (includeValues) {
-                hay += ' ' + fieldValueText(field);
-            }
+            // The current values are searched too.
+            var hay = meta.textContent.toLowerCase() + ' ' + fieldValueText(field);
             var match = typePass && valuePass
                 && (!query || hay.indexOf(query) !== -1);
             field.classList.toggle('setting-hidden', !match);
@@ -111,10 +108,6 @@
 
     var controls = document.createElement('div');
     controls.className = 'setting-filter-controls';
-    var valuesCtl = makeToggle(
-        'setting-filter-values',
-        i18n.includeValues || 'Include values'
-    );
     var defaultCtl = makeToggle('setting-filter-default', i18n['default'] || 'Default');
     var modifiedCtl = makeToggle(
         'setting-filter-modified',
@@ -126,7 +119,6 @@
         'setting-filter-nontext',
         i18n.nonTextFields || 'Non-text fields'
     );
-    var valuesToggle = valuesCtl.box;
     var defaultToggle = defaultCtl.box;
     var modifiedToggle = modifiedCtl.box;
     var unknownToggle = unknownCtl.box;
@@ -162,7 +154,6 @@
     controls.appendChild(count);
 
     wrapper.appendChild(input);
-    wrapper.appendChild(valuesCtl.label);
     wrapper.appendChild(controls);
     root.insertBefore(wrapper, root.firstChild);
 
@@ -175,7 +166,6 @@
         }
         timer = window.setTimeout(apply, 120);
     });
-    valuesToggle.addEventListener('change', apply);
     defaultToggle.addEventListener('change', apply);
     modifiedToggle.addEventListener('change', apply);
     unknownToggle.addEventListener('change', apply);
