@@ -12,6 +12,7 @@ admin interface, without access to the server.
   - bulk upload of files in the item form, without the limits of the server
   - private directories by user for uploads and imports
   - file manager
+  - watermark of the thumbnails
 - Interface
   - buttons "Public view" and "Previous/Next" in the resource pages
   - filter and navigation in the settings pages
@@ -123,6 +124,9 @@ form allows to upload files for future imports.
 Some characters are forbidden in the file names, and the media types and the
 extensions are checked according to the main settings.
 
+After a new login in another tab, the upload goes on. If the session expired,
+the upload stops: log in again, reload the page and upload the remaining files.
+
 The uploaded files can be listed and deleted in the file manager: menu "Easy
 Admin" in the left sidebar, tab "File manager". Only the directories set in the
 main settings can be browsed, inside the directory "files/" and outside the
@@ -163,7 +167,7 @@ the modified or the default values, or only the text fields. Enable it with the
 button "Enable filters" in the main settings page.
 
 Since Omeka 4.3, the core has its own filter: the module adds only the features
-that the core does not have.
+that the core does not have, like the search in the values.
 
 ### Color of the admin interface
 
@@ -187,10 +191,67 @@ many media is displayed quickly, in admin and in sites. A theme can still choose
 another behavior for its own thumbnails. The lazy loading can be disabled in
 main settings, with the option "Load all thumbnails at once".
 
+### Quality and metadata of thumbnails
+
+With the thumbnailers ImageMagick, Imagick, GD and Vips (module [Vips]), the
+jpeg quality of each thumbnail type can be set in the file
+`config/local.config.php` with the option `quality`, for example for a new type
+`large_1600`:
+
+```php
+    'thumbnails' => [
+        'types' => [
+            'large' => ['constraint' => 800],
+            'medium' => ['constraint' => 200],
+            'square' => ['constraint' => 200],
+            'large_1600' => ['strategy' => 'default', 'constraint' => 1600, 'options' => ['quality' => 75]],
+        ],
+    ],
+```
+
+The metadata of the original file (exif, iptc, xmp) can be kept in the selected
+thumbnail types in main settings, for example only the big ones, since they
+enlarge the small thumbnails. The values of selected properties (rights,
+identifier, etc.) are written in the iptc and xmp fields of these thumbnails
+too. The values of the media are used, else the ones of
+the item. They are written when the resource is saved and when the thumbnails
+are recreated via the job in the page "Checks and fixes", that should be run to
+create the new thumbnail types for the existing media.
+
+### Watermark of thumbnails
+
+A watermark can be overlaid on the thumbnails, for example to mark the images
+displayed in the public site. It is set in the main settings, section "Easy
+Admin: watermark of the thumbnails":
+
+- the watermark is an asset, preferably a transparent png;
+- the opacity, in percent (25 by default);
+- the size, in percent of the thumbnail (80 by default).
+
+The watermark is resized to fit the thumbnail and is overlaid in its center, on
+all the thumbnail types, when they are created. The metadata and the quality of
+the thumbnails are kept. The original files are not modified, so they are still
+available for download, and for the image servers that use them (IIIF).
+
+The watermark requires the php extension Imagick or the command `convert` of
+ImageMagick.
+
+The existing thumbnails are not changed until they are recreated with the task
+"Thumbnails (derivatives)" in the page "Checks and fixes". This task can use
+the watermark of the main settings, no watermark, or another watermark with its
+own options, for example to test it. When no watermark or another one is
+selected, all the existing thumbnails are recreated, not only the missing ones.
+
 ### Checks and fixes
 
 Go to the menu "Bulk Check", select the process, set the options if needed, and
 submit. The results are written in the logs.
+
+The detailed results of many checks are written in a spreadsheet (tsv), stored
+in the protected directory "files/check" and downloaded by the administrators
+via the link in the logs. When the module [Spreadsheet] is installed, they are
+displayed in a table inside the admin interface instead, with filters, sort and
+links to the listed resources.
 
 The processes cover all the resources, including the annotations and the digital
 objects when the related modules are installed. For the checks of files, the
@@ -213,7 +274,13 @@ server directly on the page:
 - the php-cli is diagnosed, but no job is run, so the check of the background
   jobs is not complete: run the task "Test job" of the background jobs too;
 - the missing database indexes, the http client, the proxy, the access to the
-  web and the config of the web server are checked too.
+  web and the config of the web server are checked too;
+- the config that may slow down the server is checked with recommendations:
+  path of the php-cli set in the config (else it is searched before each job),
+  php extensions opcache and apcu (used by Omeka to cache the metadata of the
+  database), memory of the database and size of the tables of sessions and
+  logs, response time and memory of the Solr servers (module [Search SolR]),
+  and presence of a file "robots.txt".
 
 ### Security and privacy
 
@@ -343,14 +410,14 @@ to reindex the search engine with module [Search SolR]:
 sudo -u www-data php '/path/to/omeka/modules/EasyAdmin/data/scripts/task.php' --task 'LoopItems' --user-id 1 --server-url 'https://example.org' --base-path '/'
 ```
 
-| Argument             | Required    | Description                                                         |
-|----------------------|-------------|---------------------------------------------------------------------|
-| `-t`, `--task`       | yes         | class of the job ("EasyAdmin\Job\LoopItems") or its short name      |
-| `-u`, `--user-id`    | yes         | id of the user, whose rights are used by the job                    |
-| `-s`, `--server-url` | recommended | default "http://localhost"                                          |
-| `-b`, `--base-path`  | recommended | path of Omeka in the url, default "/"                               |
+| Argument             | Required    | Description                                                          |
+|----------------------|-------------|----------------------------------------------------------------------|
+| `-t`, `--task`       | yes         | class of the job ("EasyAdmin\Job\LoopItems") or its short name       |
+| `-u`, `--user-id`    | yes         | id of the user, whose rights are used by the job                     |
+| `-s`, `--server-url` | recommended | default "http://localhost"                                           |
+| `-b`, `--base-path`  | recommended | path of Omeka in the url, default "/"                                |
 | `-a`, `--args`       | no          | arguments of the job, as json, for example `'{"bulk_import_id": 1}'` |
-| `-k`, `--as-task`    | no          | run as a simple task, without creating a job                        |
+| `-k`, `--as-task`    | no          | run as a simple task, without creating a job                         |
 
 Run `task.php --help` for the full list. The job "LoopItems" saves all items, so
 all the modules that use the api events process them, for example after a new
@@ -490,8 +557,9 @@ This module is a merge and improvement of previous modules [Easy Install],
 [Next], [Maintenance], [Bulk Check] and [Generic]. The idea of [Easy Install]
 comes from the plugin [Escher] for [Omeka Classic].
 
-The curated selections of modules was implemented for the
-[digital library Manioc] of the [Université des Antilles et de la Guyane].
+The curated selections of modules was implemented for the [digital library Manioc]
+of the [Université des Antilles et de la Guyane]. The watermarking of thumbnails
+was implemented for the association [Lucien de Maleville].
 
 
 [Easy Admin]: https://gitlab.com/Daniel-KM/Omeka-S-module-EasyAdmin
@@ -516,7 +584,9 @@ The curated selections of modules was implemented for the
 [curl]: https://curl.se/libcurl/c/curl_easy_setopt.html
 [module issues]: https://gitlab.com/Daniel-KM/Omeka-S-module-EasyAdmin/-/work_items
 [Common]: https://gitlab.com/Daniel-KM/Omeka-S-module-Common
+[Vips]: https://gitlab.com/Daniel-KM/Omeka-S-module-Vips
 [Log]: https://gitlab.com/Daniel-KM/Omeka-S-module-Log
+[Spreadsheet]: https://gitlab.com/Daniel-KM/Omeka-S-module-Spreadsheet
 [Generic]: https://gitlab.com/Daniel-KM/Omeka-S-module-Generic
 [Bulk Import]: https://gitlab.com/Daniel-KM/Omeka-S-module-BulkImport
 [Search SolR]: https://gitlab.com/Daniel-KM/Omeka-S-module-SearchSolr
@@ -530,6 +600,7 @@ The curated selections of modules was implemented for the
 [Omeka Classic]: https://omeka.org/classic
 [digital library Manioc]: http://www.manioc.org
 [Université des Antilles et de la Guyane]: http://www.univ-ag.fr
+[Lucien de Maleville]: https://luciendemaleville.org/base/
 [Job Queue]: https://gitlab.com/Daniel-KM/Omeka-S-module-JobQueue
 [GitLab]: https://gitlab.com/Daniel-KM
 [Daniel-KM]: https://gitlab.com/Daniel-KM "Daniel Berthereau"
