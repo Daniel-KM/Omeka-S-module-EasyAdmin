@@ -507,11 +507,461 @@ class CheckAndFixController extends AbstractActionController
         }
 
         $this->checkDatabaseIndexes(true);
-        $this->checkPhpCli();
+        $this->checkPhpCli(false);
         $this->messenger()->addNotice('The PHP-CLI was checked without running a job, so the check of the background jobs is not complete: run the task "Test job" of the background jobs to check them fully.'); // @translate
+        $this->checkPerformance();
         $this->checkFilePermissions();
         $this->checkHttpClient();
         $this->checkWebServer(true);
+    }
+
+    /**
+     * Check the config that may slow down the server.
+     */
+    protected function checkPerformance(): void
+    {
+        $this->checkPerformancePhpCli();
+        $this->checkPerformanceOpcache();
+        $this->checkPerformanceApcu();
+        $this->checkPerformanceDatabase();
+        $this->checkPerformanceWebServer();
+        $this->checkPerformanceSolr();
+        $this->checkPerformanceRobots();
+    }
+
+    protected function checkPerformancePhpCli(): void
+    {
+        $messenger = $this->messenger();
+        $services = $this->getEvent()->getApplication()->getServiceManager();
+        $config = $services->get('Config');
+
+        // Without a configured path, the core runs a shell command to find php
+        // before each job.
+        $phpcliPath = $config['cli']['phpcli_path'] ?? null;
+        if ($phpcliPath) {
+            $messenger->addSuccess(new PsrMessage(
+                'The path of the PHP-CLI is set in the config, so it is not searched before each job: {path}.', // @translate
+                ['path' => $phpcliPath]
+            ));
+            return;
+        }
+
+        $cli = $services->get('Omeka\Cli');
+        $start = microtime(true);
+        $detected = $cli->getCommandPath('php');
+        $duration = (int) round((microtime(true) - $start) * 1000);
+        $messenger->addWarning(new PsrMessage(
+            'The path of the PHP-CLI is not set in the config, so it is searched with a shell command before each job ({duration} ms here). Set it in the file config/local.config.php: {code}', // @translate
+            [
+                'duration' => $duration,
+                'code' => sprintf("'cli' => ['phpcli_path' => '%s'],", $detected ?: '/usr/bin/php'),
+            ]
+        ));
+    }
+
+    /**
+     * Without opcache, each request compiles all the php files of Omeka and of
+     * the modules again.
+     */
+    protected function checkPerformanceOpcache(): void
+    {
+        $messenger = $this->messenger();
+        $status = function_exists('opcache_get_status') ? @opcache_get_status(false) : false;
+        if (!$status || empty($status['opcache_enabled'])) {
+            $messenger->addError('The php extension "opcache" is not enabled for the web server, so each page compiles all the php files again. Enable it in the config of php (opcache.enable = 1).'); // @translate
+            return;
+        }
+
+        $memory = $status['memory_usage'] ?? [];
+        $stats = $status['opcache_statistics'] ?? [];
+        $hitRate = round((float) ($stats['opcache_hit_rate'] ?? 0), 1);
+        $free = (int) round(($memory['free_memory'] ?? 0) / 1048576);
+        $restarts = (int) ($stats['oom_restarts'] ?? 0) + (int) ($stats['hash_restarts'] ?? 0);
+        if (!empty($status['cache_full']) || $restarts) {
+            $messenger->addWarning(new PsrMessage(
+                'The cache of opcache is full or was restarted {count} times for lack of memory ({free} MB free): increase opcache.memory_consumption and opcache.max_accelerated_files.', // @translate
+                ['count' => $restarts, 'free' => $free]
+            ));
+        } else {
+            $messenger->addSuccess(new PsrMessage(
+                'The php extension "opcache" is enabled: {rate}% of hits, {free} MB free.', // @translate
+                ['rate' => $hitRate, 'free' => $free]
+            ));
+        }
+    }
+
+    /**
+     * Omeka caches the metadata of doctrine with apcu, else they are read from
+     * the annotations of the entities on each request.
+     */
+    protected function checkPerformanceApcu(): void
+    {
+        $messenger = $this->messenger();
+        $config = $this->getEvent()->getApplication()->getServiceManager()->get('Config');
+        $isDevMode = !empty($config['entity_manager']['is_dev_mode']);
+
+        if (!extension_loaded('apcu') || !ini_get('apc.enabled')) {
+            $messenger->addWarning('The php extension "apcu" is not enabled, so the metadata of the database (doctrine) are read again on each request. Install and enable it (package php-apcu) to speed up all the pages.'); // @translate
+            return;
+        }
+
+        if ($isDevMode) {
+            $messenger->addWarning('The php extension "apcu" is enabled, but it is not used by Omeka, because the key ["entity_manager"]["is_dev_mode"] is set in the config. Remove it in production.'); // @translate
+            return;
+        }
+
+        $info = function_exists('apcu_sma_info') ? @apcu_sma_info(true) : false;
+        $free = $info ? (int) round(($info['avail_mem'] ?? 0) / 1048576) : null;
+        $messenger->addSuccess(new PsrMessage(
+            'The php extension "apcu" is enabled and used to cache the metadata of the database ({free} MB free).', // @translate
+            ['free' => $free ?? '?']
+        ));
+    }
+
+    /**
+     * Check the memory of the database and the size of the tables that grow
+     * without limit.
+     */
+    protected function checkPerformanceDatabase(): void
+    {
+        $messenger = $this->messenger();
+        /** @var \Doctrine\DBAL\Connection $connection */
+        $connection = $this->getEvent()->getApplication()->getServiceManager()->get('Omeka\Connection');
+
+        try {
+            $variables = $connection->executeQuery("SHOW VARIABLES WHERE Variable_name IN ('innodb_buffer_pool_size', 'innodb_flush_log_at_trx_commit', 'innodb_io_capacity', 'innodb_io_capacity_max', 'innodb_log_file_size', 'innodb_log_files_in_group', 'innodb_redo_log_capacity', 'tmp_table_size', 'max_heap_table_size', 'max_connections', 'query_cache_type', 'query_cache_size', 'slow_query_log', 'version')")->fetchAllKeyValue();
+            $status = $connection->executeQuery("SHOW GLOBAL STATUS WHERE Variable_name IN ('Innodb_buffer_pool_reads', 'Innodb_buffer_pool_read_requests', 'Created_tmp_tables', 'Created_tmp_disk_tables', 'Max_used_connections', 'Uptime')")->fetchAllKeyValue();
+            $size = (int) $connection->executeQuery('SELECT SUM(`data_length` + `index_length`) FROM `information_schema`.`tables` WHERE `table_schema` = DATABASE()')->fetchOne();
+        } catch (\Throwable $e) {
+            $messenger->addNotice(new PsrMessage(
+                'The config of the database cannot be checked: {message}', // @translate
+                ['message' => $e->getMessage()]
+            ));
+            return;
+        }
+
+        $bufferPool = (int) ($variables['innodb_buffer_pool_size'] ?? 0);
+        $sizeMb = (int) round($size / 1048576);
+        $bufferPoolMb = (int) round($bufferPool / 1048576);
+        if ($bufferPool && $bufferPool < $size) {
+            $messenger->addWarning(new PsrMessage(
+                'The memory of the database (innodb_buffer_pool_size: {buffer} MB) is smaller than the database ({size} MB), so the data are read from the disk: increase it.', // @translate
+                ['buffer' => $bufferPoolMb, 'size' => $sizeMb]
+            ));
+        } else {
+            $messenger->addSuccess(new PsrMessage(
+                'The memory of the database (innodb_buffer_pool_size: {buffer} MB) contains the whole database ({size} MB).', // @translate
+                ['buffer' => $bufferPoolMb, 'size' => $sizeMb]
+            ));
+        }
+
+        $requests = (int) ($status['Innodb_buffer_pool_read_requests'] ?? 0);
+        $reads = (int) ($status['Innodb_buffer_pool_reads'] ?? 0);
+        if ($requests > 100000 && $reads / $requests > 0.01) {
+            $messenger->addWarning(new PsrMessage(
+                '{percent}% of the reads of the database are done on the disk instead of the memory: increase innodb_buffer_pool_size.', // @translate
+                ['percent' => round($reads / $requests * 100, 1)]
+            ));
+        }
+
+        $this->checkPerformanceInnodb($variables, $status, $bufferPool);
+
+        // The sessions are stored in the database by default, and the logs by
+        // the module Log.
+        $limits = ['session' => 200000, 'log' => 500000];
+        $counts = $connection->executeQuery(
+            'SELECT `table_name`, `table_rows` FROM `information_schema`.`tables` WHERE `table_schema` = DATABASE() AND `table_name` IN (:tables)',
+            ['tables' => array_keys($limits)],
+            ['tables' => \Doctrine\DBAL\Connection::PARAM_STR_ARRAY]
+        )->fetchAllKeyValue();
+        foreach ($limits as $table => $limit) {
+            $count = (int) ($counts[$table] ?? 0);
+            if ($count > $limit) {
+                $messenger->addWarning(new PsrMessage(
+                    'The table "{table}" has about {count} rows, that slow down the requests: clean it with the tasks of the checks and fixes or of the module Log.', // @translate
+                    ['table' => $table, 'count' => $count]
+                ));
+            }
+        }
+
+        if (($variables['slow_query_log'] ?? '') === 'ON') {
+            $messenger->addNotice('The log of the slow queries of the database is enabled: it may be disabled once the slow queries are fixed.'); // @translate
+        }
+    }
+
+    /**
+     * Check the writes of InnoDB and the counters of the database server.
+     *
+     * The values that depend on the disk or on the hosting are notices only.
+     */
+    protected function checkPerformanceInnodb(array $variables, array $status, int $bufferPool): void
+    {
+        $messenger = $this->messenger();
+        $mb = fn ($bytes): int => (int) round((int) $bytes / 1048576);
+
+        if (($variables['innodb_flush_log_at_trx_commit'] ?? '') === '1') {
+            $messenger->addNotice('Each commit of the database is written on the disk (innodb_flush_log_at_trx_commit = 1), so each session, hit or save waits for the disk. The value 2 speeds up the writes, but up to one second of transactions may be lost on a crash of the server (not of the database only).'); // @translate
+        }
+
+        $ioCapacity = (int) ($variables['innodb_io_capacity'] ?? 0);
+        if ($ioCapacity >= 1000) {
+            $messenger->addNotice(new PsrMessage(
+                'The rate of the writes of the database (innodb_io_capacity: {capacity}, innodb_io_capacity_max: {max}) is set for ssd disks. On mechanical disks, the database saturates them itself: set 200 and 400.', // @translate
+                ['capacity' => $ioCapacity, 'max' => (int) ($variables['innodb_io_capacity_max'] ?? 0)]
+            ));
+        }
+
+        // MySQL 8.0.30 uses a redo log capacity; MariaDB 10.5 a single file.
+        $redoLog = (int) ($variables['innodb_redo_log_capacity'] ?? 0)
+            ?: (int) ($variables['innodb_log_file_size'] ?? 0) * max(1, (int) ($variables['innodb_log_files_in_group'] ?? 1));
+        $redoLogMin = min(1073741824, intdiv($bufferPool, 4));
+        if ($redoLog && $redoLog < $redoLogMin) {
+            $messenger->addWarning(new PsrMessage(
+                'The log of the writes of the database (innodb_log_file_size: {size} MB) is small for its memory ({buffer} MB), so the data are flushed on the disk too often during imports and saves: set it to {recommended} MB.', // @translate
+                ['size' => $mb($redoLog), 'buffer' => $mb($bufferPool), 'recommended' => $mb($redoLogMin)]
+            ));
+        }
+
+        if (($variables['query_cache_type'] ?? 'OFF') !== 'OFF' && (int) ($variables['query_cache_size'] ?? 0)) {
+            $messenger->addNotice('The cache of the queries of the database is enabled (query_cache_type), but it is cleared on each write of a table and it is a lock for concurrent requests: disable it (query_cache_type = 0, query_cache_size = 0).'); // @translate
+        }
+
+        // The counters below are meaningful only after some time of activity.
+        $uptime = (int) ($status['Uptime'] ?? 0);
+        if ($uptime < 86400) {
+            $messenger->addNotice(new PsrMessage(
+                'The database server was started {hours} hours ago, so its counters are not meaningful yet.', // @translate
+                ['hours' => intdiv($uptime, 3600)]
+            ));
+            return;
+        }
+
+        $tmpTables = (int) ($status['Created_tmp_tables'] ?? 0);
+        $tmpDiskTables = (int) ($status['Created_tmp_disk_tables'] ?? 0);
+        if ($tmpTables > 10000 && $tmpDiskTables / $tmpTables > 0.25) {
+            $messenger->addWarning(new PsrMessage(
+                '{percent}% of the temporary tables of the database are written on the disk: increase tmp_table_size ({tmp} MB) and max_heap_table_size ({heap} MB), the smallest one being used.', // @translate
+                [
+                    'percent' => round($tmpDiskTables / $tmpTables * 100, 1),
+                    'tmp' => $mb($variables['tmp_table_size'] ?? 0),
+                    'heap' => $mb($variables['max_heap_table_size'] ?? 0),
+                ]
+            ));
+        }
+
+        $maxConnections = (int) ($variables['max_connections'] ?? 0);
+        $maxUsed = (int) ($status['Max_used_connections'] ?? 0);
+        if ($maxConnections && $maxUsed >= $maxConnections * 0.9) {
+            $messenger->addWarning(new PsrMessage(
+                'The database reached {used} connections for a maximum of {max} (max_connections): new requests may be refused. Check the number of processes of the web server and of the background jobs, or increase it.', // @translate
+                ['used' => $maxUsed, 'max' => $maxConnections]
+            ));
+        }
+    }
+
+    /**
+     * Check the php limits and the delivery of the static files by the web
+     * server: process model, compression, cache headers and http/2.
+     */
+    protected function checkPerformanceWebServer(): void
+    {
+        $messenger = $this->messenger();
+
+        if (PHP_SAPI === 'apache2handler') {
+            $messenger->addNotice('Php runs as a module of Apache (mod_php), so Apache uses the process model "prefork": each process keeps the memory of php, even to serve images and static files. Php-fpm with the model "event" serves more requests with less memory.'); // @translate
+        }
+
+        $memoryLimit = (string) ini_get('memory_limit');
+        $units = ['k' => 1024, 'm' => 1048576, 'g' => 1073741824];
+        $memoryBytes = (int) $memoryLimit * ($units[strtolower(substr(trim($memoryLimit), -1))] ?? 1);
+        if ($memoryBytes > 0 && $memoryBytes < 268435456) {
+            $messenger->addWarning(new PsrMessage(
+                'The memory of php (memory_limit: {limit}) may be too low for the pages and the saves of the resources with many media or values: set at least 256M.', // @translate
+                ['limit' => $memoryLimit]
+            ));
+        }
+        $maxExecutionTime = (int) ini_get('max_execution_time');
+        if ($maxExecutionTime > 0 && $maxExecutionTime < 60) {
+            $messenger->addWarning(new PsrMessage(
+                'The duration of a request (max_execution_time: {seconds} s) may be too short to save a resource with many media: set at least 60 s.', // @translate
+                ['seconds' => $maxExecutionTime]
+            ));
+        }
+
+        if (!$this->getRequest() instanceof \Laminas\Http\PhpEnvironment\Request) {
+            return;
+        }
+
+        $services = $this->getEvent()->getApplication()->getServiceManager();
+        $url = $services->get('ViewHelperManager')->get('assetUrl')('css/style.css', 'Omeka', false, false, true);
+        try {
+            $client = clone $services->get('Omeka\HttpClient');
+            $client->resetParameters(true);
+            $client->setUri($url)->setOptions(['timeout' => 5]);
+            $client->setHeaders(['Accept-Encoding' => 'gzip, deflate, br']);
+            $response = $client->send();
+        } catch (\Throwable $e) {
+            $messenger->addNotice(new PsrMessage(
+                'The delivery of the static files could not be checked with a request to {url}: {error}', // @translate
+                ['url' => $url, 'error' => $e->getMessage()]
+            ));
+            return;
+        }
+        if (!$response->isSuccess()) {
+            return;
+        }
+
+        $headers = $response->getHeaders();
+        if (!$headers->has('Content-Encoding')) {
+            $messenger->addWarning(new PsrMessage(
+                'The static files are not compressed by the web server ({url}): enable the module "deflate" (or "brotli") of Apache for css, js, json, svg and xml.', // @translate
+                ['url' => $url]
+            ));
+        }
+        if (!$headers->has('Cache-Control') && !$headers->has('Expires')) {
+            $messenger->addWarning(new PsrMessage(
+                'The static files have no cache header ({url}), so the browsers check them again on each page: enable the module "expires" or "headers" of Apache for the assets.', // @translate
+                ['url' => $url]
+            ));
+        }
+
+        // The http client of Omeka uses http/1.1 only, so use curl.
+        if (strpos($url, 'https://') === 0 && function_exists('curl_init') && defined('CURL_HTTP_VERSION_2TLS')) {
+            $curl = curl_init($url);
+            curl_setopt_array($curl, [
+                CURLOPT_NOBODY => true,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 5,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_2TLS,
+            ]);
+            if (curl_exec($curl) !== false && curl_getinfo($curl, CURLINFO_HTTP_VERSION) !== CURL_HTTP_VERSION_2_0) {
+                $messenger->addNotice('The web server does not use http/2, that loads in parallel the many images and files of a page: enable the module "http2" of Apache (with php-fpm and the model "event").'); // @translate
+            }
+            curl_close($curl);
+        }
+    }
+
+    /**
+     * Check the response time and the memory of the Solr servers used by the
+     * search engines of the module Search Solr.
+     */
+    protected function checkPerformanceSolr(): void
+    {
+        $services = $this->getEvent()->getApplication()->getServiceManager();
+        $module = $services->get('Omeka\ModuleManager')->getModule('SearchSolr');
+        if (!$module
+            || $module->getState() !== \Omeka\Module\Manager::STATE_ACTIVE
+            || !class_exists(\SearchSolr\EngineAdapter\Solarium::class)
+        ) {
+            return;
+        }
+
+        $messenger = $this->messenger();
+        $checkedServers = [];
+        foreach ($this->api()->search('search_engines')->getContent() as $engine) {
+            $adapter = $engine->engineAdapter();
+            if (!$adapter instanceof \SearchSolr\EngineAdapter\Solarium || !$adapter->getSolrCore()) {
+                continue;
+            }
+            $settings = $adapter->getSolrCore()->clientSettings();
+            if (empty($settings['host']) || empty($settings['core'])) {
+                continue;
+            }
+            $base = sprintf(
+                '%s://%s:%s%s/%s/',
+                $settings['scheme'] ?: 'http',
+                $settings['host'],
+                $settings['port'] ?: 8983,
+                rtrim((string) $settings['path'], '/'),
+                trim((string) ($settings['context'] ?? 'solr'), '/')
+            );
+
+            $start = microtime(true);
+            $select = $this->solrRequest($base . $settings['core'] . '/select?q=*:*&rows=0&wt=json', $settings);
+            $duration = (int) round((microtime(true) - $start) * 1000);
+            if ($select === null) {
+                $messenger->addError(new PsrMessage(
+                    'The Solr core "{core}" of the search engine "{engine}" does not respond.', // @translate
+                    ['core' => $settings['core'], 'engine' => $engine->name()]
+                ));
+                continue;
+            }
+            $message = new PsrMessage(
+                'The Solr core "{core}" responds in {duration} ms ({count} documents).', // @translate
+                ['core' => $settings['core'], 'duration' => $duration, 'count' => $select['response']['numFound'] ?? '?']
+            );
+            $duration > 1000 ? $messenger->addWarning($message) : $messenger->addSuccess($message);
+
+            // The memory is checked once by server.
+            if (isset($checkedServers[$base])) {
+                continue;
+            }
+            $checkedServers[$base] = true;
+            $system = $this->solrRequest($base . 'admin/info/system?wt=json', $settings);
+            $raw = $system['jvm']['memory']['raw'] ?? null;
+            if (!$raw || empty($raw['max'])) {
+                continue;
+            }
+            $percent = (int) round(($raw['used'] ?? 0) / $raw['max'] * 100);
+            $message = new PsrMessage(
+                'The Solr server {server} uses {percent}% of its memory ({used} / {max} MB).', // @translate
+                [
+                    'server' => $settings['host'] . ':' . ($settings['port'] ?: 8983),
+                    'percent' => $percent,
+                    'used' => (int) round(($raw['used'] ?? 0) / 1048576),
+                    'max' => (int) round($raw['max'] / 1048576),
+                ]
+            );
+            if ($percent > 85) {
+                $messenger->addWarning($message);
+                $messenger->addWarning('A Solr server without enough memory may stop: increase its memory (SOLR_HEAP) and restart it automatically when it fails (systemd).'); // @translate
+            } else {
+                $messenger->addSuccess($message);
+            }
+        }
+    }
+
+    /**
+     * Get the json response of a Solr url, or null.
+     */
+    protected function solrRequest(string $url, array $settings): ?array
+    {
+        $services = $this->getEvent()->getApplication()->getServiceManager();
+        try {
+            $client = clone $services->get('Omeka\HttpClient');
+            $client->resetParameters(true);
+            $client->setUri($url)->setOptions(['timeout' => 5]);
+            if (!empty($settings['username'])) {
+                $client->setAuth((string) $settings['username'], (string) $settings['password']);
+            }
+            $response = $client->send();
+        } catch (\Throwable $e) {
+            return null;
+        }
+        if (!$response->isSuccess()) {
+            return null;
+        }
+        $json = json_decode($response->getBody(), true);
+        return is_array($json) ? $json : null;
+    }
+
+    /**
+     * The robots may request many pages and exports generated on demand.
+     */
+    protected function checkPerformanceRobots(): void
+    {
+        $messenger = $this->messenger();
+        $path = OMEKA_PATH . '/robots.txt';
+        if (!is_readable($path)) {
+            $messenger->addWarning('There is no file "robots.txt" at the root of Omeka, so the robots may request all the pages, including the exports and the searches generated on demand, that may overload the server.'); // @translate
+            return;
+        }
+        $content = (string) file_get_contents($path);
+        $count = preg_match_all('~^\s*Disallow\s*:\s*\S~mi', $content);
+        $messenger->addSuccess(new PsrMessage(
+            'The file "robots.txt" exists, with {count} disallowed paths. Check that it disallows the searches and the exports, that are generated on demand.', // @translate
+            ['count' => $count]
+        ));
     }
 
     /**
@@ -2237,7 +2687,11 @@ class CheckAndFixController extends AbstractActionController
      * server, and whether it has the extensions required by the jobs. It then
      * scans the usual locations and suggests the correct path to configure.
      */
-    protected function checkPhpCli(): void
+    /**
+     * @param bool $withPathNotice Notice when the path is auto-detected, that
+     *   is checked by the performance checks during the install checks.
+     */
+    protected function checkPhpCli(bool $withPathNotice = true): void
     {
         /** @var \Omeka\Mvc\Controller\Plugin\Messenger $messenger */
         $messenger = $this->messenger();
@@ -2293,7 +2747,7 @@ class CheckAndFixController extends AbstractActionController
                 ));
             } elseif ($r['effective'] === false) {
                 $messenger->addError('No PHP-CLI path is configured and none could be auto-detected ("command -v php" failed); jobs cannot run.'); // @translate
-            } else {
+            } elseif ($withPathNotice) {
                 $messenger->addNotice(new PsrMessage(
                     'No PHP-CLI path is configured; Omeka auto-detects "{path}". It is safer to set it explicitly to the binary matching the web version.', // @translate
                     ['path' => $r['effective']]
