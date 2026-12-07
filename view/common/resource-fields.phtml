@@ -33,7 +33,10 @@ if (isset($resource)) {
 $valuesJson = null;
 if (!empty($postedValues)) {
     $valuesJson = $postedValues;
-} elseif (isset($resource)) {
+} elseif (isset($resource)
+    // Else the edit page of the core already outputs the values in a script.
+    && method_exists(\Omeka\Controller\Admin\ItemController::class, 'postedValuesToJson')
+) {
     $valuesJson = $resource->values();
 }
 ?>
