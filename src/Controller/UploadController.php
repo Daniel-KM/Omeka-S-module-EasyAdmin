@@ -307,7 +307,10 @@ class UploadController extends AbstractActionController
         }
         return new JsonModel([
             'status' => 'success',
-            'csrf' => (new \Laminas\Form\Element\Csrf('csrf'))->getValue(),
+            // The token of the resource form uses the timeout of the config.
+            // The default one of laminas (5 minutes) would apply to all the
+            // tokens of the session, since they share their expiration.
+            'csrf' => $this->getForm(\Omeka\Form\ResourceForm::class)->get('csrf')->getValue(),
         ]);
     }
 
