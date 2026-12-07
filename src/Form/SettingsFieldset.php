@@ -335,7 +335,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_addon_notify_version_inactive',
                 'type' => Element\Checkbox::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'general',
                     'label' => 'Notify new versions for inactive modules', // @translate
                 ],
                 'attributes' => [
@@ -346,7 +346,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_addon_notify_version_dev',
                 'type' => Element\Checkbox::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'general',
                     'label' => 'Notify development versions of modules', // @translate
                 ],
                 'attributes' => [
