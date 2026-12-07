@@ -12,6 +12,10 @@ class SettingsFieldset extends Fieldset
     protected $label = 'Easy Admin'; // @translate
 
     protected $elementGroups = [
+        'easy_admin_assets' => 'Easy Admin: assets', // @translate
+        'easy_admin_thumbnails' => 'Easy Admin: thumbnails', // @translate
+        'easy_admin_watermark' => 'Easy Admin: watermark of the thumbnails', // @translate
+        'easy_admin_files' => 'Easy Admin: files and uploads', // @translate
         'easy_admin' => 'Easy Admin', // @translate
         'maintenance' => 'Maintenance and tests', // @translate
     ];
@@ -169,7 +173,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_asset_media_types',
                 'type' => OmekaElement\ArrayTextarea::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_assets',
                     'label' => 'Asset: allowed media types', // @translate
                     'info' => 'Additional media types allowed for assets. Common image types (jpeg, png, gif, webp) are included by default. One media type per line.', // @translate
                 ],
@@ -182,7 +186,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_asset_extensions',
                 'type' => CommonElement\ArrayText::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_assets',
                     'label' => 'Asset: allowed extensions', // @translate
                     'info' => 'Additional extensions allowed for assets. Common image extensions (jpg, jpeg, png, gif, webp) are included by default. Separate with spaces.', // @translate
                     'value_separator' => ' ',
@@ -197,7 +201,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_disable_thumbnails',
                 'type' => Element\Checkbox::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_thumbnails',
                     'label' => 'Disable creation of thumbnails', // @translate
                     'info' => 'Skip creation of derivative images, for example to speed up imports. Recreate them later with the check and fix task.', // @translate
                 ],
@@ -209,7 +213,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_thumbnail_metadata_types',
                 'type' => CommonElement\OptionalMultiCheckbox::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_thumbnails',
                     'label' => 'Thumbnails with the metadata of the original file and the properties below', // @translate
                     'info' => 'Keep the exif, iptc and xmp metadata of the original file and write the selected properties in these thumbnails (thumbnailers ImageMagick, Imagick, GD and Vips). The metadata enlarge the small thumbnails. The jpeg quality of a thumbnail type can be set in the config with the option "quality" (thumbnails/types/xxx/options/quality).', // @translate
                     'value_options' => $this->getThumbnailTypeOptions(),
@@ -223,7 +227,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_thumbnail_metadata_properties',
                 'type' => CommonElement\OptionalPropertySelect::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_thumbnails',
                     'label' => 'Properties to write in the metadata of the thumbnails', // @translate
                     'info' => 'The public values of the media, else of the item, are written in the iptc and xmp metadata of the jpeg thumbnails selected above. The main dublin core terms (title, creator, subject, description, identifier, rights) are mapped to the standard fields.', // @translate
                     'term_as_value' => true,
@@ -243,7 +247,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_thumbnail_metadata_properties_exclude',
                 'type' => CommonElement\OptionalPropertySelect::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_thumbnails',
                     'label' => 'Properties to exclude from the metadata of the thumbnails', // @translate
                     'info' => 'Used when all public properties are written.', // @translate
                     'term_as_value' => true,
@@ -260,7 +264,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_local_path',
                 'type' => Element\Text::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_files',
                     'label' => 'Default upload folder', // @translate
                     'info' => 'Default folder for file uploads. Must be inside /files but not in protected directories (original, asset, large, medium, square).', // @translate
                 ],
@@ -273,7 +277,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_local_paths',
                 'type' => OmekaElement\ArrayTextarea::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_files',
                     'label' => 'Additional folders', // @translate
                     'info' => 'Additional folders available in the file manager. One path per line. Protected Omeka directories (original, asset, derivatives) are always available for browsing but are read-only.', // @translate
                 ],
@@ -286,7 +290,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_user_directories',
                 'type' => Element\Checkbox::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_files',
                     'label' => 'Enable per-user directories', // @translate
                     'info' => 'Each user who can create items gets a private directory for uploads and imports. Administrators can browse all user directories. Files are accessible for import via their filesystem path.', // @translate
                 ],
@@ -310,7 +314,7 @@ class SettingsFieldset extends Fieldset
                 'name' => 'easyadmin_allow_empty_files',
                 'type' => Element\Checkbox::class,
                 'options' => [
-                    'element_group' => 'easy_admin',
+                    'element_group' => 'easy_admin_files',
                     'label' => 'Allow empty files', // @translate
                     'info' => 'Allow uploading empty files. Requires disabling file validation or adding media type "application/x-empty" in main settings.', // @translate
                 ],
