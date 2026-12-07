@@ -141,6 +141,10 @@ trait PreviousNextResourceTrait
             parse_str($q, $query);
         }
 
+        // The visibility filter below is not a query: without query, the site
+        // limits the resources.
+        $hasQuery = !empty($query);
+
         // On public site, force visibility filter unless already set.
         // The Doctrine filter handles visibility automatically, but we ensure
         // it's applied when on the public front-end.
@@ -157,7 +161,7 @@ trait PreviousNextResourceTrait
             ->setMaxResults(null)
             ->setFirstResult(null);
 
-        if ($this->site && empty($query)) {
+        if ($this->site && !$hasQuery) {
             switch ($resourceName) {
                 case 'items':
                     $this->filterItemsBySite($qb);
