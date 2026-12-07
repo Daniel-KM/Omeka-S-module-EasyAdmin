@@ -355,124 +355,59 @@ echo $this->form()->openTag($manageForm);
                 <?php if ($author = $module->getIni('author')): ?>
                 <span class="addon-author"> — <?= $escape($author) ?></span>
                 <?php endif ?>
+                <span class="addon-break"></span>
                 <?php if ($description = $module->getIni('description')): ?>
                 <span class="addon-description"><?= $escape($description) ?></span>
                 <?php endif ?>
 
+                <?php
+                $buttonAction = function (string $action, string $icon, string $label, ?string $title = null) use ($escape, $escapeAttr, $translate, $url, $moduleId): string {
+                    return sprintf(
+                        '<li><button type="submit" name="state_action_id" value="%1$s:%2$s" formaction="%3$s" class="%4$s button" title="%5$s" aria-label="%6$s">%7$s</button></li>',
+                        $escapeAttr($action),
+                        $escapeAttr($moduleId),
+                        $escapeAttr($url('admin/easy-admin/default', ['controller' => 'module', 'action' => $action], ['query' => ['id' => $moduleId]])),
+                        $icon,
+                        $escapeAttr($title ?? $translate($label)),
+                        $escapeAttr($translate($label)),
+                        $escape($translate($label))
+                    );
+                };
+                $sidebarAction = fn (string $action, string $icon, string $label): string => '<li>' . $hyperlink('', '#', [
+                    'data-sidebar-selector' => '#sidebar',
+                    'data-sidebar-content-url' => $url('admin/easy-admin/default', ['controller' => 'module', 'action' => $action], ['query' => ['id' => $moduleId]]),
+                    'class' => $icon . ' sidebar-content',
+                    'title' => $translate($label),
+                    'aria-label' => $translate($label),
+                ]) . '</li>';
+                $isRemovable = in_array($state, [
+                    Manager::STATE_ACTIVE,
+                    Manager::STATE_NOT_ACTIVE,
+                    Manager::STATE_NOT_INSTALLED,
+                    Manager::STATE_INVALID_MODULE,
+                    Manager::STATE_INVALID_INI,
+                    Manager::STATE_INVALID_OMEKA_VERSION,
+                ], true);
+                ?>
+
+                <?php // Main actions: configure, activate or deactivate, details. ?>
                 <ul class="actions">
                     <?php if (!$isComposer): ?>
-
-                        <?php if (Manager::STATE_NOT_INSTALLED === $state): ?>
-                        <li>
-                            <button type="submit" name="state_action_id" value="install-module:<?= $escape($moduleId) ?>"
-                                formaction="<?= $escape($url('admin/easy-admin/default', ['controller' => 'module', 'action' => 'install-module'], ['query' => ['id' => $moduleId]])) ?>"
-                                class="o-icon-install button"
-                                title="<?= $escapeAttr($translate('Install')) ?>"
-                                aria-label="<?= $escapeAttr($translate('Install')) ?>"
-                                ><?= $translate('Install') ?></button>
-                        </li>
-                        <?php endif ?>
-
-                        <?php if (Manager::STATE_NOT_ACTIVE === $state): ?>
-                        <li>
-                            <button type="submit" name="state_action_id" value="activate:<?= $escape($moduleId) ?>"
-                                formaction="<?= $escape($url('admin/easy-admin/default', ['controller' => 'module', 'action' => 'activate'], ['query' => ['id' => $moduleId]])) ?>"
-                                class="o-icon-activate button"
-                                title="<?= $escapeAttr($translate('Activate')) ?>"
-                                aria-label="<?= $escapeAttr($translate('Activate')) ?>"
-                                ><?= $translate('Activate') ?></button>
-                        </li>
-                        <?php endif ?>
-
-                        <?php if (Manager::STATE_ACTIVE === $state): ?>
-                        <?php if ($module->getIni('configurable')): ?>
+                        <?php if (Manager::STATE_ACTIVE === $state && $module->getIni('configurable')): ?>
                         <li><?= $hyperlink('', $url('admin/default', ['controller' => 'module', 'action' => 'configure'], ['query' => ['id' => $moduleId]]), [
                             'class' => 'o-icon-configure',
                             'title' => $translate('Configure'),
                             'aria-label' => $translate('Configure'),
                         ]) ?></li>
                         <?php endif ?>
-                        <li>
-                            <button type="submit" name="state_action_id" value="deactivate:<?= $escape($moduleId) ?>"
-                                formaction="<?= $escape($url('admin/easy-admin/default', ['controller' => 'module', 'action' => 'deactivate'], ['query' => ['id' => $moduleId]])) ?>"
-                                class="o-icon-deactivate button"
-                                title="<?= $escapeAttr($translate('Deactivate')) ?>"
-                                aria-label="<?= $escapeAttr($translate('Deactivate')) ?>"
-                                ><?= $translate('Deactivate') ?></button>
-                        </li>
+                        <?php if (Manager::STATE_NOT_ACTIVE === $state): ?>
+                        <?= $buttonAction('activate', 'o-icon-activate', 'Activate') // @translate ?>
+                        <?php elseif (Manager::STATE_ACTIVE === $state): ?>
+                        <?= $buttonAction('deactivate', 'o-icon-deactivate', 'Deactivate') // @translate ?>
+                        <?php elseif (Manager::STATE_NEEDS_UPGRADE === $state): ?>
+                        <?= $buttonAction('upgrade', 'o-icon-upgrade', 'Upgrade') // @translate ?>
                         <?php endif ?>
-
-                        <?php
-                        // Uninstall removes the data from the database.
-                        // The core allows it on an active module too, not only
-                        // on a deactivated one.
-                        ?>
-                        <?php if (in_array($state, [Manager::STATE_ACTIVE, Manager::STATE_NOT_ACTIVE], true)): ?>
-                        <li>
-                            <button type="submit" name="state_action_id" value="uninstall:<?= $escape($moduleId) ?>"
-                                formaction="<?= $escape($url('admin/easy-admin/default', ['controller' => 'module', 'action' => 'uninstall'], ['query' => ['id' => $moduleId]])) ?>"
-                                class="o-icon-uninstall button"
-                                title="<?= $escapeAttr($translate('Uninstall')) ?>"
-                                aria-label="<?= $escapeAttr($translate('Uninstall')) ?>"
-                                ><?= $translate('Uninstall') ?></button>
-                        </li>
-                        <?php endif ?>
-
-                        <?php if (Manager::STATE_NEEDS_UPGRADE === $state): ?>
-                        <li>
-                            <button type="submit" name="state_action_id" value="upgrade:<?= $escape($moduleId) ?>"
-                                formaction="<?= $escape($url('admin/easy-admin/default', ['controller' => 'module', 'action' => 'upgrade'], ['query' => ['id' => $moduleId]])) ?>"
-                                class="o-icon-upgrade button"
-                                title="<?= $escapeAttr($translate('Upgrade')) ?>"
-                                aria-label="<?= $escapeAttr($translate('Upgrade')) ?>"
-                                ><?= $translate('Upgrade') ?></button>
-                        </li>
-                        <?php endif ?>
-
-                        <?php if ($versionMismatch): ?>
-                        <li>
-                            <button type="submit" name="state_action_id" value="downgrade-version:<?= $escape($moduleId) ?>"
-                                formaction="<?= $escape($url('admin/easy-admin/default', ['controller' => 'module', 'action' => 'downgrade-version'], ['query' => ['id' => $moduleId]])) ?>"
-                                class="o-icon-undo button"
-                                title="<?= $escapeAttr(sprintf($translate('Set the version %1$s of the database to the version %2$s of the files. The database schema and the data are not modified.'), $dbVersion, $version)) ?>"
-                                aria-label="<?= $escapeAttr($translate('Set the version of the database to the version of the files')) ?>"
-                                ><?= $translate('Fix version') ?></button>
-                        </li>
-                        <?php endif ?>
-
-                        <?php if ($hasCompatibleUpdate): ?>
-                        <li><?= $hyperlink('', '#', [
-                            'data-sidebar-selector' => '#sidebar',
-                            'data-sidebar-content-url' => $url('admin/easy-admin/default', ['controller' => 'module', 'action' => 'update-confirm'], ['query' => ['id' => $moduleId]]),
-                            'class' => 'o-icon-upgrade sidebar-content',
-                            'title' => $translate('Download the new version'),
-                            'aria-label' => $translate('Download the new version'),
-                        ]) ?></li>
-                        <?php endif ?>
-
-                        <?php if (in_array($state, [
-                            Manager::STATE_ACTIVE,
-                            Manager::STATE_NOT_ACTIVE,
-                            Manager::STATE_NOT_INSTALLED,
-                            Manager::STATE_INVALID_MODULE,
-                            Manager::STATE_INVALID_INI,
-                            Manager::STATE_INVALID_OMEKA_VERSION,
-                        ])): ?>
-                        <li><?= $hyperlink('', '#', [
-                            'data-sidebar-selector' => '#sidebar',
-                            'data-sidebar-content-url' => $url('admin/easy-admin/default', ['controller' => 'module', 'action' => 'remove-confirm'], ['query' => ['id' => $moduleId]]),
-                            'class' => 'o-icon-delete sidebar-content',
-                            'title' => $translate('Remove'),
-                            'aria-label' => $translate('Remove'),
-                        ]) ?></li>
-                        <?php endif ?>
-
                     <?php endif ?>
-
-                    <?php if ($isComposer): ?>
-                    <li><span class="o-icon-lock" role="img" aria-label="Composer" title="<?= $escape($translate('Managed by Composer')) ?>"></span></li>
-                    <?php endif ?>
-
                     <li><?= $hyperlink('', '#', [
                         'data-sidebar-selector' => '#sidebar',
                         'data-sidebar-content-url' => $url('admin/easy-admin/default', ['controller' => 'module', 'action' => 'show-details'], ['query' => ['id' => $moduleId]]),
@@ -481,6 +416,40 @@ echo $this->form()->openTag($manageForm);
                         'aria-label' => $translate('Details'),
                     ]) ?></li>
                 </ul>
+
+                <?php // Secondary actions: fix version, composer, install, uninstall, update, remove. ?>
+                <?php if ($isComposer || $versionMismatch || $hasCompatibleUpdate || $isRemovable || Manager::STATE_NOT_INSTALLED === $state): ?>
+                <ul class="actions">
+                    <?php if ($isComposer): ?>
+                    <li><span class="o-icon-lock" role="img" aria-label="Composer" title="<?= $escape($translate('Managed by Composer')) ?>"></span></li>
+                    <?php else: ?>
+                        <?php if ($versionMismatch): ?>
+                        <?= $buttonAction(
+                            'downgrade-version',
+                            'o-icon-undo',
+                            'Fix version', // @translate
+                            sprintf($translate('Set the version %1$s of the database to the version %2$s of the files. The database schema and the data are not modified.'), $dbVersion, $version) // @translate
+                        ) ?>
+                        <?php endif ?>
+                        <?php if (Manager::STATE_NOT_INSTALLED === $state): ?>
+                        <?= $buttonAction('install-module', 'o-icon-install', 'Install') // @translate ?>
+                        <?php endif ?>
+                        <?php
+                        // Uninstall removes the data from the database. The core
+                        // allows it on an active module too.
+                        ?>
+                        <?php if (in_array($state, [Manager::STATE_ACTIVE, Manager::STATE_NOT_ACTIVE], true)): ?>
+                        <?= $buttonAction('uninstall', 'o-icon-uninstall', 'Uninstall') // @translate ?>
+                        <?php endif ?>
+                        <?php if ($hasCompatibleUpdate): ?>
+                        <?= $sidebarAction('update-confirm', 'o-icon-upgrade', 'Download the new version') // @translate ?>
+                        <?php endif ?>
+                        <?php if ($isRemovable): ?>
+                        <?= $sidebarAction('remove-confirm', 'o-icon-delete', 'Remove') // @translate ?>
+                        <?php endif ?>
+                    <?php endif ?>
+                </ul>
+                <?php endif ?>
             </td>
             <td class="col-version<?= $hasUpdate ? ' has-update' : '' ?><?= $versionMismatch ? ' version-mismatch' : '' ?><?= $needsUpgrade ? ' needs-upgrade' : '' ?>">
                 <?php if ($needsUpgrade): ?>

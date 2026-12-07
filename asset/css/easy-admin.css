@@ -395,6 +395,21 @@
 	    flex-basis: 100%;
 	    order: 10;
 	}
+	/* The secondary actions are on the line of the description, at the right. */
+	.modules.browse td:first-child .addon-break {
+	    flex-basis: 100%;
+	    height: 0;
+	    order: 9;
+	}
+	.modules.browse td:first-child .addon-description {
+	    flex: 1 1 0;
+	    min-width: 50%;
+	}
+	.modules.browse td:first-child .actions + .actions {
+	    order: 11;
+	    margin-left: auto;
+	    align-self: flex-start;
+	}
 
 	/* Addon browse: theme thumbnail */
 	.theme-thumb {
