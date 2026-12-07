@@ -254,13 +254,16 @@
 	    margin: 0 0 1em;
 	}
 	.modules.browse {
+		/* The checkboxes go below the text filter when there is no room. */
 		& .addon-filters {
+			flex-wrap: wrap;
 			& .state-filter {
 				display: flex;
 				flex-wrap: wrap;
 				align-items: center;
+				justify-content: flex-start;
 				gap: 4px 14px;
-				flex: 1 1 auto;
+				flex: 0 1 auto;
 				min-width: 0;
 				margin: 0;
 				padding: 0;
@@ -284,7 +287,8 @@
 	    margin: 0;
 	}
 	.modules.browse .addon-filter {
-	    flex: 0 0 260px;
+	    flex: 1 1 260px;
+	    min-width: 260px;
 	    margin: 0;
 	}
 	/* Mobile: stack the state checkboxes below the text filter. */
