@@ -535,7 +535,9 @@ class DbResourceTitle extends AbstractCheck
 
                 try {
                     // Partial update triggers all events without changing data.
-                    $this->api->update($resourceName, $resourceId, [], ['isPartial' => true]);
+                    // The options are the fifth argument: as fourth argument,
+                    // the update is not partial and removes all the values.
+                    $this->api->update($resourceName, $resourceId, [], [], ['isPartial' => true]);
 
                     // Re-read the resource to get the new title.
                     $newTitle = $this->connection->executeQuery(
