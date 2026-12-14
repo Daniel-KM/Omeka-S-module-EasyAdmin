@@ -198,9 +198,12 @@ select **Stored originals (any ingester)**. This includes files imported by
 BulkImport or FileSideload.
 
 Each worker needs room in Omeka's `temp_dir` for one original, its derivatives
-and thumbnailer working space. The job cleans up its temporary files on normal completion and exceptions. 
+and thumbnailer working space. The job cleans up its temporary files on normal
+completion and exceptions.
 
-Size temporary storage according to the largest original and estimated thumbnail size. Thumbnail regeneration job processes media files sequentially and cleans up temporary files after each media record.
+Size temporary storage according to the largest original and estimated thumbnail
+size. Thumbnail regeneration job processes media files sequentially and cleans
+up temporary files after each media record.
 
 
 ### Quality and metadata of thumbnails
@@ -453,11 +456,11 @@ Notes:
 
 - Use the user of the web server ("www-data") when the task creates files in
   "files/".
-- Use the path of the script inside the directory of Omeka, not the real path
-  of a shared module, else the instance is unknown. The page "Cron" of the
-  module displays the right command.
-- A job created in the admin interface can be run once with the script of
-  Omeka: `php application/data/scripts/perform-job.php --job-id 1`.
+- Use the path of the script inside the directory of Omeka, not the real path of
+  a shared module, else the instance is unknown. The page "Cron" of the module
+  displays the right command.
+- A job created in the admin interface can be run once with the script of Omeka:
+  `php application/data/scripts/perform-job.php --job-id 1`.
 
 
 Development
