@@ -168,4 +168,30 @@ class DbResourceTitleTest extends AbstractHttpControllerTestCase
         $this->assertArrayHasKey('direct', $options);
         $this->assertArrayHasKey('api', $options);
     }
+
+    /**
+     * The fix in api mode refreshes the title without removing the values nor
+     * the medias of the resources.
+     */
+    public function testApiModeFixKeepsValuesAndMedias(): void
+    {
+        $easyMeta = $this->getService('Common\EasyMeta');
+        $item = $this->createItem([
+            'dcterms:title' => [['type' => 'literal', 'property_id' => $easyMeta->propertyId('dcterms:title'), '@value' => 'Kept title']],
+            'dcterms:description' => [['type' => 'literal', 'property_id' => $easyMeta->propertyId('dcterms:description'), '@value' => 'Kept description']],
+            'o:media' => [['o:ingester' => 'html', 'html' => '<p>Kept media</p>']],
+        ]);
+
+        $this->dispatchJob(DbResourceTitle::class, [
+            'process' => 'db_resource_title_fix',
+            'mode' => 'api',
+            'report_type' => 'partial',
+        ]);
+
+        $this->getEntityManager()->clear();
+        $item = $this->api()->read('items', $item->id())->getContent();
+        $this->assertSame('Kept title', (string) $item->value('dcterms:title'));
+        $this->assertSame('Kept description', (string) $item->value('dcterms:description'));
+        $this->assertCount(1, $item->media());
+    }
 }
