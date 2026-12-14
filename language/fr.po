@@ -3251,11 +3251,11 @@ msgid "End of process: {processed}/{total} processed, {total_succeed} updated."
 msgstr ""
 "Fin du traitement : {processed}/{total} traités, {total_succeed} mis à jour."
 
-#: src/Job/DbResourceTitle.php:581
+#: src/Job/DbResourceTitle.php:583
 msgid "Error updating resource #{resource_id}: {error}"
 msgstr "Erreur lors de la mise à jour de la ressource #{resource_id} : {error}"
 
-#: src/Job/DbResourceTitle.php:595
+#: src/Job/DbResourceTitle.php:597
 msgid ""
 "End of process: {processed}/{total} processed, {total_succeed} updated via "
 "API."
@@ -4695,7 +4695,7 @@ msgid "Opacity of the watermark (%)"
 msgstr "Opacité du filigrane (%)"
 
 #: src/Form/SettingsFieldset.php:293 src/Form/CheckAndFixForm.php:972
-#, php-format
+#, no-php-format
 msgid "Size of the watermark (% of the thumbnail)"
 msgstr "Taille du filigrane (% de la vignette)"
 
@@ -6752,7 +6752,7 @@ msgstr ""
 "opcache.max_accelerated_files."
 
 #: src/Controller/Admin/CheckAndFixController.php:587
-#, php-format
+#, no-php-format
 msgid ""
 "The php extension \"opcache\" is enabled: {rate}% of hits, {free} MB free."
 msgstr ""
@@ -6811,7 +6811,7 @@ msgstr ""
 "contient toute la base ({size} Mo)."
 
 #: src/Controller/Admin/CheckAndFixController.php:662
-#, php-format
+#, no-php-format
 msgid ""
 "{percent}% of the reads of the database are done on the disk instead of the "
 "memory: increase innodb_buffer_pool_size."
@@ -6890,7 +6890,7 @@ msgstr ""
 "compteurs ne sont donc pas encore significatifs."
 
 #: src/Controller/Admin/CheckAndFixController.php:743
-#, php-format
+#, no-php-format
 msgid ""
 "{percent}% of the temporary tables of the database are written on the disk: "
 "increase tmp_table_size ({tmp} MB) and max_heap_table_size ({heap} MB), the "
@@ -6989,7 +6989,7 @@ msgid "The Solr core \"{core}\" responds in {duration} ms ({count} documents)."
 msgstr "Le cœur Solr « {core} » répond en {duration} ms ({count} documents)."
 
 #: src/Controller/Admin/CheckAndFixController.php:907
-#, php-format
+#, no-php-format
 msgid ""
 "The Solr server {server} uses {percent}% of its memory ({used} / {max} MB)."
 msgstr ""

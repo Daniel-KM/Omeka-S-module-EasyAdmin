@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-14 07:08+0000\n"
+"POT-Creation-Date: 2026-12-16 14:08+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -2792,11 +2792,11 @@ msgstr ""
 msgid "End of process: {processed}/{total} processed, {total_succeed} updated."
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:581
+#: src/Job/DbResourceTitle.php:583
 msgid "Error updating resource #{resource_id}: {error}"
 msgstr ""
 
-#: src/Job/DbResourceTitle.php:595
+#: src/Job/DbResourceTitle.php:597
 msgid ""
 "End of process: {processed}/{total} processed, {total_succeed} updated via "
 "API."
