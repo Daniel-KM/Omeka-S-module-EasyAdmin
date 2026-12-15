@@ -247,9 +247,8 @@ is re-uploaded. Existing flags survive failures. Uploads are independent of
 database transactions, so a failed write may leave a mix of old and new
 images. Rerun **All thumbnails** for affected IDs after correcting the
 problem. Avoid overlapping jobs on the same IDs. EasyAdmin's separate
-post-processing of IPTC/XMP fields requires local thumbnails, and watermark
-assets must still be locally available. Media without stored originals use
-their existing ingester-specific sources.
+post-processing of IPTC/XMP fields requires local thumbnails. Media without
+stored originals use their existing ingester-specific sources.
 
 See [the disposable S3 integration test](tests/integration/README.md).
 
@@ -295,8 +294,20 @@ all the thumbnail types, when they are created. The metadata and the quality of
 the thumbnails are kept. The original files are not modified, so they are still
 available for download, and for the image servers that use them (IIIF).
 
-The watermark requires the php extension Imagick or the command `convert` of
-ImageMagick.
+The watermark requires the PHP extension Imagick or ImageMagick's `convert`
+command. EasyAdmin reads the asset from the active Omeka file store. For
+AnyCloud, the worker needs PHP cURL and direct HTTP(S) read access to the
+managed `asset/<filename>` URL. The same access requirements apply during
+ordinary ingestion. No local mirror or extra credentials are needed.
+
+Each rebuild or deferred bulk upload job downloads the watermark once, on
+first use. The temporary file is removed when the job finishes, stops or
+throws. Ordinary ingestion uses a temporary copy for one thumbnail set.
+If the selected asset cannot be loaded or the overlay reports an error,
+EasyAdmin logs the failure and skips writing that set. Existing thumbnails
+are preserved. A failed asset request is not repeated within the same job.
+After correcting access or changing the watermark, run **Rebuild** with
+**All thumbnails**. The separate terminal rebuild bypasses watermarking.
 
 The existing thumbnails are not changed until they are recreated with the task
 "Thumbnails (derivatives)" in the page "Checks and fixes". This task can use

@@ -30,6 +30,15 @@ class FileDerivativeBulkUpload extends AbstractJob
     {
         $services = $this->getServiceLocator();
 
+        $services->get('EasyAdmin\ThumbnailOverrides')->runWithWatermark(null, function () {
+            $this->rebuild();
+        });
+    }
+
+    protected function rebuild(): void
+    {
+        $services = $this->getServiceLocator();
+
         // Log is a dependency of the module, so add some data.
         // Note: job->getId() may be null if this is a fake job (not persisted).
         $referenceIdProcessor = new \Laminas\Log\Processor\ReferenceId();

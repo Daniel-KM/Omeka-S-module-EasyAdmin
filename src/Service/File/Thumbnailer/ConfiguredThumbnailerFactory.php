@@ -2,6 +2,7 @@
 
 namespace EasyAdmin\Service\File\Thumbnailer;
 
+use EasyAdmin\File\ManagedFileException;
 use Interop\Container\ContainerInterface;
 use Laminas\ServiceManager\Factory\FactoryInterface;
 
@@ -37,12 +38,27 @@ class ConfiguredThumbnailerFactory implements FactoryInterface
         $settings = $services->get('Omeka\Settings');
         $types = $config['thumbnails']['types'] ?? [];
         $metadataTypes = (array) ($settings->get('easyadmin_thumbnail_metadata_types') ?: []);
-        // The watermark is applied to all the thumbnails.
+        $logger = $services->get('Omeka\Logger');
+        try {
+            $watermark = $services->get('EasyAdmin\ThumbnailOverrides')->resolveWatermark(
+                fn () => $this->watermark($services)
+            );
+        } catch (\Throwable $e) {
+            // Provider exceptions can contain signed URLs. Do not silently
+            // publish unmarked files or interrupt ingestion of the original.
+            $logger->err(
+                'Cannot load the watermark asset. Thumbnails were not created: {reason}', // @translate
+                ['reason' => $e instanceof ManagedFileException ? $e->getMessage() : get_class($e)]
+            );
+            return $services->build(\Omeka\File\Thumbnailer\NoThumbnail::class);
+        }
+
         return new \EasyAdmin\File\Thumbnailer\Configured(
             $thumbnailer,
             array_intersect_key($types, array_flip($metadataTypes)),
-            $this->watermark($services),
-            $types
+            $watermark,
+            $types,
+            $logger
         );
     }
 
@@ -56,25 +72,31 @@ class ConfiguredThumbnailerFactory implements FactoryInterface
         }
         $override = $override ?: [];
         $assetId = (int) ($override['asset'] ?? $settings->get('easyadmin_thumbnail_watermark_asset'));
-        /** @var \Omeka\Entity\Asset $asset */
-        $asset = $assetId ? $services->get('Omeka\EntityManager')->find(\Omeka\Entity\Asset::class, $assetId) : null;
-        if (!$asset) {
+        if (!$assetId) {
             return null;
         }
+        /** @var \Omeka\Entity\Asset $asset */
+        $asset = $services->get('Omeka\EntityManager')->find(\Omeka\Entity\Asset::class, $assetId);
+        if (!$asset) {
+            throw new ManagedFileException('Watermark asset not found.');
+        }
         $config = $services->get('Config');
-        $basePath = $config['file_store']['local']['base_path'] ?: (OMEKA_PATH . '/files');
+        $thumbnails = $services->get('EasyAdmin\ManagedThumbnails');
         $cli = $services->get('Omeka\Cli');
         $convertPath = '';
         if (!extension_loaded('imagick')) {
             $imagemagickDir = $config['thumbnails']['thumbnailer_options']['imagemagick_dir'] ?? null;
             $convertPath = $imagemagickDir ? $cli->validateCommand($imagemagickDir, 'convert') : $cli->getCommandPath('convert');
         }
+        $opacity = (int) (($override['opacity'] ?? null) ?: $settings->get('easyadmin_thumbnail_watermark_opacity') ?: 25);
+        $size = (int) (($override['size'] ?? null) ?: $settings->get('easyadmin_thumbnail_watermark_size') ?: 80);
         return new \EasyAdmin\Stdlib\ThumbnailWatermark(
-            $basePath . '/asset/' . $asset->getFilename(),
-            (int) (($override['opacity'] ?? null) ?: $settings->get('easyadmin_thumbnail_watermark_opacity') ?: 25),
-            (int) (($override['size'] ?? null) ?: $settings->get('easyadmin_thumbnail_watermark_size') ?: 80),
+            $thumbnails->watermarkPath($asset),
+            $opacity,
+            $size,
             $cli,
-            (string) $convertPath
+            (string) $convertPath,
+            !$thumbnails->isLocal()
         );
     }
 }

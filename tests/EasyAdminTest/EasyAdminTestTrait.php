@@ -2,6 +2,7 @@
 
 namespace EasyAdminTest;
 
+use Omeka\Entity\Asset;
 use Omeka\Entity\User;
 
 /**
@@ -100,6 +101,43 @@ trait EasyAdminTestTrait
         $this->createdItems[] = $item->id();
 
         return $item;
+    }
+
+    /**
+     * Store a transparent PNG with a solid green center via the active store.
+     */
+    protected function createWatermarkAsset(): Asset
+    {
+        $image = imagecreatetruecolor(100, 100);
+        imagealphablending($image, false);
+        imagesavealpha($image, true);
+        imagefill($image, 0, 0, imagecolorallocatealpha($image, 0, 0, 0, 127));
+        imagefilledrectangle($image, 20, 20, 80, 80, imagecolorallocate($image, 0, 255, 0));
+        $temp = $this->getService('Omeka\File\TempFileFactory')->build();
+        try {
+            imagepng($image, $temp->getTempPath());
+            $temp->setSourceName('watermark.png');
+            $temp->storeAsset();
+            $asset = new Asset();
+            $asset->setName('watermark.png');
+            $asset->setStorageId($temp->getStorageId());
+            $asset->setMediaType($temp->getMediaType());
+            $asset->setExtension($temp->getExtension());
+            $this->getEntityManager()->persist($asset);
+            $this->getEntityManager()->flush();
+            return $asset;
+        } finally {
+            $temp->delete();
+        }
+    }
+
+    protected function assertGreenWatermark(string $path): void
+    {
+        $image = imagecreatefromjpeg($path);
+        $center = imagecolorat($image, intdiv(imagesx($image), 2), intdiv(imagesy($image), 2));
+        $this->assertGreaterThan(220, ($center >> 8) & 255);
+        $this->assertLessThan(35, $center >> 16);
+        $this->assertLessThan(35, $center & 255);
     }
 
     /**

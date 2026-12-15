@@ -182,6 +182,52 @@ class FileDerivativeTest extends AbstractHttpControllerTestCase
         $this->assertSame(filesize($path), (int) $media->getSize());
     }
 
+    public function testWatermarkOverrideAndFailurePreserveLocalFiles(): void
+    {
+        [$id] = $this->createMediaWithoutThumbnails(1);
+        $manager = $this->getEntityManager();
+        $media = $manager->find(Media::class, $id);
+        $original = $this->getBasePath() . '/original/' . $media->getFilename();
+        $image = imagecreatetruecolor(400, 200);
+        imagefill($image, 0, 0, imagecolorallocate($image, 10, 20, 180));
+        imagejpeg($image, $original);
+        $thumbnail = $this->getBasePath() . '/medium/' . $media->getStorageId() . '.jpg';
+        $asset = $this->createWatermarkAsset();
+        $path = $this->getBasePath() . '/asset/' . $asset->getFilename();
+        $this->files[] = $path;
+        $hash = hash_file('sha256', $path);
+        $args = [
+            'media_ids' => [$id],
+            'watermark' => 'custom',
+            'watermark_asset' => $asset->getId(),
+            'watermark_opacity' => 100,
+            'thumbnails_to_create' => 'missing',
+        ];
+        try {
+            $this->runDerivative($args);
+            $this->assertGreenWatermark($thumbnail);
+            $this->assertSame($hash, hash_file('sha256', $path));
+            $this->assertNull($this->getService('EasyAdmin\ThumbnailOverrides')->getWatermark());
+            $marked = hash_file('sha256', $thumbnail);
+
+            $this->runDerivative(['watermark' => 'none'] + $args);
+            $this->assertNotSame($marked, hash_file('sha256', $thumbnail));
+            $this->runDerivative($args);
+            $this->assertGreenWatermark($thumbnail);
+
+            $writer = new \Laminas\Log\Writer\Mock();
+            $this->getService('Omeka\Logger')->addWriter($writer);
+            unlink($path);
+            $this->runDerivative($args);
+            $this->assertSame($marked, hash_file('sha256', $thumbnail));
+            $this->assertTrue($manager->find(Media::class, $id)->hasThumbnails());
+            $this->assertStringContainsString('Cannot load the watermark asset', implode("\n", array_column($writer->events, 'message')));
+        } finally {
+            $manager->remove($manager->find(\Omeka\Entity\Asset::class, $asset->getId()));
+            $manager->flush();
+        }
+    }
+
     public function testMissingModeSkipsCompleteAndContinuesAfterUploadFailure(): void
     {
         $ids = $this->createMediaWithoutThumbnails(4);

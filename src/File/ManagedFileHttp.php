@@ -52,12 +52,12 @@ class ManagedFileHttp
         try {
             $status = $this->request($uri, 'GET', $write);
             if ($status !== 200) {
-                throw new ManagedFileException('Original download failed (HTTP ' . $status . ').', $status);
+                throw new ManagedFileException('Managed file download failed (HTTP ' . $status . ').', $status);
             }
             if (!fflush($stream) || !$bytes || ($size !== null && $bytes !== $size)
                 || ($hash && !hash_equals(strtolower($sha256), hash_final($hash)))
             ) {
-                throw new ManagedFileException('Empty, incomplete or incorrect original.');
+                throw new ManagedFileException('Empty, incomplete or incorrect managed file.');
             }
         } finally {
             fclose($stream);

@@ -2,6 +2,7 @@
 
 namespace EasyAdmin\File;
 
+use Omeka\Entity\Asset;
 use Omeka\Entity\Media;
 use Omeka\File\Store\Local;
 use Omeka\File\Store\StoreInterface;
@@ -29,6 +30,38 @@ class ManagedThumbnails
     public function isLocal(): bool
     {
         return $this->store instanceof Local;
+    }
+
+    /**
+     * Borrow a local asset or transfer ownership of a verified download to
+     * the caller. Never fall back to a local copy for a non-local store.
+     */
+    public function watermarkPath(Asset $asset): string
+    {
+        $key = 'asset/' . $asset->getFilename();
+        if ($this->isLocal()) {
+            $path = $this->store->getLocalPath($key);
+            if (!is_file($path) || !is_readable($path)) {
+                throw new ManagedFileException('Watermark asset is not readable.');
+            }
+            return $path;
+        }
+
+        $tempFile = $this->factory->build();
+        $path = $tempFile->getTempPath();
+        if (!$path) {
+            throw new ManagedFileException('Cannot allocate a temporary watermark file.');
+        }
+        try {
+            $this->http->download($this->store->getUri($key), $path, null, null);
+            if (strpos($tempFile->getMediaType(), 'image/') !== 0) {
+                throw new ManagedFileException('Watermark download is not an image.');
+            }
+            return $path;
+        } catch (\Throwable $e) {
+            @unlink($path);
+            throw $e;
+        }
     }
 
     /**

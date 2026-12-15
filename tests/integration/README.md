@@ -79,7 +79,17 @@ It checks public URLs, 800×400 and 400×200 JPEGs, 200×200 squares, storage
 IDs, original checksums, local absence and temporary cleanup. Moto logs
 should show HEAD 404 for the removed medium file followed by an original GET
 and derivative PUTs. The forced job itself should issue no HEAD probes.
-The temporary test directory and local reports can be discarded after review.
+
+The test also stores a transparent PNG as a remote asset. It checks the green
+center pixels on ingestion and on all three sizes after each job. Finally it
+deletes the PNG and checks that a new job logs the failure, leaves existing
+watermarked thumbnails intact and removes temporary files.
+
+For the four fixtures, expect seven successful asset GETs per adapter (four
+ingestions and one for each of the three jobs), followed by one failed GET
+for the entire job with the missing asset. Inspect them with
+`grep 'GET /easyadmin-test/asset/' "$work/moto.log"`. The temporary test
+directory and local reports can be discarded after review.
 
 This verifies the adapter path and upload behavior against Moto. In staging,
 also run the admin action with the normal background worker and a small set

@@ -45,18 +45,25 @@ class FileDerivative extends AbstractCheck
         $services = $this->getServiceLocator();
         $this->thumbnails = $services->get('EasyAdmin\ManagedThumbnails');
 
-        // Watermark specific to this task.
         $watermark = $this->getArg('watermark');
+        $override = null;
         if ($watermark === 'none') {
-            $services->get('EasyAdmin\ThumbnailOverrides')->setWatermark(false);
+            $override = false;
         } elseif ($watermark === 'custom') {
-            $services->get('EasyAdmin\ThumbnailOverrides')->setWatermark([
+            $override = [
                 'asset' => (int) $this->getArg('watermark_asset') ?: null,
                 'opacity' => (int) $this->getArg('watermark_opacity') ?: null,
                 'size' => (int) $this->getArg('watermark_size') ?: null,
-            ]);
+            ];
         }
+        $services->get('EasyAdmin\ThumbnailOverrides')->runWithWatermark($override, function () use ($override) {
+            // Explicitly changing or removing the watermark forces a rebuild.
+            $this->rebuild($override === null && $this->getArg('thumbnails_to_create') === 'missing');
+        });
+    }
 
+    protected function rebuild(bool $skipExisting): void
+    {
         $ingestersRebuild = $this->getArg('ingesters_rebuild');
         if (!is_array($ingestersRebuild) || !$ingestersRebuild) {
             $ingestersRebuild = ['has_original', 'iiif', 'iiif_presentation', 'oembed', 'url', 'youtube'];
@@ -111,10 +118,6 @@ class FileDerivative extends AbstractCheck
                 $criteria->andWhere($expr->orX(...$range));
             }
         }
-
-        // A specific watermark requires to recreate the existing thumbnails.
-        $skipExisting = $this->getArg('thumbnails_to_create') === 'missing'
-            && !in_array($watermark, ['none', 'custom'], true);
 
         $withoutThumbnails = $this->getArg('original_without_thumbnails');
         if ($withoutThumbnails) {

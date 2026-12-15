@@ -3,6 +3,8 @@
 namespace EasyAdmin\File\Thumbnailer;
 
 use EasyAdmin\Stdlib\ThumbnailWatermark;
+use Laminas\Log\LoggerInterface;
+use Omeka\File\Exception\CannotCreateThumbnailException;
 use Omeka\File\TempFile;
 use Omeka\File\Thumbnailer\ThumbnailerInterface;
 
@@ -14,6 +16,8 @@ use Omeka\File\Thumbnailer\ThumbnailerInterface;
  */
 class Configured implements ThumbnailerInterface
 {
+    protected ?LoggerInterface $logger;
+
     protected TempFile $source;
 
     protected ThumbnailerInterface $thumbnailer;
@@ -34,8 +38,10 @@ class Configured implements ThumbnailerInterface
         ThumbnailerInterface $thumbnailer,
         array $metadataTypes,
         ?ThumbnailWatermark $watermark = null,
-        array $watermarkTypes = []
+        array $watermarkTypes = [],
+        ?LoggerInterface $logger = null
     ) {
+        $this->logger = $logger;
         $this->thumbnailer = $thumbnailer;
         $this->metadataTypes = $metadataTypes;
         $this->watermark = $watermark;
@@ -59,7 +65,21 @@ class Configured implements ThumbnailerInterface
         $path = $this->thumbnailer->create($strategy, $constraint, $options + ['keep_metadata' => $keepMetadata]);
         $this->source->getEventManager()->trigger('easyadmin.thumbnail.created', $this->source, ['path' => $path]);
         if ($this->watermark && $this->isType($this->watermarkTypes, $strategy, $constraint, $options)) {
-            $this->watermark->apply($path);
+            try {
+                $applied = $this->watermark->apply($path);
+            } catch (\Throwable $e) {
+                $applied = false;
+            }
+            if (!$applied) {
+                // Core only knows the paths already returned by create().
+                if ($path !== $this->source->getTempPath()) {
+                    @unlink($path);
+                }
+                if ($this->logger) {
+                    $this->logger->err('Cannot apply the watermark. Thumbnails were not created.'); // @translate
+                }
+                throw new CannotCreateThumbnailException('Cannot apply the watermark.'); // @translate
+            }
         }
         return $path;
     }

@@ -23,13 +23,36 @@ class ThumbnailWatermark
 
     protected string $convertPath;
 
-    public function __construct(string $watermarkPath, int $opacity, int $size, ?Cli $cli = null, string $convertPath = '')
-    {
+    protected bool $temporary;
+
+    public function __construct(
+        string $watermarkPath,
+        int $opacity,
+        int $size,
+        ?Cli $cli = null,
+        string $convertPath = '',
+        bool $temporary = false
+    ) {
+        $this->temporary = $temporary;
         $this->watermarkPath = $watermarkPath;
         $this->opacity = max(1, min(100, $opacity));
         $this->size = max(1, min(100, $size));
         $this->cli = $cli;
         $this->convertPath = $convertPath;
+    }
+
+    public function release(): void
+    {
+        if ($this->temporary) {
+            @unlink($this->watermarkPath);
+            $this->temporary = false;
+        }
+    }
+
+    public function __destruct()
+    {
+        // Ordinary ingestion owns the file for a single thumbnailer.
+        $this->release();
     }
 
     public function apply(string $path): bool

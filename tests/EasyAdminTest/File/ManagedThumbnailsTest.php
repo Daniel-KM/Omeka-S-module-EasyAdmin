@@ -6,7 +6,10 @@ use EasyAdmin\File\ManagedFileException;
 use EasyAdmin\File\ManagedFileHttp;
 use EasyAdmin\File\ManagedThumbnails;
 use EasyAdmin\File\Thumbnailer\Configured;
+use EasyAdmin\Stdlib\ThumbnailOverrides;
+use EasyAdmin\Stdlib\ThumbnailWatermark;
 use Laminas\Log\Logger;
+use Omeka\Entity\Asset;
 use Omeka\File\Exception\CannotCreateThumbnailException;
 use Omeka\File\Store\Local;
 use Omeka\File\Store\StoreInterface;
@@ -113,6 +116,79 @@ class ManagedThumbnailsTest extends TestCase
         $store->method('getUri')->willReturnCallback(fn ($key) => 'https://store.test/' . $key . '?signature=a%2Bb');
         $store->expects($this->never())->method('delete');
         return $store;
+    }
+
+    public function testRemoteWatermarkReusedAndReleasedWhenJobThrows(): void
+    {
+        $asset = new Asset();
+        $asset->setStorageId('mark');
+        $asset->setExtension('png');
+        $service = $this->service($this->remote());
+        $this->http->expects($this->once())->method('request')
+            ->willReturnCallback(function ($uri, $method, $write) {
+                $this->assertSame('https://store.test/asset/mark.png?signature=a%2Bb', $uri);
+                $this->assertSame('GET', $method);
+                ob_start();
+                imagepng(imagecreatetruecolor(20, 20));
+                $write(null, ob_get_clean());
+                return 200;
+            });
+        $overrides = new ThumbnailOverrides();
+        $overrides->setWatermark(false);
+        $path = null;
+        $build = function () use ($service, $asset, &$path) {
+            $path = $service->watermarkPath($asset);
+            return new ThumbnailWatermark($path, 25, 80, null, '', true);
+        };
+        try {
+            $overrides->runWithWatermark(null, function () use ($overrides, $build, &$path) {
+                $first = $overrides->resolveWatermark($build);
+                $this->assertSame($first, $overrides->resolveWatermark($build));
+                $this->assertFileExists($path);
+                throw new \RuntimeException('Interrupted');
+            });
+            $this->fail('The exception should propagate.');
+        } catch (\RuntimeException $e) {
+            $this->assertSame('Interrupted', $e->getMessage());
+        }
+        $this->assertFileDoesNotExist($path);
+        $this->assertFalse($overrides->getWatermark());
+    }
+
+    /** @dataProvider invalidWatermarks */
+    public function testRemoteWatermarkFailureCleansTemporaryFile(int $status): void
+    {
+        $asset = new Asset();
+        $asset->setStorageId('mark');
+        $asset->setExtension('png');
+        $this->http->method('request')->willReturnCallback(function ($uri, $method, $write) use ($status) {
+            $write(null, '<html>Access denied</html>');
+            return $status;
+        });
+        $this->expectException(ManagedFileException::class);
+        $this->service($this->remote())->watermarkPath($asset);
+    }
+
+    public function invalidWatermarks(): array
+    {
+        return [[200], [403], [404]];
+    }
+
+    public function testFailedOverlayDiscardsUnmarkedThumbnail(): void
+    {
+        $types = ['custom' => ['strategy' => 'default', 'constraint' => 80]];
+        $mark = $this->createMock(ThumbnailWatermark::class);
+        $mark->expects($this->once())->method('apply')->willReturn(false);
+        $this->thumbnailer->method('create')->willReturnCallback(fn () => $this->derivative());
+        $configured = new Configured($this->thumbnailer, [], $mark, $types);
+        $source = new TempFile($this->dir, [], $this->remote(), $this->createMock(ThumbnailManager::class), new Validator());
+        $configured->setSource($source);
+        $this->expectException(CannotCreateThumbnailException::class);
+        try {
+            $configured->create('default', 80);
+        } finally {
+            $source->delete();
+        }
     }
 
     public function testMissingCustomDerivativeAndRangeFallback(): void
