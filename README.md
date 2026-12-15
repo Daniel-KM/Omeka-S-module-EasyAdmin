@@ -191,14 +191,16 @@ many media is displayed quickly, in admin and in sites. A theme can still choose
 another behavior for its own thumbnails. The lazy loading can be disabled in
 main settings, with the option "Load all thumbnails at once".
 
-### Rebuild thumbnails from local or cloud storage
+### Rebuild thumbnails from local or Anycloud / S3 storage
 
 In **Check and fix**, choose **Thumbnails (derivatives) → Rebuild** and
 select **Stored originals (any ingester)**. This includes files imported by
-BulkImport or FileSideload. Only the managed original is needed. 
+BulkImport or FileSideload.
 
 Each worker needs room in Omeka's `temp_dir` for one original, its derivatives
-and thumbnailer working space. The job cleans up its temporary files on normal completion and exceptions.
+and thumbnailer working space. The job cleans up its temporary files on normal completion and exceptions. 
+
+Size temporary storage according to the largest original and estimated thumbnail size. Thumbnail regeneration job processes media files sequentially and cleans up temporary files after each media record.
 
 
 ### Quality and metadata of thumbnails
