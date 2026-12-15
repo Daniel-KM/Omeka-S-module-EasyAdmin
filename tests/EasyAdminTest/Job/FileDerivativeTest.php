@@ -2,8 +2,12 @@
 
 namespace EasyAdminTest\Job;
 
+use EasyAdmin\File\ManagedThumbnails;
 use EasyAdmin\Job\FileDerivative;
+use EasyAdmin\Job\FileDerivativeBulkUpload;
 use EasyAdminTest\EasyAdminTestTrait;
+use Omeka\Entity\Job;
+use Omeka\Entity\Media;
 use Omeka\Test\AbstractHttpControllerTestCase;
 
 /**
@@ -98,6 +102,193 @@ class FileDerivativeTest extends AbstractHttpControllerTestCase
         $this->assertTrue($ended);
         sort($processed);
         $this->assertSame($mediaIds, $processed);
+    }
+
+    private function runDerivative(array $args, bool $stop = false): void
+    {
+        $manager = $this->getEntityManager();
+        $job = new Job();
+        $job->setClass(FileDerivative::class);
+        $job->setStatus($stop ? Job::STATUS_STOPPING : Job::STATUS_IN_PROGRESS);
+        $job->setArgs($args + ['ingesters_rebuild' => ['has_original']]);
+        $manager->persist($job);
+        $manager->flush();
+        $instance = new class($job, $this->getApplicationServiceLocator()) extends FileDerivative {
+            public function report(): ?string
+            {
+                return $this->filepath;
+            }
+        };
+        try {
+            $instance->perform();
+        } finally {
+            if ($instance->report()) {
+                $this->files[] = $instance->report();
+            }
+            $manager->remove($manager->merge($job));
+            $manager->flush();
+            $manager->clear();
+        }
+    }
+
+    private function mockThumbnails(): ManagedThumbnails
+    {
+        $thumbnails = $this->createMock(ManagedThumbnails::class);
+        $services = $this->getApplicationServiceLocator();
+        $override = $services->getAllowOverride();
+        $services->setAllowOverride(true);
+        $services->setService('EasyAdmin\ManagedThumbnails', $thumbnails);
+        $services->setAllowOverride($override);
+        return $thumbnails;
+    }
+
+    public function testLocalPngRebuildPreservesOriginalMetadataAndRepairsOneMissingJpeg(): void
+    {
+        [$id] = $this->createMediaWithoutThumbnails(1);
+        $manager = $this->getEntityManager();
+        $media = $manager->find(Media::class, $id);
+        $storageId = $media->getStorageId();
+        $media->setExtension('png');
+        $media->setMediaType('image/png');
+        $media->setSource('https://staging.invalid/old.jpg');
+        $path = $this->getBasePath() . '/original/' . $media->getFilename();
+        $this->files[] = $path;
+        imagepng(imagecreatetruecolor(60, 30), $path);
+        $hash = hash_file('sha256', $path);
+        $media->setSha256($hash);
+        $media->setSize(filesize($path));
+        $manager->flush();
+
+        $medium = $this->getBasePath() . '/medium/' . $storageId . '.jpg';
+        $args = ['media_ids' => [$id], 'thumbnails_to_create' => 'missing'];
+        $this->runDerivative($args);
+        $this->assertTrue($manager->find(Media::class, $id)->hasThumbnails());
+        $this->assertSame('image/jpeg', getimagesize($medium)['mime']);
+        unlink($medium);
+        $this->runDerivative($args);
+        $this->assertSame('image/jpeg', getimagesize($medium)['mime']);
+        file_put_contents($medium, 'old');
+        $this->runDerivative($args);
+        $this->assertSame('old', file_get_contents($medium));
+        $this->runDerivative(['thumbnails_to_create' => 'all'] + $args);
+        $this->assertSame('image/jpeg', getimagesize($medium)['mime']);
+        $this->assertSame($hash, hash_file('sha256', $path));
+        $media = $manager->find(Media::class, $id);
+        $this->assertSame($storageId, $media->getStorageId());
+        $this->assertSame('png', $media->getExtension());
+        $this->assertSame('image/png', $media->getMediaType());
+        $this->assertSame('https://staging.invalid/old.jpg', $media->getSource());
+        $this->assertSame($hash, $media->getSha256());
+        $this->assertSame(filesize($path), (int) $media->getSize());
+    }
+
+    public function testMissingModeSkipsCompleteAndContinuesAfterUploadFailure(): void
+    {
+        $ids = $this->createMediaWithoutThumbnails(4);
+        $manager = $this->getEntityManager();
+        $storageIds = [];
+        foreach ($ids as $i => $id) {
+            $media = $manager->find(Media::class, $id);
+            $media->setHasThumbnails($i !== 2);
+            $media->setSource('https://staging.invalid/wrong-extension.png');
+            $media->setSize(123);
+            $media->setSha256(str_repeat('a', 64));
+            $storageIds[] = $media->getStorageId();
+        }
+        $manager->flush();
+        $thumbnails = $this->mockThumbnails();
+        $thumbnails->expects($this->exactly(4))->method('hasAll')->willReturn(true, false, false, false);
+        $attempts = [];
+        $thumbnails->method('regenerateMedia')->willReturnCallback(function ($media) use (&$attempts) {
+            $attempts[] = $media->getId();
+            if (count($attempts) < 3) {
+                throw new \RuntimeException('Storage failure');
+            }
+            return true;
+        });
+        $this->runDerivative(['media_ids' => $ids, 'thumbnails_to_create' => 'missing']);
+        $this->assertSame(array_slice($ids, 1), $attempts);
+        foreach ($ids as $i => $id) {
+            $media = $manager->find(Media::class, $id);
+            $this->assertSame($i !== 2, $media->hasThumbnails());
+            $this->assertTrue($media->hasOriginal());
+            $this->assertSame($storageIds[$i], $media->getStorageId());
+            $this->assertSame('upload', $media->getIngester());
+            $this->assertSame('file', $media->getRenderer());
+            $this->assertSame('jpg', $media->getExtension());
+            $this->assertSame('image/jpeg', $media->getMediaType());
+            $this->assertSame(123, (int) $media->getSize());
+            $this->assertSame(str_repeat('a', 64), $media->getSha256());
+        }
+    }
+
+    public function testForcedModeFiltersAndCancellation(): void
+    {
+        $ids = $this->createMediaWithoutThumbnails(3);
+        $manager = $this->getEntityManager();
+        $manager->find(Media::class, $ids[0])->setHasThumbnails(true);
+        $manager->flush();
+        $thumbnails = $this->mockThumbnails();
+        $thumbnails->expects($this->never())->method('hasAll');
+        $attempts = [];
+        $thumbnails->method('regenerateMedia')->willReturnCallback(function ($media) use (&$attempts) {
+            $attempts[] = $media->getId();
+            return true;
+        });
+        $args = ['media_ids' => [$ids[0], $ids[1]], 'thumbnails_to_create' => 'all'];
+        $this->runDerivative($args, true);
+        $this->assertSame([], $attempts);
+        $this->runDerivative($args + ['original_without_thumbnails' => true]);
+        $this->assertSame([$ids[1]], $attempts);
+        $this->runDerivative($args);
+        $this->assertSame([$ids[1], $ids[0], $ids[1]], $attempts);
+    }
+
+    public function testDeferredBulkUpload(): void
+    {
+        $ids = $this->createMediaWithoutThumbnails(2);
+        $manager = $this->getEntityManager();
+        foreach ($ids as $id) {
+            $media = $manager->find(Media::class, $id);
+            $media->setIngester('bulk_upload');
+        }
+        $manager->flush();
+        $this->mockThumbnails()->expects($this->exactly(2))->method('regenerateMedia')->willReturn(false, true);
+        $job = new Job();
+        $job->setArgs(['item_id' => $media->getItem()->getId(), 'ingester' => 'bulk_upload', 'only_missing' => true]);
+        (new FileDerivativeBulkUpload($job, $this->getApplicationServiceLocator()))->perform();
+        $manager->clear();
+        $flags = [];
+        foreach ($ids as $id) {
+            $media = $manager->find(Media::class, $id);
+            $this->assertSame('bulk_uploaded', $media->getIngester());
+            $flags[] = $media->hasThumbnails();
+        }
+        $this->assertEqualsCanonicalizing([false, true], $flags);
+    }
+
+    public function testWithoutOriginalKeepsIngesterSpecificDownload(): void
+    {
+        [$id] = $this->createMediaWithoutThumbnails(1);
+        $manager = $this->getEntityManager();
+        $media = $manager->find(Media::class, $id);
+        $media->setHasOriginal(false);
+        $media->setIngester('youtube');
+        $media->setData(['id' => 'test']);
+        $manager->flush();
+        $temp = $this->getService('Omeka\File\TempFileFactory')->build();
+        $path = $temp->getTempPath();
+        $downloader = $this->createMock(\Omeka\File\Downloader::class);
+        $downloader->expects($this->once())->method('download')
+            ->with('https://img.youtube.com/vi/test/0.jpg')->willReturn($temp);
+        $this->getApplicationServiceLocator()->setService('Omeka\File\Downloader', $downloader);
+        $thumbnails = $this->mockThumbnails();
+        $thumbnails->expects($this->never())->method('regenerateMedia');
+        $thumbnails->expects($this->once())->method('storeThumbnails')
+            ->with($temp, $media->getStorageId())->willReturn(true);
+        $this->runDerivative(['media_ids' => [$id], 'ingesters_rebuild' => ['youtube']]);
+        $this->assertFileDoesNotExist($path);
+        $this->assertTrue($manager->find(Media::class, $id)->hasThumbnails());
     }
 
     /**

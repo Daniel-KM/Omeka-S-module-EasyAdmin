@@ -191,6 +191,68 @@ many media is displayed quickly, in admin and in sites. A theme can still choose
 another behavior for its own thumbnails. The lazy loading can be disabled in
 main settings, with the option "Load all thumbnails at once".
 
+### Rebuild thumbnails from local or cloud storage
+
+In **Check and fix**, choose **Thumbnails (derivatives) → Rebuild** and
+select **Stored originals (any ingester)**. This includes files imported by
+BulkImport or FileSideload. Only the managed original is needed. The separate
+**Rebuild via terminal** tool scans local directories and cannot rebuild a
+cloud collection.
+
+- **Only missing thumbnails** checks each configured `<type>/<storage-id>.jpg`
+  until a missing file is found, even for PNG, PDF and TIFF originals. A
+  missing type triggers a rebuild of the entire set. A complete set skips
+  downloading the original.
+- **All thumbnails** replaces the set without probing the derivatives. Use
+  this after changing dimensions, thumbnailers or supported formats. A job
+  watermark override also forces regeneration.
+- **Only originals marked without thumbnails in database** restricts the
+  media selection. Leave it unchecked to find individual missing files when
+  the database flag is still true. Choose **All thumbnails** to repair a
+  false flag when all files already exist.
+
+No EasyAdmin configuration or migration is required. Local stores use their
+own paths, including a custom `file_store.local.base_path`. Other stores
+must provide direct HTTP(S) URLs via `getUri()` and the PHP CLI worker needs
+the cURL extension. The worker must be able to GET originals, check
+derivatives and write replacements through Omeka. AnyCloud 3.2.1 returns
+public URLs for S3, including Wasabi and, in the Allas fork, CSC Allas.
+Check that the configured endpoint returns usable URLs without redirects.
+A store-supplied signed URL is used as issued and must permit the requested
+method. EasyAdmin does not sign S3 requests or read provider credentials.
+Private objects requiring authenticated reads are unsupported with these
+AnyCloud versions. Keep bucket security policies in place. A future AnyCloud
+extension could expose optional public `readStream($key)` and
+`fileExists($key)` methods backed by its existing Flysystem instance,
+throwing on ambiguous errors.
+
+Remote checks use HEAD, with a bounded range GET for HTTP 405/501. Only a
+404 confirms absence. A 403 can mean lack of access even for a missing key.
+Inconclusive checks, throttling, timeouts and failed downloads are reported
+as failures for that record. Fix access or wait for recovery before retrying.
+The job makes no automatic retries. Connection, probe and original transfer
+limits are 10, 30 and 1800 seconds respectively. TLS verification stays on.
+Use HTTPS for production. A cache or CDN must reflect current object state.
+
+Each worker needs room in Omeka's `temp_dir` for one original, its derivatives
+and thumbnailer working space. Downloads stream to a unique file and are
+checked against recorded size and SHA-256 when available. The job cleans up
+its temporary files on normal completion and exceptions. Cancellation is
+checked between records. A hard process kill can leave temporary files.
+Keep the local report directory writable. In reports a blank **Exists**
+means original availability was not established.
+
+Generation uses Omeka's configured thumbnailer and active store. No original
+is re-uploaded. Existing flags survive failures. Uploads are independent of
+database transactions, so a failed write may leave a mix of old and new
+images. Rerun **All thumbnails** for affected IDs after correcting the
+problem. Avoid overlapping jobs on the same IDs. EasyAdmin's separate
+post-processing of IPTC/XMP fields requires local thumbnails, and watermark
+assets must still be locally available. Media without stored originals use
+their existing ingester-specific sources.
+
+See [the disposable S3 integration test](tests/integration/README.md).
+
 ### Quality and metadata of thumbnails
 
 With the thumbnailers ImageMagick, Imagick, GD and Vips (module [Vips]), the

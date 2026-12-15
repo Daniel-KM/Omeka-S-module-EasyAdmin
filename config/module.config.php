@@ -21,6 +21,7 @@ return [
             'Omeka\HttpClient' => Service\HttpClientFactory::class,
             'EasyAdmin\File\Thumbnailer\Configured' => Service\File\Thumbnailer\ConfiguredThumbnailerFactory::class,
             'EasyAdmin\JobLogCounter' => Service\Stdlib\JobLogCounterFactory::class,
+            'EasyAdmin\ManagedThumbnails' => Service\File\ManagedThumbnailsFactory::class,
             'EasyAdmin\ThumbnailMetadata' => Service\Stdlib\ThumbnailMetadataFactory::class,
         ],
         'delegators' => [

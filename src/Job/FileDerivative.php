@@ -3,6 +3,8 @@
 namespace EasyAdmin\Job;
 
 use Doctrine\Common\Collections\Criteria;
+use EasyAdmin\File\ManagedFileException;
+use EasyAdmin\File\ManagedThumbnails;
 
 /**
  * Create thumbnails/derivatives for media files.
@@ -22,6 +24,8 @@ class FileDerivative extends AbstractCheck
      */
     const SQL_LIMIT = 25;
 
+    protected ManagedThumbnails $thumbnails;
+
     protected $columns = [
         'item' => 'Item', // @translate
         'media' => 'Media', // @translate
@@ -38,18 +42,8 @@ class FileDerivative extends AbstractCheck
 
         parent::perform();
 
-        /**
-         * @var \Omeka\File\TempFileFactory $tempFileFactory
-         */
         $services = $this->getServiceLocator();
-        $tempFileFactory = $services->get('Omeka\File\TempFileFactory');
-        /** @var \EasyAdmin\Stdlib\ThumbnailMetadata $thumbnailMetadata */
-        $thumbnailMetadata = $services->get('EasyAdmin\ThumbnailMetadata');
-        $mediaAdapter = $services->get('Omeka\ApiAdapterManager')->get('media');
-
-        $basePath = $this->config['file_store']['local']['base_path'] ?: (OMEKA_PATH . '/files');
-
-        $types = array_keys($this->config['thumbnails']['types']);
+        $this->thumbnails = $services->get('EasyAdmin\ManagedThumbnails');
 
         // Watermark specific to this task.
         $watermark = $this->getArg('watermark');
@@ -67,11 +61,8 @@ class FileDerivative extends AbstractCheck
         if (!is_array($ingestersRebuild) || !$ingestersRebuild) {
             $ingestersRebuild = ['has_original', 'iiif', 'iiif_presentation', 'oembed', 'url', 'youtube'];
         }
-        $rebuildLocal = in_array('has_original', $ingestersRebuild, true);
+        $rebuildManaged = in_array('has_original', $ingestersRebuild, true);
         $ingestersNoOriginal = array_values(array_diff($ingestersRebuild, ['has_original']));
-
-        // TODO Add a check job or merge with files check.
-        // $fix = true;
 
         // Prepare the list of medias.
 
@@ -137,35 +128,53 @@ class FileDerivative extends AbstractCheck
             ->orderBy(['id' => 'ASC'])
             ->setMaxResults(self::SQL_LIMIT);
 
-        $collection = $rebuildLocal ? $this->mediaRepository->matching($criteria) : null;
+        $collection = $rebuildManaged ? $this->mediaRepository->matching($criteria) : null;
         $totalToProcess = $collection ? $collection->count() : 0;
 
-        if (empty($totalToProcess)) {
-            if ($rebuildLocal) {
-                $this->logger->info(
-                    'No media to process for creation of derivative files (on a total of {total} medias). You may check your query.', // @translate
-                    ['total' => $totalResources]
-                );
-            }
-            if (!$ingestersNoOriginal) {
-                return;
-            }
+        if ($totalToProcess) {
+            $this->processManagedMedia($criteria, $skipExisting, $totalToProcess, $totalResources);
+        } elseif ($rebuildManaged) {
+            $this->logger->info(
+                'No media to process for creation of derivative files (on a total of {total} medias). You may check your query.', // @translate
+                ['total' => $totalResources]
+            );
         }
 
-        if ($rebuildLocal && $totalToProcess) {
+        if ($ingestersNoOriginal) {
+            $this->processMediaWithoutOriginal(
+                $ingestersNoOriginal,
+                $skipExisting,
+                $itemSets,
+                $mediaIds
+            );
+        }
+
+        $entityTypes = $this->getArg('entity_types') ?: ['media'];
+        if (in_array('digital_objects', $entityTypes, true)) {
+            $this->processDigitalObjects($skipExisting);
+            $this->processDigitalObjectsWithoutOriginal($skipExisting);
+        }
+
+        $this->finalizeOutput();
+    }
+
+    protected function processManagedMedia(Criteria $criteria, bool $skipExisting, int $totalToProcess, int $totalResources): void
+    {
+        $services = $this->getServiceLocator();
+        /** @var \EasyAdmin\Stdlib\ThumbnailMetadata $thumbnailMetadata */
+        $thumbnailMetadata = $services->get('EasyAdmin\ThumbnailMetadata');
+        $mediaAdapter = $services->get('Omeka\ApiAdapterManager')->get('media');
+
         $this->logger->info(
             'Processing creation of derivative files of {total_process} medias (on a total of {total} medias).', // @translate
             ['total_process' => $totalToProcess, 'total' => $totalResources]
         );
-
-        // Do the process.
 
         $translator = $this->getServiceLocator()->get('MvcTranslator');
         $yes = $translator->translate('Yes'); // @translate
         $no = $translator->translate('No'); // @translate
         $skipped = $translator->translate('Skipped'); // @translate
         $notReadable = $translator->translate('Not readable'); // @translate
-        $notWriteable = $translator->translate('Not writeable'); // @translate
         $failed = $translator->translate('Failed'); // @translate
 
         // A job killed by the server is resumed by the module Job Queue.
@@ -197,9 +206,10 @@ class FileDerivative extends AbstractCheck
             foreach ($medias as $key => $media) {
                 if ($this->shouldStop()) {
                     $this->logger->warn(
-                        'The job "Derivative Images" was stopped: {count]/{total} resources processed.', // @translate
+                        'The job "Derivative Images" was stopped: {count}/{total} resources processed.', // @translate
                         ['count' => $offset + $key, 'total' => $totalToProcess]
                     );
+                    $this->entityManager->flush();
                     break 2;
                 }
 
@@ -213,98 +223,49 @@ class FileDerivative extends AbstractCheck
                     'fixed' => '',
                 ];
 
-                // Thumbnails are created only if the original file exists.
-                $filename = $media->getFilename();
-                $sourcePath = $basePath . '/original/' . $filename;
-
-                if (!file_exists($sourcePath)) {
-                    $this->logger->warn(
-                        'Media #{media_id} ({index}/{total}): the original file "{filename}" does not exist.', // @translate
-                        ['media_id' => $media->getId(), 'index' => $offset + $key + 1, 'total' => $totalToProcess, 'filename' => $filename]
-                    );
-                    $row['exists'] = $no;
-                    $this->writeRow($row);
-                    continue;
-                }
-
-                if (!is_readable($sourcePath)) {
-                    $this->logger->warn(
-                        'Media #{media_id} ({index}/{total}): the original file "{filename}" is not readable.', // @translate
-                        ['media_id' => $media->getId(), 'index' => $offset + $key + 1, 'total' => $totalToProcess, 'filename' => $filename]
-                    );
-                    $row['exists'] = $notReadable;
-                    $this->writeRow($row);
-                    continue;
-                }
-
-                // Check if the current files are writeable.
-                // If one of the thumbnails are missing, recreate all.
-                // If all thumbnails exist and option is to create only missing, skip the media.
-                $missingThumbnail = false;
-                foreach ($types as $type) {
-                    $derivativePath = $basePath . '/' . $type . '/' . $filename;
-                    if (!file_exists($derivativePath)) {
-                        $missingThumbnail = true;
-                    } elseif (!is_writeable($derivativePath)) {
-                        $this->logger->warn(
-                            'Media #{media_id} ({index}/{total}): derivative file "{filename}" is not writeable (type "{type}").', // @translate
-                            ['media_id' => $media->getId(), 'index' => $offset + $key + 1, 'total' => $totalToProcess, 'filename' => $filename, 'type' => $type]
-                        );
-                        $row['exists'] = $notWriteable;
-                        $this->writeRow($row);
-                        continue 2;
-                    }
-                }
-
-                // Skip if all thumbnails exist and we only want to create missing ones.
-                if (!$missingThumbnail && $skipExisting) {
-                    $row['exists'] = $yes;
-                    $row['has_thumbnails'] = $yes;
-                    $row['fixed'] = $skipped;
-                    $this->writeRow($row);
-                    ++$totalExisting;
-                    continue;
-                }
-
-                $this->logger->info(
-                    'Media #{media_id} ({index}/{total}): creating derivative files.', // @translate
-                    ['media_id' => $media->getId(), 'index' => $offset + $key + 1, 'total' => $totalToProcess]
-                );
-
-                $tempFile = $tempFileFactory->build();
-                $tempFile->setTempPath($sourcePath);
-                $tempFile->setStorageId($media->getStorageId());
-                $tempFile->setSourceName($media->getSource());
-
-                // Update other data: as long as the sha256 is good, the file is
-                // good so there is not problem to update base data.
-                $toFlush = false;
-
-                $current = $media->getExtension();
-                $new = $tempFile->getExtension();
-                $toFlush = $toFlush || mb_strtolower((string) $current) !== mb_strtolower((string) $new);
-                $media->setExtension($new);
-
-                $current = $media->getMediaType();
-                $new = $tempFile->getMediaType();
-                $toFlush = $toFlush || $current !== $new;
-                $media->setMediaType($new);
-
-                $current = $media->getSize();
-                $new = $tempFile->getSize();
-                $toFlush = $toFlush || $current !== $new;
-                $media->setSize($new);
-
-                $hasOriginal = $media->hasOriginal();
-                $toFlush = $toFlush || !$hasOriginal;
-                $media->setHasOriginal(true);
-
+                ++$totalProcessed;
                 $hasThumbnails = $media->hasThumbnails();
-                $result = $tempFile->storeThumbnails();
-                $toFlush = $toFlush || $hasThumbnails !== $result;
-                $media->setHasThumbnails($result);
+                $row['has_thumbnails'] = $hasThumbnails ? $yes : $no;
+                $context = ['media_id' => $media->getId(), 'index' => $offset + $key + 1, 'total' => $totalToProcess];
+                try {
+                    if (!$media->getStorageId()) {
+                        throw new ManagedFileException('Missing storage ID.');
+                    }
+                    if ($skipExisting && $this->thumbnails->hasAll($media->getStorageId())) {
+                        // The original was not checked. Leave its column blank.
+                        $row['has_thumbnails'] = $yes;
+                        $row['fixed'] = $skipped;
+                        $this->writeRow($row);
+                        ++$totalExisting;
+                        continue;
+                    }
+                    $this->logger->info(
+                        'Media #{media_id} ({index}/{total}): creating derivative files.', // @translate
+                        $context
+                    );
+                    $result = $this->thumbnails->regenerateMedia($media);
+                } catch (\Throwable $e) {
+                    // Provider exceptions may contain credentials or signed URLs.
+                    $this->logger->warn(
+                        'Media #{media_id} ({index}/{total}): derivative creation failed: {reason}', // @translate
+                        $context + ['reason' => $e instanceof ManagedFileException ? $e->getMessage() : get_class($e)]
+                    );
+                    if ($e instanceof ManagedFileException && $e->getCode()) {
+                        $row['exists'] = $e->getCode() === 404 ? $no : $notReadable;
+                    }
+                    $row['fixed'] = $failed;
+                    $this->writeRow($row);
+                    ++$totalFailed;
+                    continue;
+                }
 
-                if ($result && $thumbnailMetadata->hasTerms()) {
+                // Only change the flag after the complete set has been written.
+                if ($result && !$hasThumbnails) {
+                    $media->setHasThumbnails(true);
+                    $this->entityManager->persist($media);
+                }
+
+                if ($result && $this->thumbnails->isLocal() && $thumbnailMetadata->hasTerms()) {
                     try {
                         $thumbnailMetadata->write($mediaAdapter->getRepresentation($media));
                     } catch (\Throwable $e) {
@@ -313,10 +274,6 @@ class FileDerivative extends AbstractCheck
                             ['media_id' => $media->getId(), 'message' => $e->getMessage()]
                         );
                     }
-                }
-
-                if ($toFlush) {
-                    $this->entityManager->persist($media);
                 }
 
                 if ($result) {
@@ -334,11 +291,8 @@ class FileDerivative extends AbstractCheck
                 }
 
                 $row['exists'] = $yes;
-                $row['has_thumbnails'] = $hasThumbnails ? $yes : $no;
                 $row['fixed'] = $result ? $yes : $failed;
                 $this->writeRow($row);
-
-                ++$totalProcessed;
 
                 // Avoid memory issue.
                 unset($media);
@@ -381,26 +335,6 @@ class FileDerivative extends AbstractCheck
                 ['count' => $totalProcessed, 'total' => $totalToProcess, 'skipped' => $totalToProcess - $totalProcessed, 'succeed' => $totalSucceed, 'failed' => $totalFailed]
             );
         }
-        }
-
-        if ($ingestersNoOriginal) {
-            $this->processMediaWithoutOriginal(
-                $ingestersNoOriginal,
-                $basePath,
-                $types,
-                $skipExisting,
-                $itemSets,
-                $mediaIds
-            );
-        }
-
-        $entityTypes = $this->getArg('entity_types') ?: ['media'];
-        if (in_array('digital_objects', $entityTypes, true)) {
-            $this->processDigitalObjects($basePath, $types, $skipExisting, $tempFileFactory);
-            $this->processDigitalObjectsWithoutOriginal($basePath, $types, $skipExisting);
-        }
-
-        $this->finalizeOutput();
     }
 
     /**
@@ -410,12 +344,8 @@ class FileDerivative extends AbstractCheck
      * dedicated repository. Skipped silently if the module/table is not
      * available.
      */
-    protected function processDigitalObjects(
-        string $basePath,
-        array $types,
-        bool $skipExisting,
-        \Omeka\File\TempFileFactory $tempFileFactory
-    ): void {
+    protected function processDigitalObjects(bool $skipExisting): void
+    {
         $doClass = 'DigitalObject\\Entity\\DigitalObject';
         if (!class_exists('DigitalObject\Module', false)) {
             return;
@@ -466,6 +396,7 @@ class FileDerivative extends AbstractCheck
 
             foreach ($items as $key => $entity) {
                 if ($this->shouldStop()) {
+                    $this->entityManager->flush();
                     break 2;
                 }
 
@@ -477,40 +408,24 @@ class FileDerivative extends AbstractCheck
                 }
 
                 $filename = $storageId . ($extension !== '' ? '.' . $extension : '');
-                $sourcePath = $basePath . '/original/' . $filename;
-                if (!file_exists($sourcePath) || !is_readable($sourcePath)) {
+                try {
+                    if ($skipExisting && $entity->hasThumbnails() && $this->thumbnails->hasAll($storageId)) {
+                        ++$existing;
+                        continue;
+                    }
+                    $result = $this->thumbnails->regenerate($storageId, $filename);
+                } catch (\Throwable $e) {
                     $this->logger->warn(
-                        'DigitalObject #{id}: original file "{filename}" missing or not readable.', // @translate
-                        ['id' => $entity->getId(), 'filename' => $filename]
+                        'DigitalObject #{id}: derivative creation failed: {reason}', // @translate
+                        ['id' => $entity->getId(), 'reason' => $e instanceof ManagedFileException ? $e->getMessage() : get_class($e)]
                     );
                     ++$failed;
                     continue;
                 }
 
-                if ($skipExisting && $entity->hasThumbnails()) {
-                    $allExist = true;
-                    foreach ($types as $type) {
-                        if (!file_exists($basePath . '/' . $type . '/' . $storageId . '.jpg')) {
-                            $allExist = false;
-                            break;
-                        }
-                    }
-                    if ($allExist) {
-                        ++$existing;
-                        continue;
-                    }
-                }
-
-                $tempFile = $tempFileFactory->build();
-                $tempFile->setTempPath($sourcePath);
-                $tempFile->setStorageId($storageId);
-                $tempFile->setSourceName($entity->getSource());
-
-                $result = $tempFile->storeThumbnails();
-                $entity->setHasThumbnails((bool) $result);
-                $this->entityManager->persist($entity);
-
                 if ($result) {
+                    $entity->setHasThumbnails(true);
+                    $this->entityManager->persist($entity);
                     ++$succeed;
                     $this->logger->info(
                         'DigitalObject #{id} ({index}/{total}): derivative files created.', // @translate
@@ -546,11 +461,8 @@ class FileDerivative extends AbstractCheck
      * digital object data (raw info.json for IIIF Image, manifest thumbnail for
      * IIIF Presentation).
      */
-    protected function processDigitalObjectsWithoutOriginal(
-        string $basePath,
-        array $types,
-        bool $skipExisting
-    ): void {
+    protected function processDigitalObjectsWithoutOriginal(bool $skipExisting): void
+    {
         $doClass = 'DigitalObject\\Entity\\DigitalObject';
         if (!class_exists('DigitalObject\Module', false)) {
             return;
@@ -599,6 +511,7 @@ class FileDerivative extends AbstractCheck
 
             foreach ($items as $entity) {
                 if ($this->shouldStop()) {
+                    $this->entityManager->flush();
                     break 2;
                 }
 
@@ -608,54 +521,30 @@ class FileDerivative extends AbstractCheck
                     continue;
                 }
 
-                if ($skipExisting && $entity->hasThumbnails()) {
-                    $allExist = true;
-                    foreach ($types as $type) {
-                        if (!file_exists($basePath . '/' . $type . '/' . $storageId . '.jpg')) {
-                            $allExist = false;
-                            break;
-                        }
-                    }
-                    if ($allExist) {
+                try {
+                    if ($skipExisting && $entity->hasThumbnails() && $this->thumbnails->hasAll($storageId)) {
                         ++$existing;
                         continue;
                     }
+                    $url = $this->getThumbnailUrlForDigitalObject($entity);
+                    $result = $url && $this->storeExternalThumbnail($downloader, $url, $storageId);
+                } catch (\Throwable $e) {
+                    $result = false;
                 }
-
-                $thumbnailUrl = $this->getThumbnailUrlForDigitalObject($entity);
-                if (!$thumbnailUrl) {
-                    $this->logger->notice(
-                        'DigitalObject #{id}: no thumbnail URL derivable.', // @translate
-                        ['id' => $entity->getId()]
-                    );
-                    ++$failed;
-                    continue;
-                }
-
-                $tempFile = $downloader->download($thumbnailUrl);
-                if (!$tempFile) {
-                    $this->logger->notice(
-                        'DigitalObject #{id}: download failed for {url}.', // @translate
-                        ['id' => $entity->getId(), 'url' => $thumbnailUrl]
-                    );
-                    ++$failed;
-                    continue;
-                }
-
-                $tempFile->setStorageId($storageId);
-                $result = $tempFile->storeThumbnails();
-                @unlink($tempFile->getTempPath());
-
-                $entity->setHasThumbnails((bool) $result);
-                $this->entityManager->persist($entity);
 
                 if ($result) {
+                    $entity->setHasThumbnails(true);
+                    $this->entityManager->persist($entity);
                     ++$succeed;
                     $this->logger->info(
                         'DigitalObject #{id}: thumbnails rebuilt.', // @translate
                         ['id' => $entity->getId()]
                     );
                 } else {
+                    $this->logger->notice(
+                        'DigitalObject #{id}: unable to retrieve or store thumbnails.', // @translate
+                        ['id' => $entity->getId()]
+                    );
                     ++$failed;
                 }
             }
@@ -672,6 +561,22 @@ class FileDerivative extends AbstractCheck
             'End rebuild for digital objects without original: {succeed} succeed, {existing} skipped, {failed} failed.', // @translate
             ['succeed' => $succeed, 'existing' => $existing, 'failed' => $failed]
         );
+    }
+
+    /**
+     * Media without a managed original keep their ingester-specific source.
+     */
+    protected function storeExternalThumbnail(\Omeka\File\Downloader $downloader, string $url, string $storageId): bool
+    {
+        $tempFile = $downloader->download($url);
+        if (!$tempFile) {
+            return false;
+        }
+        try {
+            return $this->thumbnails->storeThumbnails($tempFile, $storageId);
+        } finally {
+            $tempFile->delete();
+        }
     }
 
     /**
@@ -722,8 +627,6 @@ class FileDerivative extends AbstractCheck
      */
     protected function processMediaWithoutOriginal(
         array $ingesters,
-        string $basePath,
-        array $types,
         bool $skipExisting,
         array $itemSets,
         $mediaIds
@@ -795,6 +698,7 @@ class FileDerivative extends AbstractCheck
 
             foreach ($medias as $media) {
                 if ($this->shouldStop()) {
+                    $this->entityManager->flush();
                     break 2;
                 }
 
@@ -804,54 +708,30 @@ class FileDerivative extends AbstractCheck
                     continue;
                 }
 
-                if ($skipExisting && $media->hasThumbnails()) {
-                    $allExist = true;
-                    foreach ($types as $type) {
-                        if (!file_exists($basePath . '/' . $type . '/' . $storageId . '.jpg')) {
-                            $allExist = false;
-                            break;
-                        }
-                    }
-                    if ($allExist) {
+                try {
+                    if ($skipExisting && $media->hasThumbnails() && $this->thumbnails->hasAll($storageId)) {
                         ++$existing;
                         continue;
                     }
+                    $url = $this->getThumbnailUrlForMedia($media);
+                    $result = $url && $this->storeExternalThumbnail($downloader, $url, $storageId);
+                } catch (\Throwable $e) {
+                    $result = false;
                 }
-
-                $thumbnailUrl = $this->getThumbnailUrlForMedia($media);
-                if (!$thumbnailUrl) {
-                    $this->logger->notice(
-                        'Media #{media_id} ({ingester}): no thumbnail URL derivable.', // @translate
-                        ['media_id' => $media->getId(), 'ingester' => $media->getIngester()]
-                    );
-                    ++$failed;
-                    continue;
-                }
-
-                $tempFile = $downloader->download($thumbnailUrl);
-                if (!$tempFile) {
-                    $this->logger->notice(
-                        'Media #{media_id} ({ingester}): download failed for {url}.', // @translate
-                        ['media_id' => $media->getId(), 'ingester' => $media->getIngester(), 'url' => $thumbnailUrl]
-                    );
-                    ++$failed;
-                    continue;
-                }
-
-                $tempFile->setStorageId($storageId);
-                $result = $tempFile->storeThumbnails();
-                @unlink($tempFile->getTempPath());
-
-                $media->setHasThumbnails((bool) $result);
-                $this->entityManager->persist($media);
 
                 if ($result) {
+                    $media->setHasThumbnails(true);
+                    $this->entityManager->persist($media);
                     ++$succeed;
                     $this->logger->info(
                         'Media #{media_id} ({ingester}): thumbnails rebuilt.', // @translate
                         ['media_id' => $media->getId(), 'ingester' => $media->getIngester()]
                     );
                 } else {
+                    $this->logger->notice(
+                        'Media #{id}: unable to retrieve or store thumbnails.', // @translate
+                        ['id' => $media->getId()]
+                    );
                     ++$failed;
                 }
             }

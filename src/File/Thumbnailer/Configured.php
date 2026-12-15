@@ -14,6 +14,8 @@ use Omeka\File\Thumbnailer\ThumbnailerInterface;
  */
 class Configured implements ThumbnailerInterface
 {
+    protected TempFile $source;
+
     protected ThumbnailerInterface $thumbnailer;
 
     /**
@@ -42,6 +44,7 @@ class Configured implements ThumbnailerInterface
 
     public function setSource(TempFile $source)
     {
+        $this->source = $source;
         $this->thumbnailer->setSource($source);
     }
 
@@ -54,6 +57,7 @@ class Configured implements ThumbnailerInterface
     {
         $keepMetadata = $this->isType($this->metadataTypes, $strategy, $constraint, $options);
         $path = $this->thumbnailer->create($strategy, $constraint, $options + ['keep_metadata' => $keepMetadata]);
+        $this->source->getEventManager()->trigger('easyadmin.thumbnail.created', $this->source, ['path' => $path]);
         if ($this->watermark && $this->isType($this->watermarkTypes, $strategy, $constraint, $options)) {
             $this->watermark->apply($path);
         }

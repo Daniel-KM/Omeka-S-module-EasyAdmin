@@ -2,6 +2,7 @@
 
 namespace EasyAdmin\Job;
 
+use EasyAdmin\File\ManagedFileException;
 use Omeka\Job\AbstractJob;
 
 /**
@@ -41,15 +42,13 @@ class FileDerivativeBulkUpload extends AbstractJob
         // The api cannot update value "has_thumbnails", so use entity manager.
 
         /**
-         * @var \Omeka\File\TempFileFactory $tempFileFactory
+         * @var \EasyAdmin\File\ManagedThumbnails $thumbnails
          * @var \Doctrine\ORM\EntityManager $entityManager
          * @var \Doctrine\ORM\EntityRepository $mediaRepository
          */
-        $tempFileFactory = $services->get('Omeka\File\TempFileFactory');
+        $thumbnails = $services->get('EasyAdmin\ManagedThumbnails');
         $entityManager = $services->get('Omeka\EntityManager');
         $mediaRepository = $entityManager->getRepository(\Omeka\Entity\Media::class);
-
-        $basePath = $services->get('Config')['file_store']['local']['base_path'] ?: (OMEKA_PATH . '/files');
 
         $itemId = (int) $this->getArg('item_id');
         if (!$itemId) {
@@ -82,34 +81,15 @@ class FileDerivativeBulkUpload extends AbstractJob
 
         /** @var \Omeka\Entity\Media $media */
         foreach ($medias as $key => $media) {
-            // Thumbnails are created only if the original file exists.
-            $filename = $media->getFilename();
-            $sourcePath = $basePath . '/original/' . $filename;
+            if ($this->job->getId() && $this->shouldStop()) {
+                $entityManager->flush();
+                return;
+            }
 
-            // To avoid multiple processes, update the ingester in all cases.
+            // Avoid re-dispatching deferred uploads, even after a failure.
             $media->setIngester('bulk_uploaded');
-
-            if (!file_exists($sourcePath)) {
-                $logger->err(
-                    'Media #{media_id}: the original file "{filename}" does not exist.', // @translate
-                    ['media_id' => $media->getId(), 'filename' => $filename]
-                );
-            } elseif (!is_readable($sourcePath)) {
-                $logger->err(
-                    'Media #{media_id}: the original file "{filename}" is not readable.', // @translate
-                    ['media_id' => $media->getId(), 'filename' => $filename]
-                );
-            } else {
-                // Do the process.
-                $tempFile = $tempFileFactory->build();
-                $tempFile->setTempPath($sourcePath);
-                $tempFile->setSourceName($media->getSource());
-                $tempFile->setStorageId($media->getStorageId());
-                $result = $tempFile->storeThumbnails();
-                // No deletion of course.
-
-                // Update the media.
-                if ($result) {
+            try {
+                if ($thumbnails->regenerateMedia($media)) {
                     $media->setHasThumbnails(true);
                 } else {
                     $logger->err(
@@ -117,6 +97,11 @@ class FileDerivativeBulkUpload extends AbstractJob
                         ['media_id' => $media->getId()]
                     );
                 }
+            } catch (\Throwable $e) {
+                $logger->err(
+                    'Media #{media_id}: derivative creation failed: {reason}', // @translate
+                    ['media_id' => $media->getId(), 'reason' => $e instanceof ManagedFileException ? $e->getMessage() : get_class($e)]
+                );
             }
 
             $entityManager->persist($media);
